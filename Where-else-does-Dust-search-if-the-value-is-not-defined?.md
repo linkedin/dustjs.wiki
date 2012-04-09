@@ -1,0 +1,55 @@
+## Intro
+When working with complex JSON where keys are not necessarily defined, we might get surprised when Dust finds values in other places. For example, if you have the JSON key "name" in multiple places, but misspell one to "nom" you might be surprised when Dust walked up the JSON tree and found "name" in the parent.
+
+## tl;dr
+###Find here and all my parents
+{#loop_name} {name} {/loop_name} --  will display: name inside loop_name OR the first name it finds in its parents!
+
+### Find here only
+{?name}{.} {/name} -- will display the value of name if it exists
+{#loop_name}{.name} {/loop_name} --  will display name inside loop_name 
+{#loop_name}{apple.name} {/loop_name} --  will display name defined in apple defined in loop_name 
+
+### Find here and my parents up until X 
+{#D:B}{name} {/D} --  will display name inside D OR name inside C OR name inside B
+{#D:D}{name} {/D}  == {#D:D}{.name} {/D} 
+
+### Find here and in this section
+{#C}{#D:.}{name}{/D}{/C} --  will display name inside D OR name inside C!
+{#C}{#D:.}{name}{/D}{/C} == {#C}{#D:C}{name}{/D}{/C} 
+
+{#C}{#D:.D2}{name}{/D}{/C} --  will display name inside D OR name inside C.D2!
+
+
+
+## Some more details
+### If the variable is not defined here, lets look at the parents
+: For normal (absolute / no dots) dust variables and unrestricted (no specified context) section loops 
+(e.g. {#loop_name}{name} without dots{/loop_name}   ) 
+then variables are evaluated by:
+
+* immediate children of the current context OR 
+* the immediate children of the parent context (looping until it hits the root)
+
+### If the variable is not defined here, stop looking... oh by the way look at these grand children.
+: Variables can be "paths" (relative to the current context e.g. loop_name) 
+(e.g. {#loop_name}{.name}with dots, {.} just dot or {drill.down.name}{/loop_name}   ) 
+then variables are evaluated by:
+ * immediate children of the current context where dots drill DOWN the current scope
+
+### If the variable is not defined here, lets look at the parents ...but only to a specified parent
+: You can add a specific context (Absolute scope version) to a section loop
+(e.g. {#loop_name:absolute_scope} with colon no dots in the specified context {.} {name} {/loop_name} 
+then variables are evaluated by:
+
+* immediate children of the current context OR 
+* the immediate children of the parent context (looping until the restricted scope specified by loop_name)
+**Note: absolute context is limited to Parents and immediate children of parents.  You can limit context to parents, grand parents, great grand uncles but not siblings, cousins.
+
+### If the variable is not defined here, let look at this specified parent 
+: You can add a specific context to fallback to (Relative to the scope of the section loop)
+(e.g. {#parent_loop}{#loop_name:relative.to.parent_loop} with colon with dots in the specified context {.} {name} {/loop_name}{/parent_loop}
+then variables are evaluated by:
+
+* immediate children of the current context OR 
+* the immediate children of the specified context (No looping)
