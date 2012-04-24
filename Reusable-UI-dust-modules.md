@@ -26,7 +26,7 @@ Comparing Helpers (with @ syntax)  and Partials with ( with > syntax )
 
 *Helpers with @ syntax*
 
-1. client rendered, inline to the template, can be rendered on server with js engine
+1. client rendered, inline to the template, can be rendered on server with js engine. Since we expect to server-side render the same template, we strictly enforce no dom manipulation in the helpers
 2. anything possible in javascript can be done in a helper tag
 3. they are not limited to been lambda's in JSON, hence cacheable on CDN as any other javascript 
 4. context modification on the fly to append more info to the given JSON
@@ -36,7 +36,7 @@ Comparing Helpers (with @ syntax)  and Partials with ( with > syntax )
 1. best bet for shared/ common snippets of markup, but writing re-usable partials is not easy since the including template needs to adhere to the exact json contract in the partial, a clean way to pass params, default values from including template, or defining params and fallback values in partials needs some thinking.
 2. the mark-up is inline and thus supports readability, rather than javascript code generating markup in a @helper
 3. + all the benefits of helper, since every partial is pre-compiled to javascript and should be on par to a helper in term of performance
-4. partials can themselves use @ helpers inline !!
+4. partials can themselves use @ helpers inline !! For performance reasons, we also strictly enforce no inline script blocks in the partial. 
 
 
 Simple use case for a Reusable partial
