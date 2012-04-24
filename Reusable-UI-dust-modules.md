@@ -61,18 +61,18 @@ Solution 2 : Use-case specific helper - @degree_icon
           default: 
           }
        }
+- Works, it can define the defaults, do some branching logic if required, create the markup on the fly ( kinf of ugly ). But what if we need a @i18n helper to resolve strings while displaying the degree icon text. One way is to wrap one helper within the other. Other way is to inject i18n strings into the context helper before rendering the template. It is still not elegant. 
 
-- works, it can define the defaults, do some branching logic if required, create the markup on the fly ( kinf of ugly ). But what if we need a @i18n helper to resolve strings while displaying the degree icon text. One way is to wrap one helper within the other. Other way is to inject i18n strings into the context helper before rendering the template. It is still not elegant.
+See below ...
 
-
-      {#people}
-       {@i18n key="label" text="Degree"}
-        {@i18n key="distanceStr" text="you have {:num} connections with {name}"}
-             {@degree_icon distance=profile.distance}
+        {#people}
+         {@i18n key="label" text="Degree"}
+          {@i18n key="distanceStr" text="you have {:num} connections with {name}"}
+               {@degree_icon distance=profile.distance}
                // access to keys label and distanceStr
              {/degree_icon}
-        {/i18n}
-      {/people}
+          {/i18n}
+        {/people}
 
 Solution 3: Generic @partial helper that can render a degree_icon partial and take expected and default values, similar to Solution 1, but does not rely on a custom # in the json
       {#people}
@@ -93,5 +93,4 @@ Solution 3: Generic @partial helper that can render a degree_icon partial and ta
 - The other way, is to create a @defaultparam helper and use it inside the partials, so that the invoking template is no longer concerned about the expected params and its default values
 
      
-
 
