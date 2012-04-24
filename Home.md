@@ -1,6 +1,6 @@
 # Welcome to the dustjs wiki!
 
-_Dust Templating provides to features to resuse and write DRY markup. Here are some of the concepts that can be used together to create resusable dust UI components/ modules. _
+Dust Templating provides to features to resuse and write DRY markup. Here are some of the concepts that can be used together to create resusable dust UI components/ modules. _
 
 Template Inheritance
 ----------------------------
@@ -242,3 +242,9 @@ Dust supports the exists (?) and not exists (^?). Nested exists block easily all
 
 ***
 
+# FAQ
+Are logic helpers required in logic less templates?
+
+How to effectively use the @, partials, inline partials? Is one better than the other?
+
+Is there support for creating reusable mark-up/UI modules? What are the best practices or patterns to use?
