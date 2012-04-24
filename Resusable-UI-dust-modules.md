@@ -15,29 +15,44 @@ Some solutions we came up with,
 
 * *Dynamic partials for selecting one of the many flavors of reusable partial at run-time*
 
-* *Combination of > partial and @ partial, @param , Inline partials/blocks (+ and <)  for placeholders, global *
+* *Combination of > partial and @ partial, @param , Inline partials/blocks (+ and <)  for placeholders,global*
 
 * * Using the default dust override context {> partial:context /} syntax with a partial for accepting any json object
  
 * *Extending the > partial syntax to take params as part of the  {> partial a=b /} and @param helpers for defining global and default/fallback values*
 
+Comparing Helpers (with @ syntax)  and Partials with ( with > syntax )
+------------------
 
-Lets us discuss each of the above options:
-
-A simple use case is displaying a degree icon on the linkedin profile based on the connection strength (a.k.a distance). A connection on linkedin can be directly connected
-
-Helpers with @ syntax
-------------------------------
+*Helpers with @ syntax*
 
 1. client rendered, inline to the template, can be rendered on server with js engine
 2. anything possible in javascript can be done in a helper tag
 3. they are not limited to been lambda's in JSON, hence cacheable on CDN as any other javascript 
 4. context modification on the fly to append more info to the given JSON
 
-Partials with {>partial/} syntax
---------------------------
+*Partials with {>partial/} syntax*
 
 1. best bet for shared/ common snippets of markup, but writing re-usable partials is not easy
 2. the mark-up is inline and thus supports readability, rather than javascript code generating markup in a @helper
 3. + all the benefits of helper, since every partial is pre-compiled to javascript and should be on par to a helper in term of performance
-4. partials can themselves use @ helpers inline !
+4. partials can themselves use @ helpers inline !!
+
+
+Use case for a reusable partial
+--------------------------------
+
+A simple use case is displaying a degree icon and a placeholder text on the linkedin profile based on the connection strength (a.k.a distance, that can have 0,1,2,100 values based on a 1st, 2nd and 3rd degree or not be connected at all.
+
+Solution 1 : create a partial names degreeIcon and then invoke this partial from the parent template using
+
+
+
+Solution 2 : Use-case specific helper - @degreeIcon
+
+
+
+
+Solution 3: Generic @partial helper that can render a degree_icon partial and take expected and default values
+
+
