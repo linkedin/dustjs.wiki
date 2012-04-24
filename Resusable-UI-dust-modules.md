@@ -1,22 +1,25 @@
 Goal
 --------
 
-Most often we have mark-up that needs to be re-used across different pages and use cases. Dust already provides constructs to write partials and inherit and extend templates. But wrting reusable, local or globally scoped partials/components, with support for branching logic, default/ fallback values, inline documentation for the expected params is not always easy. We have been exploring a few options here at linkedin on how to use one ore more of these inbuilt constructs effectively to support the common use cases that are shared across different pages/apps at linkedin
+Most often we have mark-up that needs to be re-used across different pages and use cases. Dust already provides constructs to write partials and inherit and extend templates. But wrting reusable, local or globally scoped partials/components, with support for branching logic, default/ fallback values, inline documentation for the expected params is not always easy. We have been exploring a few options on how to use one ore more of these inbuilt constructs effectively to support the common use cases that are shared across different pages/apps at linkedin
 
-How to build reusable partials/ templates.
+How to build reusable partials/ templates.? 
 ---
+Some solutions we came up with,
 
-* *Partials with {>partial/} syntax for shared mark-up and default/fallback values in the markup, for param declaration*
+* *Partials with {>/} syntax for shared mark-up and default/fallback values in the markup, for param declaration*
 
 * *Inline params for aliasing values and creating default values*
 
-* *Blocks{+block/} and Inline partials with < and + syntax for placeholder or global values*
+* *Blocks{+block/} and Inline partials with {</} and {+/} syntax for placeholder or global values*
 
-* *Combination of partials and @ helpers*
+* *Dynamic partials for selecting one of the many flavors of reusable partial at run-time
 
-* *Combination of Inline partials/blocks (+ and <) and the @ helper*
+* *Combination of > partial and @ helpers*
 
-* *Extending the > syntax to take params as part of the  {> partial a=b /} and @param helpers for defining global values and default values*
+* *Combination of Inline partials/blocks (+ and <) and the @ helper and *
+
+* *Extending the > partial syntax to take params as part of the  {> partial a=b /} and @param helpers for defining global and default/fallback values*
 
 
 Lets us discuss each of the above options:
@@ -34,5 +37,6 @@ Helpers with @ syntax
 Partials with {>partial/} syntax
 --------------------------
 
-1. best bet for shared/ common snippets of markup, but writing resusable partials is not easy
-2. the mark-up is inline and thus supports redability, rather than javascript code generating markup in a @helper
+1. best bet for shared/ common snippets of markup, but writing re-usable partials is not easy
+2. the mark-up is inline and thus supports readability, rather than javascript code generating markup in a @helper
+3. + all the benefits of helper, since every partial is pre-compiled to javascript and should be on par to a helper in term of performance
