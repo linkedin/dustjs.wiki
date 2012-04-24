@@ -9,3 +9,8 @@ Here are some of the blog posts on the engineering blog that explains our goals 
 
 2. http://engineering.linkedin.com/frontend/client-side-templating-throwdown-mustache-handlebars-dustjs-and-more
 
+
+Read more on...
+
+[Dust Scoping](https://github.com/linkedin/dustjs/wiki/Where-else-does-Dust-search-if-the-value-is-not-defined%3F-A.K.-A-Dust-Scoping)
+[Dust templating constrsucts](https://github.com/linkedin/dustjs/wiki/Dust.js-little-less-know-language-constructs)
