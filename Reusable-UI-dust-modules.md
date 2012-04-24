@@ -44,15 +44,35 @@ Simple use case for a Reusable partial
 
 A simple use case is displaying a degree icon and a placeholder text on the linkedin profile based on the connection strength (a.k.a distance, that can have 0,1,2,100 values based on a 1st, 2nd and 3rd degree or not be connected at all.
 
-Solution 1 : create a partial named, degreeIcon and then invoke this partial from the parent template within a block, say a list of people
+Solution 1 : create a partial named, degree_icon and then invoke this partial from the parent template within a block, say a list of people
  
      {#people distance="1" id="4" name="Don Draper"}
       {>"shared/degree_icon"/}
      {/people}
 
-- default dust constructs, but not generic, it is always not possible to have a block like #people. What if I need to render the degree icon by itself? How do I pass the params to the partial?
+- default dust constructs are used, but not generic, it is always not possible to have a block like #people. What if I need to render the degree icon by itself? How do I pass the params to the partial?
 
-Solution 2 : Use-case specific helper - @degreeIcon
+Solution 2 : Use-case specific helper - @degree_icon
+
+      dust.helpers.degree_icon = function(chunk, context, bodies, params){
+        var distance;
+        if( params && params.distance){
+        switch( parseInt(distance) ){
+          // do something 
+          default: 
+          }
+        }
+       }
+
+- works, it can define the defaults, do some branching logic if required, create the markup on the fly ( kinf of ugly ). But what if we need a @i18n helper to resolve strings while displaying the degree icon text. One way is to wrap one helper within the other. Other way is to inject i18n strings into the context helper before rendering the template. It is still not elegant.
+
+     {#people}
+      {@i18n key="label" text="Degree"}
+       {@i18n key="distanceStr" text="you are {:num} connections"}
+            {@degree_icon distance=profile.distance}
+              // access to keys label and distanceStr
+            {/degree_icon}
+       {/i18n}
+     {/people}
 
 Solution 3: Generic @partial helper that can render a degree_icon partial and take expected and default values
-
