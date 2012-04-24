@@ -208,37 +208,18 @@ Inline parameters appear within the section's opening tag. Parameters are separa
 ----------------
 
 
-Dust supports the exists (?) and not exists (^?). Nested exists block easily allow for (exp1 AND exp2 AND exp3), but  (exp1 OR exp2 ) is not possible.@if helper comes handy in cases where an OR operation is required.
+Dust supports the exists (?) and not exists (^?). Nested exists block easily allow for (exp1 AND exp2 AND exp3), but  (exp1 OR exp2 ) is not possible.@if helper comes handy in cases where an *OR operation* is required.
 
 *Example 1:*
-
+      
      {@if cond="('{x}'.length || '{y}'.length ) || (2 > 3) && {a}-{b} == 9"}
       render if
      {:else}
       render else
      {/if}
 
-**Section index for lists of maps stored in the dust context**
----------------------------------------------------
 
-*Example 2: $idx is the Loop index in dust #loop*
-
-    {#people}
-    <li class="card  
-     {@if cond="({$idx} == {$len})"}last{/if}" data-member-id="{id}"  id="card-{id}">
-     </li>
-    {/people}
-
-**Section size for lists of maps stored in the dust context**
-----------------------------------------
-
-*Example 3: $len, Loop size in dust #loop*
-
-    {#people} 
-    <li class="card  {@if cond="({$len} + 1) % 2 == 0"} odd {:else} even {/if} " data-member-id="{id}"  id="card\-{id}"> </li> 
-    {/people}
-
-*Example 4: Inside lists of primitives,$idx and $len cannot be used, and {@idx} can be used instead*
+*Example 2: Inside lists of primitives,$idx and $len cannot be used, and {@idx} can be used instead*
 
     JSON : {"skills": ["jasmine", "qunit", "javascript"]}
     {#skills}
@@ -255,13 +236,8 @@ Dust supports the exists (?) and not exists (^?). Nested exists block easily all
 *Example 5: @if with else*   
 
     {@if cond="'{names}'.split(',').length == 3 "}
-     {@pre.i18n key="yes" text="Yes, there are 3 names"/} 
+     {@i18n key="yes" text="Yes, there are 3 names"/} 
     {:else}
-     {@pre.i18n key="no" text="No, there are less than 3 names"/}
+     {@i18n key="no" text="No, there are less than 3 names"/}
     {/if}
 
-
-
-
-
-How to Dynamic Partials?
