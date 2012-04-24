@@ -22,9 +22,7 @@ Example 1:
 
       {>partial/}
 
-*output*
-
-When the main_without_override.tl is rendered ...
+*output* -- When the main_without_override.tl is rendered ...
 
   Hola
   World
@@ -37,17 +35,12 @@ main_with_override.tl  ( this serves as the child template )
          Hello
        {/greeting}
 
-*output*
-
-
-When the main_with_override.tl  is rendered ...
+*output* -- When the main_with_override.tl  is rendered ...
 
   Hello
   World
 
-
 *main_with_loops.tl*
-
 
       {>partial/}
        {#projects
@@ -57,11 +50,7 @@ When the main_with_override.tl  is rendered ...
         {/projects}
         {<world}{/world} {! override to print nothing !}
 
-
-*output*
-
-
-When the main_with_loops.tl  is rendered ... ( says projects has three entries with the name field )
+*output* -- when the main_with_loops.tl  is rendered ... ( says projects has three entries with the name field )
 
    Hello project 1
    Hello project 2
@@ -113,18 +102,19 @@ Example 2
 
 
 
-*output ( when I render main.tl with foot.tl )*
+*output* --when I render main.tl with foot.tl 
 
 hello World START  BODY  END bye
 
 
-*output ( when I render main.tl with foot_with_no_end.tl )*
+*output* -- when I render main.tl with foot_with_no_end.tl 
 
 hello World START  BODY  END common footer
 
 
-Composable templates?
+Composable templates
 ---------------------
+Using conditionals and inline partials and blocks
 
     {^xhr}
       {>base_template/}
