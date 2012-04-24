@@ -152,9 +152,114 @@ The name of the partial can be determined at render time. Primarily useful when 
 Dynamic Partials allow to conditionally chose between oen block or other block of markup based on the context. Since dust is inherently logic less, dynamic partials allow us to write conditional markup that can be reused based on current context.
 
 
+Global Aliases
+----------------------
+
+Most often we tend to reuse the same data in the template again and again ... One way to avoid been repetitive is use aliases. So a common question was, how does dust support this ?
+
+Well, in dust there is more than one way neat way to do this.
+
+*Use Inline Partials*
+
+Inline partials never output content themselves, and are always global to the template in which they are defined, so the order of their definition has no significance.
+
+Key points to note : They are global to the template., there is no ordering and can be defined anywhere
+
+*Step 1* create global alias
+
+     {<greeting}Hello, Hola{/greeting}   
+
+*Step 2*
+
+     {#names}
+       {.} {+greeting/} 
+     {/names}
+
+     {#projects}
+       {.} {+greeting/}
+     {/projects}
 
 
-How to do Global Aliases?
+
+Block Aliases
+----------------------
+Inline parameters appear within the section's opening tag. Parameters are separated by a single space.
+
+     {#profile bar="baz" bing="bong"}
+      {name}, {bar}, {bing}
+     {/profile}
+
+*There are 3 flavors*
+
+    {#test greeting="hello"} // constant hello
+     {greeting}
+    {/test}
+
+    {#test greeting=hello} // looks for a json context hello in the JSON hierarchy
+     {greeting}
+    {/test}
+
+    {#test greeting="{hello}"} // resolves hello when greeting is referenced in the block and it resolves to the first one in the hierarchy
+     {greeting}
+    {/test}
+
+
+@ helpers
+----------------
+
+
+Dust supports the exists (?) and not exists (^?). Nested exists block easily allow for (exp1 AND exp2 AND exp3), but  (exp1 OR exp2 ) is not possible.@if helper comes handy in cases where an OR operation is required.
+
+*Example 1:*
+
+     {@if cond="('{x}'.length || '{y}'.length ) || (2 > 3) && {a}-{b} == 9"}
+      render if
+     {:else}
+      render else
+     {/if}
+
+**Section index for lists of maps stored in the dust context**
+---------------------------------------------------
+
+*Example 2: $idx is the Loop index in dust #loop*
+
+    {#people}
+    <li class="card  
+     {@if cond="({$idx} == {$len})"}last{/if}" data-member-id="{id}"  id="card-{id}">
+     </li>
+    {/people}
+
+**Section size for lists of maps stored in the dust context**
+----------------------------------------
+
+*Example 3: $len, Loop size in dust #loop*
+
+    {#people} 
+    <li class="card  {@if cond="({$len} + 1) % 2 == 0"} odd {:else} even {/if} " data-member-id="{id}"  id="card\-{id}"> </li> 
+    {/people}
+
+*Example 4: Inside lists of primitives,$idx and $len cannot be used, and {@idx} can be used instead*
+
+    JSON : {"skills": ["jasmine", "qunit", "javascript"]}
+    {#skills}
+     <li>
+     <span class='{@idx}
+      {@if cond="{.} == '{skills}'.split(',').length -1"}
+        last
+      {/if}
+     {/idx}'>
+     {.}</span> 
+     </li>
+    {/skills}
+
+*Example 5: @if with else*   
+
+    {@if cond="'{names}'.split(',').length == 3 "}
+     {@pre.i18n key="yes" text="Yes, there are 3 names"/} 
+    {:else}
+     {@pre.i18n key="no" text="No, there are less than 3 names"/}
+    {/if}
+
 
 
 
