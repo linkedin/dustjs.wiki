@@ -44,7 +44,7 @@ Simple use case for a Reusable partial
 
 A simple use case is displaying a degree icon and a placeholder text on the linkedin profile based on the connection strength (a.k.a distance, that can have 0,1,2,100 values based on a 1st, 2nd and 3rd degree or not be connected at all.
 
-Solution 1 : create a partial named, degree_icon and then invoke this partial from the parent template within a block, say a list of people
+Solution 1 : Create a partial named, degree_icon and then invoke this partial from the parent template within a block, say a list of people
  
      {#people distance=distance name="Don Draper"}
       {>"shared/degree_icon"/}
@@ -52,7 +52,7 @@ Solution 1 : create a partial named, degree_icon and then invoke this partial fr
 
 - default dust constructs are used, but not generic, it is always not possible to have a block like #people. What if I need to render the degree icon by itself? How do I pass the params to the partial? 
 
-Solution 2 : Use-case specific helper - @degree_icon
+Solution 2 : Use-case specific helpers, for instance, @degree_icon for our example
 
       dust.helpers.degree_icon = function(chunk, context, bodies, params){
         var distance = params.distance || 0:
@@ -74,7 +74,7 @@ See below ...
           {/i18n}
         {/people}
 
-Solution 3: Generic @partial helper that can render a degree_icon partial and take expected and default values, similar to Solution 1, but does not rely on a custom # in the json
+Solution 3: Generic @partial helper that can render any partial such as the degree_icon partial and take expected and default values, similar to Solution 1, but does not rely on a custom # in the json
       {#people}
         {@partial distance=people.distance name="Don Draper"}
          {>"shared/degree_icon"/}
@@ -90,7 +90,16 @@ Solution 3: Generic @partial helper that can render a degree_icon partial and ta
          {/partial}
         {#people}
 
-- The other way, is to create a @defaultparam helper and use it inside the partials, so that the invoking template is no longer concerned about the expected params and its default values
+Solution 4 : Use the @partial generic helper, but the onus of defining the default params and expected params is on the partial itself and not on the including template. @param helper and use it inside the partials, so that the invoking template is no longer concerned about the expected params and its default values
 
-     
+         // degree_icon partial can define one or more of these for all the expected params. It can create   fallback values is need be
 
+          {@param name="distance" default="1"/} // inserts into the current context
+           {@i18n key="label" text="Degree"/} // insert it into the current context
+          {@param name="distanceStr" default="distance"/}
+ 
+        
+
+Solution 5 : Extend the dust grammar to support params in the default partial invocation syntax. This is probably the most clean one. Still use the @param helper to define the defaults and expected values inside the partial template. Since every partial invoked with the > uses the global context, if at all we need only the local context, use  >> ( a proposal ) to distinguish between local scoped partial and global scoped partial
+
+ 
