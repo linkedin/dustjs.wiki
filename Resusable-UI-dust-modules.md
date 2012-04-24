@@ -40,3 +40,4 @@ Partials with {>partial/} syntax
 1. best bet for shared/ common snippets of markup, but writing re-usable partials is not easy
 2. the mark-up is inline and thus supports readability, rather than javascript code generating markup in a @helper
 3. + all the benefits of helper, since every partial is pre-compiled to javascript and should be on par to a helper in term of performance
+4. partials can themselves use @ helpers inline !
