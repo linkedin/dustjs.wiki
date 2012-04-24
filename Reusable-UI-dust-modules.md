@@ -75,6 +75,7 @@ See below ...
         {/people}
 
 Solution 3: Generic @partial helper that can render any partial such as the degree_icon partial and take expected and default values, similar to Solution 1, but does not rely on a custom # in the json
+
       {#people}
         {@partial distance=people.distance name="Don Draper"}
          {>"shared/degree_icon"/}
@@ -100,11 +101,9 @@ Solution 4 : Use the @partial generic helper, but the onus of defining the defau
           {@param name="distanceStr" default="distance"/}
  
         
-
-Solution 5 (Proposed enhancement) : Extend the dust grammar to support params in the default partial invocation syntax. This is probably the most clean one. Still use the @param helper to define the defaults and expected values inside the partial template. Since every partial invoked with the > uses the global context, if at all we need only the local context, use  >> ( a proposal ) to distinguish between local scoped partial and global scoped partial
+Solution 5 : Extend the dust grammar to support params in the default partial invocation syntax. This is probably the most clean one. Still use the @param helper to define the defaults and expected values inside the partial template. Since every partial invoked with the > uses the global context, if at all we need only the local context, use  >> (Proposed enhancement) to distinguish between local scoped partial and global scoped partial.
 
          // uses global context
          {>"shared/degree_icon" distance=people.distance name="Don Draper"/}  
          // create a local context with the inline params
-         {>>"shared/degree_icon" distance=people.distance name="Don Draper"/}  
-
+         {>>"shared/degree_icon" distance=people.distance name="Don Draper"/} 
