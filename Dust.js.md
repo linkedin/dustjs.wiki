@@ -16,4 +16,4 @@ Read more on...
 
 [Dust templating constructs](https://github.com/linkedin/dustjs/wiki/Dust.js-little-less-know-language-constructs)
 
-[Dust Reusable UI modules](https://github.com/linkedin/dustjs/wiki/Resusable-UI-dust-modules)
+[Dust Reusable UI modules](https://github.com/linkedin/dustjs/wiki/Reusable-UI-dust-modules)
