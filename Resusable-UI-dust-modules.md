@@ -7,18 +7,18 @@ How to build reusable partials/ templates.?
 ---
 Some solutions we came up with,
 
-* *Partials with {>/} syntax for shared mark-up and default/fallback values in the markup, for param declaration*
+* *Partials with {>partial/} syntax for shared mark-up and default/fallback values in the markup, for param declaration*
 
 * *Inline params for aliasing values and creating default values*
 
 * *Blocks{+block/} and Inline partials with {</} and {+/} syntax for placeholder or global values*
 
-* *Dynamic partials for selecting one of the many flavors of reusable partial at run-time
+* *Dynamic partials for selecting one of the many flavors of reusable partial at run-time*
 
-* *Combination of > partial and @ helpers*
+* *Combination of > partial and @ partial, @param , Inline partials/blocks (+ and <)  for placeholders, global *
 
-* *Combination of Inline partials/blocks (+ and <) and the @ helper and *
-
+* * Using the default dust override context {> partial:context /} syntax with a partial for accepting any json object
+ 
 * *Extending the > partial syntax to take params as part of the  {> partial a=b /} and @param helpers for defining global and default/fallback values*
 
 
