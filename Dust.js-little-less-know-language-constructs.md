@@ -206,7 +206,24 @@ Inline parameters appear within the section's opening tag. Parameters are separa
 ----------------
 
 
-Dust supports the exists (?) and not exists (^?). Nested exists block easily allow for (exp1 AND exp2 AND exp3), but  (exp1 OR exp2 ) is not possible.@if helper comes handy in cases where an *OR operation* is required.
+Dust supports the exists (?) and not exists (^?). Nested exists block easily allow for (exp1 AND exp2 AND exp3), but  (exp1 OR exp2 ) is not possible.
+
+@select helper to choose from one of the many options
+@if helper comes handy in cases where an *OR operation* is required.
+
+@select 
+---------
+*Example*
+
+    {@select key="foo"}
+      {@eq value="some string with spaces"}prints if foo == "some string with spaces"{/eq}
+      {@lt value="10"}prints if foo < 10{/lt}
+      {@gt value="20"}prints if foo > 20{/gt}
+      {@else}prints if none of the others matched{/else}
+    {/select}
+
+@if
+--------
 
 *Example 1:*
       
