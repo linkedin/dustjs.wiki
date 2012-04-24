@@ -39,20 +39,20 @@ Comparing Helpers (with @ syntax)  and Partials with ( with > syntax )
 4. partials can themselves use @ helpers inline !!
 
 
-Use case for a reusable partial
+Simple use case for a Reusable partial
 --------------------------------
 
 A simple use case is displaying a degree icon and a placeholder text on the linkedin profile based on the connection strength (a.k.a distance, that can have 0,1,2,100 values based on a 1st, 2nd and 3rd degree or not be connected at all.
 
-Solution 1 : create a partial names degreeIcon and then invoke this partial from the parent template using
+Solution 1 : create a partial named, degreeIcon and then invoke this partial from the parent template within a block, say a list of people
+ 
+     {#people distance="1" id="4" name="Don Draper"}
+      {>"shared/degree_icon"/}
+     {/people}
 
-
+- default dust constructs, but not generic, it is always not possible to have a block like #people. What if I need to render the degree icon by itself? How do I pass the params to the partial?
 
 Solution 2 : Use-case specific helper - @degreeIcon
 
-
-
-
 Solution 3: Generic @partial helper that can render a degree_icon partial and take expected and default values
-
 
