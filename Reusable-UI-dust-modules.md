@@ -33,7 +33,7 @@ Comparing Helpers (with @ syntax)  and Partials with ( with > syntax )
 
 *Partials with {>partial/} syntax*
 
-1. best bet for shared/ common snippets of markup, but writing re-usable partials is not easy
+1. best bet for shared/ common snippets of markup, but writing re-usable partials is not easy since the including template needs to adhere to the exact json contract in the partial, a clean way to pass params, default values from including template, or defining params and fallback values in partials needs some thinking.
 2. the mark-up is inline and thus supports readability, rather than javascript code generating markup in a @helper
 3. + all the benefits of helper, since every partial is pre-compiled to javascript and should be on par to a helper in term of performance
 4. partials can themselves use @ helpers inline !!
