@@ -23,22 +23,18 @@ How to build reusable partials/ templates.
 
 Lets us discuss each of the above options:
 
+A simple use case is displaying a degree icon on the linkedin profile based on the connection strength (a.k.a distance). A connection on linkedin can be directly connected
+
 Helpers with @ syntax
 ------------------------------
 
-+
-+
-+
-
-
+1. client rendered, inline to the template, can be rendered on server with js engine
+2. anything possible in javascript can be done in a helper tag
+3. they are not limited to been lambda's in JSON, hence cacheable on CDN as any other javascript 
+4. context modification on the fly to append more info to the given JSON
 
 Partials with {>partial/} syntax
 --------------------------
 
-+
-+
-+
-
--
--
--
+1. best bet for shared/ common snippets of markup, but writing resusable partials is not easy
+2. the mark-up is inline and thus supports redability, rather than javascript code generating markup in a @helper
