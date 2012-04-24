@@ -1,18 +1,16 @@
 Goal
 --------
 
-Most often we have mark-up that needs to be re-used across different pages and use cases.
+Most often we have mark-up that needs to be re-used across different pages and use cases. Dust already provides constructs to write partials and inherit and extend templates. But wrting reusable, local or globally scoped partials/components, with support for branching logic, default/ fallback values, inline documentation for the expected params is not always easy. We have been exploring a few options here at linkedin on how to use one ore more of these inbuilt constructs effectively to support the common use cases that are shared across different pages/apps at linkedin
 
 How to build reusable partials/ templates.
 ---
 
-* *Partials with {>partial/} syntax*
+* *Partials with {>partial/} syntax for shared mark-up and default/fallback values in the markup, for param declaration*
 
 * *Inline params for aliasing values and creating default values*
 
-* *Blocks{+block/} and Inline partials <partial  for default values and global values*
-
-* *@ helpers with @partial syntax that can take a aliases or default params*
+* *Blocks{+block/} and Inline partials with < and + syntax for placeholder or global values*
 
 * *Combination of partials and @ helpers*
 
