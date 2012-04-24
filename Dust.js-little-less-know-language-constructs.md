@@ -1,4 +1,4 @@
-# Welcome to the dustjs wiki!
+# Dust.js little less know constructs
 
 Dust Templating provides to features to resuse and write DRY markup. Here are some of the concepts that can be used together to create resusable dust UI components/ modules. _
 
