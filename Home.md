@@ -1,8 +1,6 @@
-Welcome to the dustjs wiki!
+# Welcome to the dustjs wiki!
 
-
-Dust Templating provides to features to resuse and write DRY markup. Here are some of the concepts that can be used together to create resusable dust widgets/ modules. 
-
+_Dust Templating provides to features to resuse and write DRY markup. Here are some of the concepts that can be used together to create resusable dust UI components/ modules. _
 
 Template Inheritance
 ----------------------------
@@ -240,4 +238,7 @@ Dust supports the exists (?) and not exists (^?). Nested exists block easily all
     {:else}
      {@i18n key="no" text="No, there are less than 3 names"/}
     {/if}
+
+
+***
 
