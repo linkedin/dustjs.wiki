@@ -17,7 +17,7 @@ Some solutions we came up with,
 
 * *Combination of > partial and @ partial, @param , Inline partials/blocks (+ and <)  for placeholders,global*
 
-* * Using the default dust override context {> partial:context /} syntax with a partial for accepting any json object
+* * Using the default dust override context {> partial:context /} syntax with a partial for accepting any json object*
  
 * *Extending the > partial syntax to take params as part of the  {> partial a=b /} and @param helpers for defining global and default/fallback values*
 
