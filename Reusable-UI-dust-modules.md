@@ -66,13 +66,13 @@ Solution 2 : Use-case specific helper - @degree_icon
 
 - works, it can define the defaults, do some branching logic if required, create the markup on the fly ( kinf of ugly ). But what if we need a @i18n helper to resolve strings while displaying the degree icon text. One way is to wrap one helper within the other. Other way is to inject i18n strings into the context helper before rendering the template. It is still not elegant.
 
-     {#people}
-      {@i18n key="label" text="Degree"}
-       {@i18n key="distanceStr" text="you are {:num} connections"}
-            {@degree_icon distance=profile.distance}
-              // access to keys label and distanceStr
-            {/degree_icon}
-       {/i18n}
-     {/people}
+      {#people}
+       {@i18n key="label" text="Degree"}
+        {@i18n key="distanceStr" text="you are {:num} connections"}
+             {@degree_icon distance=profile.distance}
+               // access to keys label and distanceStr
+             {/degree_icon}
+        {/i18n}
+      {/people}
 
 Solution 3: Generic @partial helper that can render a degree_icon partial and take expected and default values
