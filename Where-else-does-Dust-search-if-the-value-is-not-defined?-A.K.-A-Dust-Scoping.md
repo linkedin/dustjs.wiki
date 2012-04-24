@@ -52,24 +52,24 @@ When working with complex JSON where keys are not necessarily defined, we might 
 *Example 2*
  
       {#D:D}
-       {name}
+        {name}
       {/D}
      
       is same as doing
 
        {#D:D}
-         {.name} 
-      {/D} 
+        {.name} 
+       {/D} 
 
 ### Find here and in this section
 
 *Example 1*
 
         {#C}
-           {#D:.}
-           {name}
+         {#D:.}
+          {name}
          {/D}
-      {/C} 
+        {/C} 
 
     --  will display name inside D OR name inside C!
 
@@ -77,8 +77,8 @@ When working with complex JSON where keys are not necessarily defined, we might 
 
       {#C}
         {#D:.}
-       {name}
-       {/D}
+         {name}
+        {/D}
       {/C} 
 
      is same as 
@@ -86,15 +86,15 @@ When working with complex JSON where keys are not necessarily defined, we might 
          {#D:C}
           {name}
         {/D}
-     {/C} 
+      {/C} 
 
 *Example 3*
 
       {#C}
-        {#D:.D2}
-          {name}
-        {/D}
-     {/C} 
+       {#D:.D2}
+        {name}
+       {/D}
+      {/C} 
        --  will display name inside D OR name inside C.D2!
 
 
@@ -107,9 +107,8 @@ When working with complex JSON where keys are not necessarily defined, we might 
 E.g
   
          {#loop_name}
-            {name}
-            without dots
-         {/loop_name}   ) 
+            {name} without dots
+         {/loop_name}
 
 then variables are evaluated by:
 
@@ -124,7 +123,7 @@ E.g
  
         {#loop_name}
          {.name}with dots, {.} just dot or {drill.down.name}
-       {/loop_name}   ) 
+        {/loop_name}  
 
 then variables are evaluated by:
 
@@ -149,8 +148,8 @@ E.g
       {#parent_loop}
        {#loop_name:relative.to.parent_loop}
          with colon with dots in the specified context {.} {name} 
-      {/loop_name}
-     {/parent_loop}
+       {/loop_name}
+      {/parent_loop}
 
 then variables are evaluated by:
 
