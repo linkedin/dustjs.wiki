@@ -11,11 +11,11 @@ Some solutions we came up with,
 
 * *Inline params for aliasing values and creating default values*
 
-* *Blocks{+block/} and Inline partials with {</} and {+/} syntax for placeholder or global values*
+* *Blocks and Inline partials with {+/} and {</} syntax for placeholder or global values*
 
 * *Dynamic partials for selecting one of the many flavors of reusable partial at run-time*
 
-* *Combination of > partial and @ partial, @param , Inline partials/blocks (+ and <)  for placeholders,global*
+* *Combination of > partial and @ partial, @param , Inline partials/blocks (+ and <)  for placeholders, defaults and global values*
 
 * *Using the default dust override context {> partial:context /} syntax with a partial for accepting any json object*
  
