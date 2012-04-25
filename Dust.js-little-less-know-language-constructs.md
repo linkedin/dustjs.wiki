@@ -1,6 +1,6 @@
 # Dust.js little less know constructs
 
-Dust Templating provides to features to resuse and write DRY markup. Here are some of the concepts that can be used together to create resusable dust UI components/ modules. _
+Dust Templating provides features to reuse and write DRY markup. Here are some of the concepts that can be used together to create resusable Dust UI components/ modules.
 
 Template Inheritance
 ----------------------------
@@ -34,6 +34,7 @@ main_with_override.tl  ( this serves as the child template )
        {<greeting}
          Hello
        {/greeting}
+       {<world/}   {! self closing to use the body of the base template !}
 
 *output* -- When the main_with_override.tl  is rendered ...
 
@@ -97,7 +98,7 @@ Example 2
 
 	      END
 	      {>"base_end"/}
-	      {<bye} {! Do not print bye | }{/bye}
+	      {<bye}{! Do not print bye !}{/bye}
 
 
 
@@ -137,15 +138,15 @@ The name of the partial can be determined at render time. Primarily useful when 
 
 {>"/path/{abkey}.tl"/}
 
-Dynamic Partials allow to conditionally chose between oen block or other block of markup based on the context. Since dust is inherently logic less, dynamic partials allow us to write conditional markup that can be reused based on current context.
+Dynamic Partials allow to conditionally chose between one block or other block of markup based on the context. Since Dust is inherently logic less, dynamic partials allow us to write conditional markup that can be reused based on current context.
 
 
 Global Aliases
 ----------------------
 
-Most often we tend to reuse the same data in the template again and again ... One way to avoid been repetitive is use aliases. So a common question was, how does dust support this ?
+Most often we tend to reuse the same data in the template again and again ... One way to avoid been repetitive is use aliases. So a common question was, how does Dust support this?
 
-Well, in dust there is more than one way neat way to do this.
+Well, in Dust there is more than one way neat way to do this.
 
 *Use Inline Partials*
 
@@ -187,10 +188,13 @@ Inline parameters appear within the section's opening tag. Parameters are separa
      {greeting}
     {/test}
 
-    {#test greeting="{hello}"} // resolves hello when greeting is referenced in the block and it resolves to the first one in the hierarchy
+    {#test greeting="{hello}"} // resolves hello when greeting is referenced in the block and it resolves to the first one in the hierarchy starting with the current context
      {greeting}
     {/test}
 
+    {#test greeting="{hello} and welcome"} // Same as the third example but append " and welcome"
+     {greeting}
+    {/test}
 
 @ helpers
 ----------------
@@ -224,7 +228,7 @@ Dust supports the exists (?) and not exists (^?). Nested exists block easily all
      {/if}
 
 
-*Example 2: Inside lists of primitives,$idx and $len cannot be used, and {@idx} can be used instead*
+*Example 2: Inside lists of primitives, $idx and $len cannot be used, and {@idx} can be used instead*
 
     JSON : {"skills": ["jasmine", "qunit", "javascript"]}
     {#skills}
@@ -254,4 +258,4 @@ Are logic helpers required in logic less templates?
 
 How to effectively use the @, partials, inline partials? Is one better than the other?
 
-Is there support for creating reusable mark-up/UI modules? What are the best practices or patterns to use?
+Is there support for creating reusable markup/UI modules? What are the best practices or patterns to use?
