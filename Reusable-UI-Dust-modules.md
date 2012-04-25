@@ -117,23 +117,17 @@ What we chose in the end?
 Solution 4 : a custom helper, @partial that can pass arguments/params to the partial been invoked. The partial itself will define the default and document the expected params using the @param helper. The @partial will always create a new context which the body content will use.
 
 Sample helper code...
-
-      "partial": function( chunk, context, bodies, params ){
-         //current context
-	 var partial_context = context;
-	 //partial context created for preprocessed data
-	 var p_context = context.get("partial");
-         // append the inline params and partial context to create a closure
-	  if(p_context) {
-            for(var param in p_context) { partial_context[param] = p_context[param]; }
-	  }
-	  if(params){
-            for(var param in params) { partial_context[param] = params[param]; }
-	   }
-	  return bodies.block( chunk, dust.makeBase(partial_context));
-        }
-
-      
+ 
+       
+     "partial": function( chunk, context, bodies, params ){
+       var partial_context = {};
+       /* optional : context fo server processed partial related data*/
+       var p_context = context.get("partial");
+        if(p_context || params) {
+          // add to the partial context
+         }
+        return bodies.block( chunk, dust.makeBase(partial_context));
+     }
 
 Discussion on above
 --------------------
