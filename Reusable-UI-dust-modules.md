@@ -113,9 +113,9 @@ Discussion on above
 
 rragan: Defaulting should belong to the partial/reuseable component -- not to the including template. We have tried a simple helper that works more or less adequately for modest-sized partials
 
-<@setDefault showHeader="true" showSecondaryNav="false" showFooter="true">
+{@setDefault showHeader="true" showSecondaryNav="false" showFooter="true"}
     body of partial code
-</setDefault>
+{/setDefault}
 
 By pushing the extra params on the context stack they provide values for missing params and leave supplied values alone. This is all I want from a default mechanism. I'd rather avoid the wrapping required vs. just setting a value that is transparently set and used.  Can you actually merge values into the current context? If you can, I'm worried about side effects this might cause as the partial changes things that others may also be consuming.
 
