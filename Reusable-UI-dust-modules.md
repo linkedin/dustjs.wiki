@@ -107,3 +107,16 @@ Solution 5 : Extend the dust grammar to support params in the default partial in
          {>"shared/degree_icon" distance=people.distance name="Don Draper"/}  
          // create a local context with the inline params
          {>>"shared/degree_icon" distance=people.distance name="Don Draper"/} 
+
+Discussion on above
+--------------------
+
+rragan: Defaulting should belong to the partial/reuseable component -- not to the including template. We have tried a simple helper that works more or less adequately for modest-sized partials
+
+<@setDefault showHeader="true" showSecondaryNav="false" showFooter="true">
+    body of partial code
+</setDefault>
+
+By pushing the extra params on the context stack they provide values for missing params and leave supplied values alone. This is all I want from a default mechanism. I'd rather avoid the wrapping required vs. just setting a value that is transparently set and used.  Can you actually merge values into the current context? If you can, I'm worried about side effects this might cause as the partial changes things that others may also be consuming.
+
+I favor extending the compiler syntax to allow params. This would make partials consistent with other parts of the language.
