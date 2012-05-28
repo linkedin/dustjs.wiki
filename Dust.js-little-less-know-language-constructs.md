@@ -319,7 +319,7 @@ Given JSON
                     }]
                 }]
              }],
-            }
+         }
     
 ------------------------------
   
@@ -369,8 +369,7 @@ Another example
             },
             "groups": [{
                 "groupId": 1,
-
-              "discussions": [{
+                "discussions": [{
                     "discussionId": 1,
                     "comments": [{
                         "commentId": 1,
@@ -383,7 +382,7 @@ Another example
                         "commentId": 1,
                     }]
                 }]
-            }, {
+             }, {
                 "groupId": 2,
                 "discussions": [{
                     "discussionId": 1,
@@ -399,7 +398,7 @@ Another example
                     }]
                 }]
               }]
-            }
+          }
 
 
 Note: groups and team are siblings and do not share a common parent, but yet dust can resolve team
@@ -413,7 +412,7 @@ Note: groups and team are siblings and do not share a common parent, but yet dus
        {/groups}
 
 
-It  outputs: x,y,z
+It  outputs: x,y,z ....
 
 
 
