@@ -251,6 +251,204 @@ Dust supports the exists (?) and not exists (^?). Nested exists block easily all
     {/if}
 
 
+Traversing JSON using dust
+-----------------------------------
+
+
+-------------------------------------------------
+
+Given JSON
+
+       {
+            "team": {
+                "projects": [{
+                    "name": "x"
+                }, {
+                    "name": "y"
+                }, {
+                    "name": "z"
+                }],
+                "title": "Presario"
+            },
+            "groups": [{
+                "groupId": 1,
+
+            "team": {
+                "projects": [{
+                    "name": "a1"
+                }, {
+                    "name": "a2"
+                }, {
+                    "name": "a3"
+                }],
+                "title": "Presario"
+            },
+                "discussions": [{
+                    "discussionId": 1,
+                    "comments": [{
+                        "commentId": 1,
+                    }, {
+                        "commentId": 2,
+                    }]
+                }, {
+                    "discussionId": 2,
+                    "comments": [{
+                        "commentId": 1,
+                    }]
+                }]
+            }, {
+                "groupId": 2,
+
+            "team": {
+                "projects": [{
+                    "name": "p1"
+                }, {
+                    "name": "p2"
+                }, {
+                    "name": "p3"
+                }],
+                "title": "Presario"
+            },
+                "discussions": [{
+                    "discussionId": 1,
+                    "comments": [{
+                        "commentId": 1,
+                    }, {
+                        "commentId": 2,
+                    }]
+                }, {
+                    "discussionId": 2,
+                    "comments": [{
+                        "commentId": 1,
+                    }]
+                }]
+            }],
+            "discussions": [{
+                "discussionId": 1,
+                "comments": [{
+                    "commentId": 1,
+                }, {
+                    "commentId": 2,
+                }]
+            }, {
+                "discussionId": 2,
+                "comments": [{
+                    "commentId": 1,
+                }]
+            }]
+        }
+    
+Did you know  the following is possible in dust?
+
+ a block is resolved ( recursively walking up the json  tree )
+   * first, by looking into the immediate child,
+   * then, second, its parent's child
+   * if no parent ( reached the top level ) then, its sibling 
+
+ 
+
+     {#groups}
+      {#discussions}
+       {#comments}
+       {#discussions}
+       {#team}
+         {#projects}
+           print {name} {~n}
+        {/projects}
+        {/team}
+       {/discussions}
+      {/comments}
+     {/discussions}
+    {/groups}
+
+
+
+   It  outputs: a1,a2,a3,p1,p2,p3 ....
+
+
+---------------------
+Another example
+
+
+ 
+         {
+            "team": {
+                "projects": [{
+                    "name": "x"
+                }, {
+                    "name": "y"
+                }, {
+                    "name": "z"
+                }],
+                "title": "Presario"
+            },
+            "groups": [{
+                "groupId": 1,
+
+              "discussions": [{
+                    "discussionId": 1,
+                    "comments": [{
+                        "commentId": 1,
+                    }, {
+                        "commentId": 2,
+                    }]
+                }, {
+                    "discussionId": 2,
+                    "comments": [{
+                        "commentId": 1,
+                    }]
+                }]
+            }, {
+                "groupId": 2,
+        "discussions": [{
+                    "discussionId": 1,
+                    "comments": [{
+                        "commentId": 1,
+                    }, {
+                        "commentId": 2,
+                    }]
+                }, {
+                    "discussionId": 2,
+                    "comments": [{
+                        "commentId": 1,
+                    }]
+                }]
+            }],
+            "discussions": [{
+                "discussionId": 1,
+                "comments": [{
+                    "commentId": 1,
+                }, {
+                    "commentId": 2,
+                }]
+            }, {
+                "discussionId": 2,
+                "comments": [{
+                    "commentId": 1,
+                }]
+            }]
+        }
+
+
+Note: groups and team are siblings and do not share a common parent, but yet dust can resolve team
+
+        {#groups}
+         {#team}
+           {#projects}
+             print {name} {~n}
+          {/projects}
+          {/team}
+       {/groups}
+
+
+It  outputs: x,y,z
+
+
+
+
+
+
+
 ***
 
 # FAQ
