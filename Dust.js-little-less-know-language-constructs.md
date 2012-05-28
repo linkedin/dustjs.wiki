@@ -341,6 +341,8 @@ Given JSON
 
    It  outputs: a1,a2,a3,p1,p2,p3 ....
 
+   Note: team and discussions are siblings, team is not a child of discussions.
+
 Did you know  the following is possible in dust?
 
  a block is resolved ( recursively walking up the json  tree )
