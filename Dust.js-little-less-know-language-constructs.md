@@ -347,19 +347,19 @@ Did you know  the following is possible in dust?
 
  
 
-     {#groups}
-      {#discussions}
-       {#comments}
+      {#groups}
        {#discussions}
-       {#team}
-         {#projects}
-           print {name} {~n}
-        {/projects}
-        {/team}
+        {#comments}
+        {#discussions}
+         {#team}
+           {#projects}
+             print {name} {~n}
+           {/projects}
+          {/team}
+         {/discussions}
+        {/comments}
        {/discussions}
-      {/comments}
-     {/discussions}
-    {/groups}
+      {/groups}
 
 
 
