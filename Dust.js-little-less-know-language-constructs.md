@@ -338,6 +338,26 @@ Given JSON
             }]
         }
     
+------------------------------
+  
+         {#groups}
+          {#discussions}
+           {#comments}
+            {#discussions}
+             {#team}
+               {#projects}
+                print {name} {~n}
+               {/projects}
+             {/team}
+           {/discussions}
+          {/comments}
+        {/discussions}
+       {/groups}
+
+
+
+   It  outputs: a1,a2,a3,p1,p2,p3 ....
+
 Did you know  the following is possible in dust?
 
  a block is resolved ( recursively walking up the json  tree )
@@ -345,25 +365,7 @@ Did you know  the following is possible in dust?
    * then, second, its parent's child
    * if no parent ( reached the top level ) then, its sibling 
 
- 
 
-      {#groups}
-       {#discussions}
-        {#comments}
-        {#discussions}
-         {#team}
-           {#projects}
-             print {name} {~n}
-           {/projects}
-          {/team}
-         {/discussions}
-        {/comments}
-       {/discussions}
-      {/groups}
-
-
-
-   It  outputs: a1,a2,a3,p1,p2,p3 ....
 
 
 ---------------------
