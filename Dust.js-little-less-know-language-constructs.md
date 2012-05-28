@@ -349,7 +349,8 @@ So here is how dust traverses the JSON tree
  a block is resolved ( recursively walking up the json  tree )
    * first, by looking into the immediate child, if it finds it, then we are done
    * if not found, it looks a the parent's children ( in fact in its siblings )
-   * if not found, it walks up the tree and find in the grand parent until it reached the top level ), then even in the top level, where the root is null, finally it looks if any of the siblings in the top level satisfy the condition and it resolves.
+   * if not found, it walks up the tree and trys to find in the grand parents until it reachesthe top level
+   * If it reached the top level, where the root is null, finally it looks if any of the siblings in the top level satisfy the condition and tries to resolve the block reference
    * If none of the above resolves, it gives up
 
 
