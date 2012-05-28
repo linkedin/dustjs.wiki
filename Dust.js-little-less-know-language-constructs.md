@@ -268,11 +268,9 @@ Given JSON
                 }, {
                     "name": "z"
                 }],
-                "title": "Presario"
             },
             "groups": [{
                 "groupId": 1,
-
             "team": {
                 "projects": [{
                     "name": "a1"
@@ -282,10 +280,10 @@ Given JSON
                     "name": "a3"
                 }],
                 "title": "Presario"
-            },
-                "discussions": [{
-                    "discussionId": 1,
-                    "comments": [{
+             },
+               "discussions": [{
+                  "discussionId": 1,
+                  "comments": [{
                         "commentId": 1,
                     }, {
                         "commentId": 2,
@@ -294,21 +292,19 @@ Given JSON
                     "discussionId": 2,
                     "comments": [{
                         "commentId": 1,
-                    }]
+                   }]
                 }]
-            }, {
+             }, {
                 "groupId": 2,
-
-            "team": {
-                "projects": [{
-                    "name": "p1"
-                }, {
-                    "name": "p2"
-                }, {
-                    "name": "p3"
-                }],
-                "title": "Presario"
-            },
+                "team": {
+                  "projects": [{
+                     "name": "p1"
+                   }, {
+                      "name": "p2"
+                  }, {
+                     "name": "p3"
+                  }],
+               },
                 "discussions": [{
                     "discussionId": 1,
                     "comments": [{
@@ -316,27 +312,14 @@ Given JSON
                     }, {
                         "commentId": 2,
                     }]
-                }, {
+                 }, {
                     "discussionId": 2,
                     "comments": [{
                         "commentId": 1,
                     }]
                 }]
-            }],
-            "discussions": [{
-                "discussionId": 1,
-                "comments": [{
-                    "commentId": 1,
-                }, {
-                    "commentId": 2,
-                }]
-            }, {
-                "discussionId": 2,
-                "comments": [{
-                    "commentId": 1,
-                }]
-            }]
-        }
+             }],
+            }
     
 ------------------------------
   
@@ -402,7 +385,7 @@ Another example
                 }]
             }, {
                 "groupId": 2,
-        "discussions": [{
+                "discussions": [{
                     "discussionId": 1,
                     "comments": [{
                         "commentId": 1,
@@ -415,21 +398,8 @@ Another example
                         "commentId": 1,
                     }]
                 }]
-            }],
-            "discussions": [{
-                "discussionId": 1,
-                "comments": [{
-                    "commentId": 1,
-                }, {
-                    "commentId": 2,
-                }]
-            }, {
-                "discussionId": 2,
-                "comments": [{
-                    "commentId": 1,
-                }]
-            }]
-        }
+              }]
+            }
 
 
 Note: groups and team are siblings and do not share a common parent, but yet dust can resolve team
