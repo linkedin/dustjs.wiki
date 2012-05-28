@@ -354,6 +354,8 @@ So here is how dust traverses the JSON tree
    * If none of the above resolves, it gives up
 
 
+Summary : Dust.js does *bottom up traversing from a section, not top down traversing*
+
 
 
 ---------------------
