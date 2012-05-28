@@ -279,7 +279,6 @@ Given JSON
                 }, {
                     "name": "a3"
                 }],
-                "title": "Presario"
              },
                "discussions": [{
                   "discussionId": 1,
@@ -341,14 +340,17 @@ Given JSON
 
    It  outputs: a1,a2,a3,p1,p2,p3 ....
 
-   Note: team and discussions are siblings, team is not a child of discussions.
+*How does this work?*
 
-Did you know  the following is possible in dust?
+team and discussions are siblings, team is not a child of discussions. Also, team and discussions are not children of comments either.
+
+So here is how dust traverses the JSON tree
 
  a block is resolved ( recursively walking up the json  tree )
-   * first, by looking into the immediate child,
-   * then, second, its parent's child
-   * if no parent ( reached the top level ) then, its sibling 
+   * first, by looking into the immediate child, if it finds it, then we are done
+   * if not found, it looks a the parent's children ( in fact in its siblings )
+   * if not found, it walks up the tree and find in the grand parent until it reached the top level ), then even in the top level, where the root is null, finally it looks if any of the siblings in the top level satisfy the condition and it resolves.
+   * If none of the above resolves, it gives up
 
 
 
