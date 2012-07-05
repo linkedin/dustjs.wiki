@@ -1,6 +1,6 @@
-# Dust.js little less know constructs
+# Dust little less know constructs
 
-Dust Templating provides features to reuse and write DRY markup. Here are some of the concepts that can be used together to create resusable Dust UI components/ modules.
+Dust templating provides features to reuse and write DRY markup. Here are some of the concepts that can be used together to create resusable Dust UI components/ modules.
 
 Template Inheritance
 ----------------------------
@@ -251,7 +251,7 @@ Dust supports the exists (?) and not exists (^?). Nested exists block easily all
     {/if}
 
 
-Traversing JSON using dust
+Traversing JSON using Dust
 -----------------------------------
 
 
@@ -344,7 +344,7 @@ Given JSON
 
 team and discussions are siblings, team is not a child of discussions. Also, team and discussions are not children of comments either.
 
-So here is how dust traverses the JSON tree
+So here is how Dust traverses the JSON tree
 
  a block is resolved ( recursively walking up the json  tree )
    * first, by looking into the immediate child, if it finds it, then we are done
@@ -354,7 +354,7 @@ So here is how dust traverses the JSON tree
    * If none of the above resolves, it gives up
 
 
-Summary : Dust.js does *bottom up traversing from a section, not top down traversing*
+Summary : Dust does *bottom up traversing from a section, not top down traversing*
 
 
 
@@ -408,7 +408,7 @@ Another example
           }
 
 
-Note: groups and team are siblings and do not share a common parent, but yet dust can resolve team
+Note: groups and team are siblings and do not share a common parent, but yet Dust can resolve team
 
         {#groups}
          {#team}
