@@ -1,7 +1,7 @@
 Goal
 --------
 
-Most often we have markup that needs to be re-used across different pages and use cases. Dust already provides constructs to write partials and inherit and extend templates. But writing reusable, local or dust defined default scoped partials/components, with support for branching logic, default/ fallback values, inline documentation for the expected params is not always easy. We have been exploring a few options on how to use one ore more of these inbuilt constructs effectively to support the common use cases that are shared across different pages/apps at LinkedIn.
+Most often we have markup that needs to be re-used across different pages and use cases. Dust already provides constructs to write partials and inherit and extend templates. But writing reusable, local or Dust defined default scoped partials/components, with support for branching logic, default/ fallback values, inline documentation for the expected params is not always easy. We have been exploring a few options on how to use one ore more of these inbuilt constructs effectively to support the common use cases that are shared across different pages/apps at LinkedIn.
 
 How to build reusable partials/templates? 
 ---
@@ -29,7 +29,7 @@ Comparing Helpers (with @ syntax)  and Partials with ( with > syntax )
 1. client rendered, inline to the template, can be rendered on server with JS engine. Since we expect to server-side render the same template, we strictly enforce no DOM manipulation in the helpers
 2. anything possible in Javascript can be done in a helper tag, a helper tag itself can include partials in the body
 3. they are not limited to being lambda's in JSON, hence cacheable on CDN as any other Javascript 
-4. context modification on the fly to append more info to the given JSON, or if required create a new local context using dust.makebase
+4. context modification on the fly to append more info to the given JSON, or if required create a new local context using `dust.makebase`
 
 *Partials with {>partial/} syntax*
 
@@ -84,7 +84,7 @@ Solution 3: Generic @partial/@invoke a partial helper that can render any partia
       {/people}
 
 
-- One more aspect we have not touched upon, do we want a local scope in the @partial block or allow the degree_icon to access the parent scope. With @partial it is easy to use a scope="local" param and then use that info in the @partial helper to either use the existing context while rendering the body chunk or create a new context using dust.makebase. Default values can be defined in the partial, but to be generic enough we need some convention. One way is for every param we need to pass in a default value, like the below
+- One more aspect we have not touched upon, do we want a local scope in the @partial block or allow the degree_icon to access the parent scope. With @partial it is easy to use a scope="local" param and then use that info in the @partial helper to either use the existing context while rendering the body chunk or create a new context using `dust.makebase`. Default values can be defined in the partial, but to be generic enough we need some convention. One way is for every param we need to pass in a default value, like the below
 
         {#people}
          {@partial distance=people.distance def_distance="2" name="Don Draper" def_name="None"}
@@ -103,9 +103,9 @@ Solution 4 : Use the @partial generic helper, but the onus of defining the defau
           {/param}
  
         
-Solution 5 : Extend the Dust grammar to support params in the default partial invocation syntax instead of using the @partial helper to pass args/params. This is probably the most clean one. Still use the @param helper to define the defaults and expected values inside the partial template. Since every partial invoked with the > uses the default dust scoping rules to navigate the json context, if at all we need only the local context, use  >> (Proposed enhancement) to distinguish between local scoped partial vs how the default dust partial works.
+Solution 5 : Extend the Dust grammar to support params in the default partial invocation syntax instead of using the @partial helper to pass args/params. This is probably the most clean one. Still use the @param helper to define the defaults and expected values inside the partial template. Since every partial invoked with the > uses the default Dust scoping rules to navigate the json context, if at all we need only the local context, use  >> (Proposed enhancement) to distinguish between local scoped partial vs how the default Dust partial works.
 
-         // uses default dust scoping rules
+         // uses default Dust scoping rules
          {>"shared/degree_icon" distance=people.distance name="Don Draper"/}  
          // create a local context with the inline params
          {>>"shared/degree_icon" distance=people.distance name="Don Draper"/} 
