@@ -1,6 +1,6 @@
 ## Dust Scoping
 
-When working with complex JSON where keys are not necessarily defined, we might get surprised when dust.js finds values in other places. For example, if you have the JSON key "name" in multiple places, but misspell one to "nom" you might be surprised when dust.js walked up the JSON tree and found "name" in the parent or one of it immediate child.
+When working with complex JSON where keys are not necessarily defined, we might get surprised when Dust finds values in other places. For example, if you have the JSON key "name" in multiple places, but misspell one to "nom" you might be surprised when Dust walked up the JSON tree and found "name" in the parent or one of it immediate child.
 
 
 
@@ -17,7 +17,7 @@ When working with complex JSON where keys are not necessarily defined, we might 
 
 
 
-dust references are evaluated by:
+Dust references are evaluated by:
 
 * immediate children of the current context OR 
 * the immediate children of the parent context (looping until it hits the root)
@@ -32,7 +32,7 @@ dust references are evaluated by:
       {.} 
     {/name} 
     
-    -- will display the value of name if it exists, if not gives up. The dot operator forces dust to search in the scope of name only
+    -- will display the value of name if it exists, if not gives up. The dot operator forces Dust to search in the scope of name only
 
 ### If the variable is not defined here, stop looking... oh by the way look at these grand children.
 
@@ -60,7 +60,7 @@ then variables are evaluated by:
        {name} 
      {/projects}
     
-   --  will display name inside projects if it exists, if not gives up. The dot operator forces dust to search for the "name" in the scope of projects only
+   --  will display name inside projects if it exists, if not gives up. The dot operator forces Dust to search for the "name" in the scope of projects only
 
 *Example 3*
 
