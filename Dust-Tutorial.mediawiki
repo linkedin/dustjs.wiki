@@ -268,3 +268,49 @@ The @eq (for example) can be used without a {@select}. The most common pattern o
 
 ====  {@contextDump} - contextDump helper ====
 The contextDump helper outputs the current context  portion of the JSON data model to the output stream. This can help with debugging if you suspect the context data is not as expected or you aren't sure what the current context is. Remove it when done debugging.
+
+
+== Blocks and Inline Partials ==
+An important need in developing a multi-page web application is to have common elements of the pages defined just once and shared by all pages (Don't Repeat Yourself). Dust provides this with the concept of blocks. Consider a common case where several pages share a header and footer but have different body content.
+
+Blocks in the base template can contain default content and a child template can override that content. A block tag has the form {+name}default Content{/name}. In the following example, the base template has three blocks: pageHeader, bodyContent, and pageFooter. The pageHeader and pageFooter have default content that is shown if the child template does not override them.
+
+'''Base template'''
+<pre>
+<div class="page">
+  <h1>{+pageHeader}PayPal{/pageHeader}</h>
+  <div class="bodyContent">
+    {+bodyContent/}
+  </div>
+  <div class="footer">
+    {+pageFooter}
+       <hr>
+       <a href="/contactUs">Contact Us</a>
+    {/pageFooter}
+  </div>
+</div>
+</pre>
+
+Now that we have defined a base template with named blocks pageHeader, bodyContent, pageFooter , let's look at how a child template can use it to supply body content and override the pageFooter. First, you insert the base template as a partial. Then you use one or more "inline partials" defining the values for the named blocks in the template.
+
+'''Child template'''
+<pre>
+{! First, insert the base template as a partial !}
+{>"shared/base_template"/}
+
+{! Then populate the base template named blocks. Supply the desired bodyContent and pageFooter !}
+{<bodyContent}
+<p>These are your current settings:</p>
+<ul>
+  <li>xxxx</li>
+  <li>yyy</li>
+</ul>
+{/bodyContent}
+{<pageFooter}
+       <hr>
+       <a href="/contactUs">About Us</a> |
+       <a href="/contactUs">Contact Us</a>
+{/pageFooter}
+</pre>
+
+Note that inline partials like {&lt;name}xxx{/name}, define "name" globally within the template. While this might be useful, remember the pains caused by global variables in JavaScript and use these with the knowledge that others can stomp on your chosen name inadvertently.
