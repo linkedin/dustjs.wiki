@@ -152,7 +152,7 @@ While you can specify a non-leaf object as a parameter, e.g.
       {foo.name}
   {/A.B}</pre>
 
-you cannot anything useful with it since the {foo.name} reference is going to look for foo in the current context but that context is the element of the current iteration of the section #A.B (in this case just the name: "Bob", value). Therefore, "foo" won't be found. {foo} is on the context stack but one level higher than the current element iteration so unreachable by a path reference.
+you cannot do anything useful with it since the {foo.name} reference is going to look for foo in the current context but that context is the element of the current iteration of the section #A.B (in this case just the name: "Bob", value). Therefore, "foo" won't be found. The foo parameter is on the context stack but one level higher than the current element iteration so unreachable by a path reference.
 
 == Logic in Templates ==
 
