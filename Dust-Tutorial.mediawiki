@@ -89,7 +89,7 @@ After {#A.B} our context is "B" and since we set the context by a path, we canno
 
 Another way to use a value outside your context is to pass the value into the section as a parameter (we will talk more about parameters soon). Here is an example of how to access A.name within the {#A.B} context using a parameter on the {#A.B} section
 
-{#A.B param="A.name"} name in B={name} name in A: {param} {/A.B}
+{#A.B param=A.name} name in B={name} name in A: {param} {/A.B}
 
 == Explicit context setting ==
 Normally the visibility of data from the model is controlled by your context that is set by section tags plus the ability to access values by key reference {name} and to reset context based on a key-style section reference {#outerName}. There is another way to control and limit visibility for a block of code. The notation {#name:name2}.... {/name} will do that.
@@ -137,14 +137,23 @@ As we saw earlier, values from the data model can also be passed. Consider
   {/A.B}
 </pre>
 
-This will output "Albert Bob root2".
+This will output "Albert Bob root2". It's important to understand the context at the point the parameter values are established. With foo=A.name above, A.name is evaluated before the context is moved to A.B, thus A.name is accessible.
 
-One subtle point, the parameter values with key references interpolated in strings are evaluated in the context of the section using them. Therefore, the following will just output "B root2" because {A.name} is not accessible from the {#A.B} context as we learned earlier.
+However, if the parameter values are interpolated into strings, they are evaluated in the context of the section using them. Therefore, the following will just output "B root2" because {A.name} is not accessible from the {#A.B} context.
 
 <pre>
   {#A.B foo="{A.name}" bar="{anotherName}" }
       {foo} {name} {bar}
   {/A.B}</pre>
+
+While you can specify a non-leaf object as a parameter, e.g.
+<pre>
+  {#A.B foo=A }
+      {foo.name}
+  {/A.B}</pre>
+
+you cannot anything useful with it since the {foo.name} reference is going to look for foo in the current context but that context is the element of the current iteration of the section #A.B (in this case just the name: "Bob", value). Therefore, "foo" won't be found. {foo} is on the context stack but one level higher than the current element iteration so unreachable by a path reference.
+
 == Logic in Templates ==
 
 Templates with logic versus "logic-less" templates is a hotly debated point among template language designer and users. dust straddles the divide by adopting a "less logic" stance. We all know that real business logic does not belong in the presentation layer, but what about simple presentation-oriented things like coloring alternate rows in table or marking the selected option in a &lt;select&gt; dropdown? It seems equally wrong to ask the controller/business logic code to compute these down to simple booleans in order to reduce the logic in the presentation template. This route just lead to polluting the business layer code with presentation-oriented logic.
