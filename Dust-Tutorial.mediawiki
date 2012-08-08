@@ -31,7 +31,7 @@ The simplest form is just {name} and is called a key. It references a value from
 
 As you go through this tutorial, you might get the urge to experiment. You can easily do this at the original dust github page (http://akdubya.github.com/dustjs/). Note that a couple of the helpers mentioned later (if, select, etc.) were not part of the initial version so will not work if you try them. Just put your template in the upper left box, the data model in the upper right and click in the bottom right box to trigger running the template against the data. The lower left box shows the compiled JavaScript.
 
----+++ More on dust output
+=== More on dust output ===
 
 Things worth knowing:
 * If there is no value found for a key, nothing is output
