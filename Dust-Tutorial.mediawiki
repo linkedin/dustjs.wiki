@@ -201,6 +201,23 @@ The partial reference syntax {&gt;name /} also supports paths so you can have a 
 
 Like sections, partials accept parameters so you can build reusable components that are parameterizable easily. This gives you the same foundation for building libraries as other languages. By passing all the data into the partial using parameters, you isolate the partial from any dependence on the context when it is invoked. So you might have things like {&gt;header mode="classic" /} to control the header behavior.
 
+One caution though, if you use parameters to pass an object like:
+
+<pre>
+  homeAddress: {
+    street: "1 Main St",
+    city: "Anytown"
+  }
+</pre>
+
+{>displayAddress address=homeAddress /}
+
+then you will not be able to reference {address.street} or {address.city} in the body of the partial. These get treated as a path reference and the params are higher in the context stack at the point of reference so cannot be found. You need to code such things as:
+
+{#address}
+  {street} {city}
+{/address}
+
 Note that you can also use dynamic partials.
 
 <pre>
