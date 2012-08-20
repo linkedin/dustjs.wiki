@@ -47,6 +47,12 @@ Things worth knowing:
 ** Hello {name|jp} parse JSON string to object
 * Filters can be chained &ndash; Hello {name|s|h}
 * Special chars {~n} &ndash; newline, {~r} &ndash;CR, {~lb} - left bracket, {~rb} - right bracket, {~s} - space in case you need to output these characters
+
+== Sections ==
+A section is a dust tag of the form {#names}...{/names}. It is the way you iterate over data in dust.  What happens is the current context (more on context shortly) is set to the "names" part of your JSON data. If names is an array, the body wrapped by the section tag is executed for each element of the array. If the element is not an array, the body will just be executed once. If the "names" element does not exist or is empty, the body will be skipped.
+
+During the execution of the section iteration, two variables are defined: $idx - the index of the current iteration starting with zero and $len - the number of elements in the data being iterated. Note: currently $idx and $len are only defined if the array elements are objects. The values are not defined for simple types like string (see @idx helper if you have this case).
+
 == Sections and Context ==
 
 So if I have two instances of name: value in my JSON, how does dust decide which one to use to satisfy {name}?
