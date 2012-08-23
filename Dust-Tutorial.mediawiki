@@ -51,7 +51,7 @@ Things worth knowing:
 == Sections ==
 A section is a dust tag of the form {#names}...{/names}. It is the way you iterate over data in dust.  What happens is the current context (more on context shortly) is set to the "names" part of your JSON data. If names is an array, the body wrapped by the section tag is executed for each element of the array. If the element is not an array, the body will just be executed once. If the "names" element does not exist or is empty, the body will be skipped.
 
-During the execution of the section iteration, two variables are defined: $idx - the index of the current iteration starting with zero and $len - the number of elements in the data being iterated. Note: currently $idx and $len are only defined if the array elements are objects. The values are not defined for simple types like string (see @idx helper if you have this case).
+During the execution of the section iteration, two variables are defined: $idx - the index of the current iteration starting with zero and $len - the number of elements in the data being iterated. Note: currently $idx and $len are only defined if the array elements are objects. The values are not defined for simple types like string (see @idx helper if you have this case) They will work for arrays of simple types in the first post 1.0 release.
 
 == Sections and Context ==
 
@@ -303,6 +303,31 @@ The @eq (for example) can be used without a {@select}. The most common pattern o
 ====  {@contextDump} - contextDump helper ====
 The contextDump helper outputs the current context  portion of the JSON data model to the output stream. This can help with debugging if you suspect the context data is not as expected or you aren't sure what the current context is. Remove it when done debugging.
 
+
+====  {@math} - math helper,  Available in dust 1.1 release ====
+The math helper provides simple computational capabilities. Operations supported are: add, subtract, multiply, divide, mod,abs, floor, and ceil. The general syntax is:
+<pre>
+{@math key="operand1" method="mathOpName" operand="operand2" eq="value" /}
+</pre>
+If the eq parameter is provided,  the values of the key and eq param are compared for equality and a boolean result returned.  If eq is not present, the helper computes a result using the key, method, and operand values. Some examples will clarify:
+
+<pre>
+{@math key="16" method="add" operand="4"/}  - Result will be 20
+{@math key="16.5" method="floor"/} - Result will be 16
+{@math key="16.5" method="ceil"/} - Result will be 17
+{@math key="-8" method="abs"/} - Result will be 8
+{@math key="{$idx}" method="mod" operand="2"/} - Return 0 or 1 according to $idx value
+{@math key="15" eq="16/} outputs false since the key and eq values are not equal
+</pre>
+
+====  {@size} - size helper,  Available in dust 1.1 release ====
+The size helper computes the size of the subject param. Values computed depend on the type of the subject parameter and are as follows:
+* Array - number of elements
+* String - length of the string
+* Number - Value of the number
+* Undefined, 0, empty string - zero
+* Object - Number of properties in the object
+* Any other value - length after conversion to string
 
 == Blocks and Inline Partials ==
 An important need in developing a multi-page web application is to have common elements of the pages defined just once and shared by all pages (Don't Repeat Yourself). Dust provides this with the concept of blocks. Consider a common case where several pages share a header and footer but have different body content.
