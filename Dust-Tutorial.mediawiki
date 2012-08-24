@@ -307,9 +307,9 @@ The contextDump helper outputs the current context  portion of the JSON data mod
 ====  {@math} - math helper,  Available in dust 1.1 release ====
 The math helper provides simple computational capabilities. Operations supported are: add, subtract, multiply, divide, mod,abs, floor, and ceil. The general syntax is:
 <pre>
-{@math key="operand1" method="mathOpName" operand="operand2" eq="value" /}
+{@math key="operand1" method="mathOpName" operand="operand2" /}
 </pre>
-If the eq parameter is provided,  the values of the key and eq param are compared for equality and a boolean result returned.  If eq is not present, the helper computes a result using the key, method, and operand values. Some examples will clarify:
+The helper computes a result using the key, method, and operand values. Some examples will clarify:
 
 <pre>
 {@math key="16" method="add" operand="4"/}  - Result will be 20
@@ -317,7 +317,6 @@ If the eq parameter is provided,  the values of the key and eq param are compare
 {@math key="16.5" method="ceil"/} - Result will be 17
 {@math key="-8" method="abs"/} - Result will be 8
 {@math key="{$idx}" method="mod" operand="2"/} - Return 0 or 1 according to $idx value
-{@math key="15" eq="16/} outputs false since the key and eq values are not equal
 </pre>
 
 ====  {@size subject="xxx"} - size helper,  Available in dust 1.1 release ====
