@@ -177,9 +177,9 @@ dust provides some simple logic mechanisms and trusts you to be sensible in mini
 Assuming a data model containing an element "friends": ["Hurley", "Kate", "Sawyer", "Desmond"]. the section {#friends} will iterate over each element of the friends array and output the "{name} is my friend," sentence. If, however, friends is an empty array or does not exist, the {:else} block will be executed and output "You have no friends :(".
 
 There are two other special section notations that provide conditional testing:
-* {?name} tests the existence of name in the current context
+* {?name} tests the existence of name in the current context.
 * {^name} tests the non-existence of name in the current context
-A good example of the use of these is to suppress the &lt;ul&gt; tag when the li's being iterated have no elements.
+Note that if "name" does exist, it is evaluated and the JavaScript truthy/falsey test used (e.g "" will evaluate to false) A good example of the use of these is to suppress the &lt;ul&gt; tag when the li's being iterated have no elements.
 
 <pre>
 {?tags}
