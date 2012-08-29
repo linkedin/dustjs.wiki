@@ -72,9 +72,12 @@ Follow to the next step just if you want to share your amazing new features with
 
   Now with the unit test created and passing, we only have to open your github dust page, and press the button "Pull request". 
 
-  You will add a great description explaining: 
+  You will add a great description explaining:
+ 
     * why you decide to implement this feature.
+
     * In which cases it will be useful.
+
     * How to use it (if it is needed) 
 
 After that press the send button.
