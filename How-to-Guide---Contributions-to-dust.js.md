@@ -1,6 +1,4 @@
-# how to contribute to dustjs
-
-# Contribute :)
+# How to start?
 
 Are you planning to contribute with dustjs-linkedin? well here you will find all the steps to start working.
 
