@@ -108,7 +108,7 @@ Are you planning to contribute again with dustjs-linkedin but your fork is legac
 
 `git push origin branchName`
 
-## fifth
+## Fifth
     
 Make your changes and then follow the steps mentioned below to share your changes. 
 
