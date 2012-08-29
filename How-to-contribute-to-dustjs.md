@@ -110,7 +110,7 @@ Are you planning to contribute again with dustjs-linkedin but your fork is legac
 
 ## Fifth
     
-Make your changes and then follow the steps mentioned below to share your changes. 
+Make your changes and then follow the steps mentioned above to share your changes. 
 
 # Github tricks!
 
