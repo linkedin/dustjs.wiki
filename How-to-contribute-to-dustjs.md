@@ -8,7 +8,7 @@ Are you planning to contribute with dustjs-linkedin? well here you will find all
 
 ### Get the code from github! 
 
-  For this, you will need a github account,? If you do not have one already, create [here](https://github.com/signup/free).
+  For this, you will need a github account,? If you do not have one already, create one [here](https://github.com/signup/free).
 
   After creating your github account, fork the dust repository and get your own copy where you can play with it.
 
