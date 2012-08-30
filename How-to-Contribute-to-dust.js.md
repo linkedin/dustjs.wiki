@@ -1,70 +1,64 @@
 # How to start?
 
-Are you planning to contribute with dustjs-linkedin? well here you will find all the steps to start working.
+Here are the steps to get you started.
 
-## First:
-
+## Step 1
 ### Get the code from github! 
 
-  For this, you will need a github account,? If you do not have one already, create one [here](https://github.com/signup/free).
+For this, you will need a github account,? If you do not have one already, create one [here](https://github.com/signup/free). After creating your github account, fork the dust repository and get your own copy where you can play with it.
 
-  After creating your github account, fork the dust repository and get your own copy where you can play with it.
+### How to get the code?
 
-### how to get the code?
+     git clone git://github.com/linkedin/dustjs.git 
 
-  git clone YourDustRepoUrl (You will find the url easily at the top of the github page. You can use the http url if you haven't configured your ssh keys but we recommend to configure your
-  ssh keys in github and use the ssh url)
+You will find the url easily at the top of the github page. You can use the http url if you haven't configured your ssh keys but we recommend to configure your ssh keys in github and use the ssh url)
 
-## Second:
+## Step 1
 
 ### Start working!
 
 What are you going to change in dustjs? are you going to fix a bug or develop a new feature? Either ways create a new branch. 
 
-`git checkout -b "branchName"`
+      git checkout -b "branchName"
 
-## Third:
+## Step 3:
 
 ### Make the changes!
 
-  If you are writing new code for dustjs please don't forget to follow the js doc conventions. Ok you know nothing about js conventions, 
-  you could start reading [this](https://github.com/linkedin/idiomatic.js).
+If you are writing new code for dustjs please don't forget to follow the js doc conventions. Ok you know nothing about js conventions, you could start reading [here](https://github.com/linkedin/idiomatic.js).
 
-## Fourth:
+## Step 4:
 
 ### Push your changes!
 
-  If you are reading this is because i am dead, I am joking :p, if you are reading this is because you have finished your changes and you want to push them.
-
   Well let's start by committing the changes locally.
 
-`//show me the files changed`
+`//Now show me the files changed`
 
 `git status`
 
-`//add each changed file to commit`
+`//Now add each changed file to commit`
 
 `git add fileName`
 
 `//commit your changes locally`
 
-`git commit -m "this is a really impressive message that describes perfectly what I did"`
+`git commit -m "this is a message that describes perfectly what I did"`
 
 
 if you fixed an issue with your changes and you want to close it, don't forget to mention the issue in the commit message. For example if you want to close the issue 123 you should add "GH-123".
 
 `//send the committed changes to your github repository`
 
-`git push origin branchName` **(this is the name used in the step two)**
+`git push origin branchName` **(this is the name used in the Step 2)**
 
-Follow to the next step just if you want to share your amazing new features with the dust community.
+Follow to the next step just if you want to share your changes with the dust community.
 
-## Fifth:
+## Step 5
 
 ### Create a pull request!
 
   Did you add unit tests for your changes?. If not, it is time to add them because we are not going to merge any pull request without unit tests and documentation. 
-  we are not joking now, don't send a pull request without unit tests because it will be closed inmediately.
 
   If you don't know how to create unit test for dust, don't worry we have a real good wiki, beside you will find a readme file for test in the test folder.
 
@@ -82,34 +76,34 @@ After that press the send button.
 
   Congratulation, you have sent your first pull request. 
 
-# Contribute again :) :)
+# Contribute again !!
 Are you planning to contribute again with dustjs-linkedin but your fork is legacy. Stop don't delete it, just update it!
 
-## First:
+## Step 1
 
 ### Add a new Remote
 
-`git remote add remoteName repoUrl`
+  git remote add remoteName repoUrl 
 
-## Second:
+## Step 2
     
 ### Fetch it
 
-`git fetch remoteName`
+ git fetch remoteName 
 
-## Third
+## Step 3
     
 ### Merge it into your current branch
 
-`git merge remoteName/branchName`
+ git merge remoteName/branchName
 
-## Fourth
+## Step 4
     
 ### Push it
 
-`git push origin branchName`
+  git push origin branchName
 
-## Fifth
+## Step 5
     
 Make your changes and then follow the steps mentioned above to share your changes. 
 
