@@ -35,21 +35,21 @@ If you are writing new code for dustjs please don't forget to follow the js doc 
 
   * Now show me the files changed
 
-     git status
+         git status
 
   * Now add each changed file to commit
 
-     git add fileName`
+         git add fileName`
 
   * Commit your changes locally
 
-     git commit -m "this is a message that describes perfectly what I did"
+         git commit -m "this is a message that describes perfectly what I did"
 
 If you fixed an issue with your changes and you want to close it, don't forget to mention the issue in the commit message. For example if you want to close the issue 123 you should add "GH-123".
 
   * Send the committed changes to your github repository`
 
-      git push origin branchName` **(this is the name used in the Step 2)**
+        git push origin branchName` **(this is the name used in the Step 2)**
 
 Follow to the next step just if you want to share your changes with the dust community.
 
@@ -65,7 +65,7 @@ Follow to the next step just if you want to share your changes with the dust com
 
   You will add a great description explaining:
  
-    * why you decide to implement this feature.
+    * Why you decide to implement this feature.
     * In which cases it will be useful.
     * How to use it (if it is needed) 
 
