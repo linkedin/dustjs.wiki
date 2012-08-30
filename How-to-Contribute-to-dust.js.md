@@ -33,24 +33,23 @@ If you are writing new code for dustjs please don't forget to follow the js doc 
 
   Well let's start by committing the changes locally.
 
-`//Now show me the files changed`
+  ## Now show me the files changed
 
-`git status`
+     git status
 
-`//Now add each changed file to commit`
+  ## Now add each changed file to commit
 
-`git add fileName`
+     git add fileName`
 
-`//commit your changes locally`
+  ## Commit your changes locally`
 
-`git commit -m "this is a message that describes perfectly what I did"`
+     git commit -m "this is a message that describes perfectly what I did"
 
+If you fixed an issue with your changes and you want to close it, don't forget to mention the issue in the commit message. For example if you want to close the issue 123 you should add "GH-123".
 
-if you fixed an issue with your changes and you want to close it, don't forget to mention the issue in the commit message. For example if you want to close the issue 123 you should add "GH-123".
+  ## send the committed changes to your github repository`
 
-`//send the committed changes to your github repository`
-
-`git push origin branchName` **(this is the name used in the Step 2)**
+    git push origin branchName` **(this is the name used in the Step 2)**
 
 Follow to the next step just if you want to share your changes with the dust community.
 
@@ -67,9 +66,7 @@ Follow to the next step just if you want to share your changes with the dust com
   You will add a great description explaining:
  
     * why you decide to implement this feature.
-
     * In which cases it will be useful.
-
     * How to use it (if it is needed) 
 
 After that press the send button.
@@ -83,19 +80,19 @@ Are you planning to contribute again with dustjs-linkedin but your fork is legac
 
 ### Add a new Remote
 
-  git remote add remoteName repoUrl 
+     git remote add remoteName repoUrl 
 
 ## Step 2
     
 ### Fetch it
 
- git fetch remoteName 
+    git fetch remoteName 
 
 ## Step 3
     
 ### Merge it into your current branch
 
- git merge remoteName/branchName
+ g  it merge remoteName/branchName
 
 ## Step 4
     
@@ -113,8 +110,8 @@ Make your changes and then follow the steps mentioned above to share your change
 
 You can easily diff two branches. Using a special url you can do a quick diff of the changes between two branches, see the list of commits, and which files have changed.
 
-This is usefull when you want to have an overview of the work.
+This is usefull when you want to have an overview of the work.The url to compare branches is : 
+    RepoUrl/compare/branchName...AnotherBranchName
 
-The url to compare branches is : **RepoUrl/compare/branchName...AnotherBranchName**
-
-**Example**: https://github.com/jairodemorais/dustjs/compare/master...issue106
+**Example**: 
+    https://github.com/jairodemorais/dustjs/compare/master...issue106
