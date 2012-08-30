@@ -33,15 +33,15 @@ If you are writing new code for dustjs please don't forget to follow the js doc 
 
   Well let's start by committing the changes locally.
 
-  ## Now show me the files changed
+  *Now show me the files changed
 
      git status
 
-  ## Now add each changed file to commit
+  *Now add each changed file to commit
 
      git add fileName`
 
-  ## Commit your changes locally`
+  *Commit your changes locally`
 
      git commit -m "this is a message that describes perfectly what I did"
 
@@ -92,7 +92,7 @@ Are you planning to contribute again with dustjs-linkedin but your fork is legac
     
 ### Merge it into your current branch
 
- g  it merge remoteName/branchName
+    git merge remoteName/branchName
 
 ## Step 4
     
@@ -112,6 +112,5 @@ You can easily diff two branches. Using a special url you can do a quick diff of
 
 This is usefull when you want to have an overview of the work.The url to compare branches is : 
     RepoUrl/compare/branchName...AnotherBranchName
-
-**Example**: 
+    
     https://github.com/jairodemorais/dustjs/compare/master...issue106
