@@ -5,16 +5,16 @@ Veena Basavaraj - LinkedIn ( Edits )
 
 == Why JavaScript Templating? ==
 
-There are a number of advantages provided by implementing templates in JavaScript with the dust template rendering solution. They include:
+There are a number of advantages provided by implementing templates in JavaScript with the Dust template rendering solution. They include:
 * Dust templates are compiled to JavaScript for speed of execution
-* Since JavaScript is cacheable, dust templates can be sent to a browser once and reused which is not the case with server-side generated JSP pages
-* In addition to being cacheable, the dust templates compiled to JavaScript can be served from a CDN for faster loading
+* Since JavaScript is cacheable, Dust templates can be sent to a browser once and reused which is not the case with server-side generated JSP pages
+* In addition to being cacheable, the Dust templates compiled to JavaScript can be served from a CDN for faster loading
 * No need for UI developers to start a Tomcat server -- much faster cycle time, less issues
 * Continuing acceleration of JavaScript performance in browsers continues to make client-side work faster
 * Write once and can run the same on both the client (browser) and server using JS engine such as V8/rhino
-== Show me some dust ==
+== Show me some Dust ==
 
-A quick sample is often the best way to get a general sense of something. In that vein, here is a simple dust template on the left and it's JSON data on the right.
+A quick sample is often the best way to get a general sense of something. In that vein, here is a simple Dust template on the left and it's JSON data on the right.
 
 {|
 | {title}<br/>   &lt;ul&gt;<br />&#160;&#160;{#names}<br />&#160;&#160;&#160;&#160;&lt;li&gt;<br />&#160;&#160;&#160;&#160;&#160;&#160;{name}<br />&#160;&#160;&#160;&#160;&lt;/li&gt;<br />&#160;&#160;{/names}<br />&lt;/ul&gt; 
@@ -32,7 +32,7 @@ The simplest form is just {name} and is called a key. It references a value from
 
 As you go through this tutorial, you might get the urge to experiment. You can easily do this at the [original dust github page)](http://akdubya.github.com/dustjs/). Note that a couple of the helpers mentioned later (if, select, etc.) were not part of the initial version so will not work if you try them. Just put your template in the upper left box, the data model in the upper right and click in the bottom right box to trigger running the template against the data. The lower left box shows the compiled JavaScript.
 
-=== More on dust output ===
+=== More on Dust output ===
 
 Things worth knowing:
 * If there is no value found for a key, nothing is output
@@ -50,15 +50,15 @@ Things worth knowing:
 * Special chars {~n} &ndash; newline, {~r} &ndash;CR, {~lb} - left bracket, {~rb} - right bracket, {~s} - space in case you need to output these characters
 
 == Sections ==
-A section is a dust tag of the form {#names}...{/names}. It is the way you iterate/loop over data in dust.  What happens is the current context (more on context shortly) is set to the "names" part of your JSON data. If names is an array, the body wrapped by the section tag is executed for each element of the array. If the element is not an array, the body will just be executed once. If the "names" element does not exist or is empty, the body will be skipped.
+A section is a Dust tag of the form {#names}...{/names}. It is the way you iterate/loop over data in Dust.  What happens is the current context (more on context shortly) is set to the "names" part of your JSON data. If names is an array, the body wrapped by the section tag is executed for each element of the array. If the element is not an array, the body will just be executed once. If the "names" element does not exist or is empty, the body will be skipped.
 
 During the execution of the section iteration, two variables are defined: $idx - the index of the current iteration starting with zero and $len - the number of elements in the data being iterated. Note: currently $idx and $len are only defined if the array elements are objects. The values are not defined for simple types like string (see @idx helper if you have this case) They will work for arrays of simple types in the first post 1.0 release.
 
 == Sections and Context ==
 
-So if I have two instances of name: value in my JSON, how does dust decide which one to use to satisfy {name}?
+So if I have two instances of name: value in my JSON, how does Dust decide which one to use to satisfy {name}?
 
-dust has a concept of context to provide rules around how a value is found in the JSON model. When you use a section reference like {#name}....{/name} dust sets it's context to the portion of the JSON model identified by name. When you first start execution, the context is set to the outermost level of the JSON object. Thus the {#names} section positions the context to the block of JSON in the names: [...] part, which is an array. Therefore, the {name} key in the section body is matched against the one in the context.
+Dust has a concept of context to provide rules around how a value is found in the JSON model. When you use a section reference like {#name}....{/name} Dust sets it's context to the portion of the JSON model identified by name. When you first start execution, the context is set to the outermost level of the JSON object. Thus the {#names} section positions the context to the block of JSON in the names: [...] part, which is an array. Therefore, the {name} key in the section body is matched against the one in the context.
 
 Let's explore how context works with a more complex JSON model.
 
@@ -77,7 +77,7 @@ Let's explore how context works with a more complex JSON model.
 
 As we learned earlier, if you have {#A}{name}{/A} the context is A: and everything under it (e.g. the B: stuff). The key for {name} will output "Albert" because that is the direct value of name in the context of "A".
 
-So how does it work if you have {#A}{anotherName}{/A}? You will get "root2" output. That's because "anotherName" could not be found directly under "A" so dust tries the parent of "A" (which is the root) and finds "anotherName" so it uses its value. In general, a simple key reference will look first in the current context and, if not found, search all higher levels up to the root looking for the name. It will not search downward into things like "B" that are nested within "A".
+So how does it work if you have {#A}{anotherName}{/A}? You will get "root2" output. That's because "anotherName" could not be found directly under "A" so Dust tries the parent of "A" (which is the root) and finds "anotherName" so it uses its value. In general, a simple key reference will look first in the current context and, if not found, search all higher levels up to the root looking for the name. It will not search downward into things like "B" that are nested within "A".
 == Paths ==
 
 Suppose our context is the root and we want to work with data inside "B". Like JavaScript itself, you can use a dotted notation called a "path" to do this. For example, {A.B.name} will output "Bob".
