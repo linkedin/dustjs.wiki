@@ -167,11 +167,12 @@ Templates with logic versus "logic-less" templates is a hotly debated point amon
 
 Dust provides some simple logic mechanisms and trusts you to be sensible in minimizing the logic in your templates to only deal with presentation-oriented decisions. That said, let's take a look at the ways Dust let's you have logic.
 
-.There are two other special section notations that provide conditional testing:
+There are two other special section notations that provide conditional testing:
+
 * {?name} not only tests the existence of name in the current context, but also evaluates it
 * {^name} not only tests the non-existence of name in the current context, but also evaluates it
 
-Note that if "name" does exist, it is evaluated and the JavaScript truthy/falsey test used (e.g "" will evaluate to false, false will evaluate to false, but 0 does not evaluate to false, "false" will evaluate to true) 
+Note that if "name" does exist, it is evaluated and the JavaScript truthy/falsey test used (e.g "" or ' ' will evaluate to false, false will evaluate to false of course, but 0 evals to true, so does, "0", "false" will evaluate to true). Also note that empty [] is evaluated to false and empty {} is evaluated to true by the ? tag
 
 Next, lets look at how the section tag works with exists and truthy/falsy evaluation
 
@@ -231,7 +232,15 @@ You can achieve the desired behaviour by doing this,
      {/friends}
 </pre>
 
-But this is really odd. The {#} does not behave the same as the {?}. {#} treats the [] as exists, but does not even execute the section body not the else block. {?} treats [] as falsy and executes the else block. We will be fixing this shortly in 1.1 release
+But this is really odd. The {#} does not behave the same as the {?}. 
+
+{?} treats [] as falsy and executes the else block. Why?
+
+{#} treats the [] as exists, but does not execute either the section body nor the else block. 
+
+
+
+*We will be fixing this shortly in 1.1 release and make {#} consistent with {?}*
 
 
 == Partials ==
