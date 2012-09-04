@@ -1,6 +1,7 @@
 == Dust Tutorial ==
 
 Richard Ragan - PayPal
+Veena Basavaraj - LinkedIn ( Edits )
 
 == Why JavaScript Templating? ==
 
@@ -49,7 +50,7 @@ Things worth knowing:
 * Special chars {~n} &ndash; newline, {~r} &ndash;CR, {~lb} - left bracket, {~rb} - right bracket, {~s} - space in case you need to output these characters
 
 == Sections ==
-A section is a dust tag of the form {#names}...{/names}. It is the way you iterate over data in dust.  What happens is the current context (more on context shortly) is set to the "names" part of your JSON data. If names is an array, the body wrapped by the section tag is executed for each element of the array. If the element is not an array, the body will just be executed once. If the "names" element does not exist or is empty, the body will be skipped.
+A section is a dust tag of the form {#names}...{/names}. It is the way you iterate/loop over data in dust.  What happens is the current context (more on context shortly) is set to the "names" part of your JSON data. If names is an array, the body wrapped by the section tag is executed for each element of the array. If the element is not an array, the body will just be executed once. If the "names" element does not exist or is empty, the body will be skipped.
 
 During the execution of the section iteration, two variables are defined: $idx - the index of the current iteration starting with zero and $len - the number of elements in the data being iterated. Note: currently $idx and $len are only defined if the array elements are objects. The values are not defined for simple types like string (see @idx helper if you have this case) They will work for arrays of simple types in the first post 1.0 release.
 
@@ -162,9 +163,9 @@ you cannot do anything useful with it since the {foo.name} reference is going to
 
 == Logic in Templates ==
 
-Templates with logic versus "logic-less" templates is a hotly debated point among template language designer and users. dust straddles the divide by adopting a "less logic" stance. We all know that real business logic does not belong in the presentation layer, but what about simple presentation-oriented things like coloring alternate rows in table or marking the selected option in a &lt;select&gt; dropdown? It seems equally wrong to ask the controller/business logic code to compute these down to simple booleans in order to reduce the logic in the presentation template. This route just lead to polluting the business layer code with presentation-oriented logic.
+Templates with logic versus "logic-less" templates is a hotly debated point among template language designer and users. Dust straddles the divide by adopting a "less logic" stance. We all know that real business logic does not belong in the presentation layer, but what about simple presentation-oriented things like coloring alternate rows in table or marking the selected option in a &lt;select&gt; dropdown? It seems equally wrong to ask the controller/business logic code to compute these down to simple booleans in order to reduce the logic in the presentation template. This route just lead to polluting the business layer code with presentation-oriented logic.
 
-dust provides some simple logic mechanisms and trusts you to be sensible in minimizing the logic in your templates to only deal with presentation-oriented decisions. That said, let's take a look at the ways dust let's you have logic.
+Dust provides some simple logic mechanisms and trusts you to be sensible in minimizing the logic in your templates to only deal with presentation-oriented decisions. That said, let's take a look at the ways Dust let's you have logic.
 
 <pre>
 {#friends}
@@ -191,9 +192,9 @@ Note that if "name" does exist, it is evaluated and the JavaScript truthy/falsey
 {/tags}</pre>
 == Partials ==
 
-A dust template named "xxx" is authored in a file named xxx.dust. You can have multiple .dust files and reference one dust template as part of another one. This is the basis for "components or reusable templates for tasks like a common header and footer on multiple pages.
+A Dust template named "xxx" is authored in a file named xxx.dust. You can have multiple .dust files and reference one Dust template as part of another one. This is the basis for "components or reusable templates for tasks like a common header and footer on multiple pages.
 
-Let's peek under the covers to see how the dust template rendering knows about a template. As we said earlier, dust templates are compiled to JavaScript. Part of that compiled result is a call to dust.register(name, functionThatImplementsCompiledTemplate). The register call associates a template name with the function to run that template. So consider this example of how partials might be used:
+Let's peek under the covers to see how the Dust template rendering knows about a template. As we said earlier, Dust templates are compiled to JavaScript. Part of that compiled result is a call to dust.register(name, functionThatImplementsCompiledTemplate). The register call associates a template name with the function to run that template. So consider this example of how partials might be used:
 
 <pre>
   {>header /}
@@ -304,7 +305,7 @@ The @eq (for example) can be used without a {@select}. The most common pattern o
 The contextDump helper outputs the current context  portion of the JSON data model to the output stream. This can help with debugging if you suspect the context data is not as expected or you aren't sure what the current context is. Remove it when done debugging.
 
 
-====  {@math} - math helper,  Available in dust 1.1 release ====
+====  {@math} - math helper,  Available in Dust 1.1 release ====
 The math helper provides simple computational capabilities. Operations supported are: add, subtract, multiply, divide, mod,abs, floor, and ceil. The general syntax is:
 <pre>
 {@math key="operand1" method="mathOpName" operand="operand2" /}
@@ -319,7 +320,7 @@ The helper computes a result using the key, method, and operand values. Some exa
 {@math key="{$idx}" method="mod" operand="2"/} - Return 0 or 1 according to $idx value
 </pre>
 
-====  {@size subject="xxx"} - size helper,  Available in dust 1.1 release ====
+====  {@size subject="xxx"} - size helper,  Available in Dust 1.1 release ====
 The size helper computes the size of the subject parameter. The size computed depends on the type of the subject parameter as follows:
 * Array - number of elements,  [1,2,3,4] has size=4
 * String - length of the string, "abcdef" has size=6
