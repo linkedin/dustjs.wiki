@@ -190,7 +190,7 @@ Template:
 JSON:
 
 <pre>
-      {
+   {
 	friends: [
 		{ name: "Moe", age: 37 },
 		{ name: "Larry", age: 39 },
@@ -210,16 +210,28 @@ This renders html as expected:
 </pre>
 
 However if we change the friends array to be empty,
-  <pre> 
+<pre> 
    {
 	friends: [ ]
    }
-
 </pre>
+
 the {:else} block does not trigger, we are instead left with an empty \<ul>\</ul> element. 
 
+You can achieve the desired behaviour by doing this:
+  <pre>
+     {?friends}
+      <ul>
+        {#friends}
+          <li>{name}, {age}{~n}</li>
+        {/friends}
+      </ul>
+    {:else}
+      <p>You have no friends!</p>
+    {/friends}
+  </pre>
 
-
+But this is really odd. The {#} does not behave the same as the {?}. {#} treats the [] as truthy and {?} treats [] as falsy
 
 
 == Partials ==
