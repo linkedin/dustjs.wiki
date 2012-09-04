@@ -172,7 +172,7 @@ There are two other special section notations that provide conditional testing:
 * {?name} not only tests the existence of name in the current context, but also evaluates it
 * {^name} not only tests the non-existence of name in the current context, but also evaluates it
 
-Note that if "name" does exist, it is evaluated and the JavaScript truthy/falsey test used (e.g "" or ' ' will evaluate to false, false will evaluate to false of course, but 0 evals to true, so does, "0", "false" will evaluate to true). Also note that empty [] is evaluated to false and empty {} is evaluated to true by the ? tag
+Note that if "name" does exist, it is evaluated as follows (e.g "" or ' ' will evaluate to false, false will evaluate to false of course, but 0 evals to true, so does, "0", "false" will evaluate to true). Also note that empty [] is evaluated to false and empty {} is evaluated to true the ? tag. Since both pass the "exists" check and are empty, it should have been treated the same way.
 
 Next, lets look at how the section tag works with exists and truthy/falsy evaluation
 
@@ -236,11 +236,11 @@ But this is really odd. The {#} does not behave the same as the {?}.
 
 {?} treats [] as falsy and executes the else block. Why?
 
-{#} treats the [] as exists, but does not execute either the section body nor the else block. 
+{#} treats the [] as exists, but does not execute either the section body nor the else block ( A BUG )
 
 
 
-*We will be fixing this shortly in 1.1 release and make {#} consistent with {?}*
+* We SHOULD be fixing this shortly in 1.1 release and make {#} consistent with {?} *
 
 
 == Partials ==
