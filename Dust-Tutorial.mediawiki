@@ -8,7 +8,6 @@ There are a number of advantages provided by implementing templates in JavaScrip
 * Dust templates are compiled to JavaScript for speed of execution
 * Since JavaScript is cacheable, dust templates can be sent to a browser once and reused which is not the case with server-side generated JSP pages
 * In addition to being cacheable, the dust templates compiled to JavaScript can be served from a CDN for faster loading
-* Maximum flexibility of development since templates can be run in the client browser or on the server-side
 * No need for UI developers to start a Tomcat server -- much faster cycle time, less issues
 * Continuing acceleration of JavaScript performance in browsers continues to make client-side work faster
 * Write once and can run the same on both the client (browser) and server using JS engine such as V8/rhino
