@@ -225,9 +225,9 @@ You can achieve the desired behaviour by doing this:
           <li>{name}, {age}{~n}</li>
         {/friends}
       </ul>
-    {:else}
+     {:else}
       <p>You have no friends!</p>
-    {/friends}
+     {/friends}
   </pre>
 
 But this is really odd. The {#} does not behave the same as the {?}. {#} treats the [] as exists, but does not even execute the section body not the else block. {?} treats [] as falsy and executes the else block. We will be fixing this shortly in 1.1 release
