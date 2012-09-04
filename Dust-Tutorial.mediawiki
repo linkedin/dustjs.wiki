@@ -167,29 +167,61 @@ Templates with logic versus "logic-less" templates is a hotly debated point amon
 
 Dust provides some simple logic mechanisms and trusts you to be sensible in minimizing the logic in your templates to only deal with presentation-oriented decisions. That said, let's take a look at the ways Dust let's you have logic.
 
+.There are two other special section notations that provide conditional testing:
+* {?name} not only tests the existence of name in the current context, but also evaluates it
+* {^name} not only tests the non-existence of name in the current context, but also evaluates it
+
+Note that if "name" does exist, it is evaluated and the JavaScript truthy/falsey test used (e.g "" will evaluate to false, false will evaluate to false, but 0 does not evaluate to false, "false" will evaluate to true) 
+
+Next, lets look at how the section tag works with exists and truthy/falsy evaluation
+
+
+Template:
 <pre>
+<ul>
 {#friends}
- {name} is my friend,
+	<li>{name}, {age}{~n}</li>
 {:else}
- You have no friends :(
+	<p>You have no friends!</p>
 {/friends}
+</ul>
 </pre>
 
-Assuming a data model containing an element "friends": ["Hurley", "Kate", "Sawyer", "Desmond"]. the section {#friends} will iterate over each element of the friends array and output the "{name} is my friend," sentence. If, however, friends is an empty array or does not exist, the {:else} block will be executed and output "You have no friends :(".
-
-There are two other special section notations that provide conditional testing:
-* {?name} tests the existence of name in the current context.
-* {^name} tests the non-existence of name in the current context
-Note that if "name" does exist, it is evaluated and the JavaScript truthy/falsey test used (e.g "" will evaluate to false) A good example of the use of these is to suppress the &lt;ul&gt; tag when the li's being iterated have no elements.
+JSON:
 
 <pre>
-{?tags}
-	<ul> 
-		{#tags} 
-			<li>{.}</li> 
-		{/tags} 
-	</ul>
-{/tags}</pre>
+      {
+	friends: [
+		{ name: "Moe", age: 37 },
+		{ name: "Larry", age: 39 },
+		{ name: "Curly", age: 35 }
+	]
+   }
+</pre>
+
+This renders html as expected:
+<pre>
+
+<ul><li>Moe, 37
+</li><li>Larry, 39
+</li><li>Curly, 35
+</li></ul>
+
+</pre>
+
+However if we change the friends array to be empty,
+  <pre> 
+   {
+	friends: [ ]
+   }
+
+</pre>
+the {:else} block does not trigger, we are instead left with an empty \<ul>\</ul> element. 
+
+
+
+
+
 == Partials ==
 
 A Dust template named "xxx" is authored in a file named xxx.dust. You can have multiple .dust files and reference one Dust template as part of another one. This is the basis for "components or reusable templates for tasks like a common header and footer on multiple pages.
