@@ -80,25 +80,25 @@ Are you planning to contribute again with dustjs-linkedin but your fork is legac
 
 ### Add a new Remote
 
-     git remote add remoteName repoUrl 
+   `git remote add remoteName repoUrl`
 
 ## Step 2
     
 ### Fetch it
 
-    git fetch remoteName 
+    `git fetch remoteName `
 
 ## Step 3
     
 ### Merge it into your current branch
 
-    git merge remoteName/branchName
+    `git merge remoteName/branchName`
 
 ## Step 4
     
 ### Push it
 
-   git push origin branchName
+   `git push origin branchName`
 
 ## Step 5
     
