@@ -228,16 +228,16 @@ Dust supports the exists (?) and not exists (^?). Nested exists block easily all
      {/if}
 
 
-*Example 2: Inside lists of primitives, $idx and $len cannot be used, and {@idx} can be used instead*
+*Example 2: Inside lists of primitives, 
 
     JSON : {"skills": ["jasmine", "qunit", "javascript"]}
     {#skills}
      <li>
-     <span class='{@idx}
-      {@if cond="{.} == '{skills}'.split(',').length -1"}
+     <span class='
+      {@if cond="{$idx} == '{skills}'.split(',').length -1"}
         last
       {/if}
-     {/idx}'>
+      '>
      {.}</span> 
      </li>
     {/skills}
