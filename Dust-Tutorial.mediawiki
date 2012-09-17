@@ -272,7 +272,7 @@ If we change the friends array to be empty, the {:else} block is triggered
  }
 </pre>
 
-(In the original dust, it did not trigger the {:else} block,  
+In the original dust, it does not trigger the {:else} block. Our version fixed it, to keep # and ? consistent
 == Partials ==
 
 A Dust template named "xxx" is authored in a file named xxx.dust. You can have multiple .dust files and reference one Dust template as part of another one. This is the basis for "components or reusable templates for tasks like a common header and footer on multiple pages.
