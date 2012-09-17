@@ -331,7 +331,7 @@ This sort of usage might suit a case where you have a multi-page flow and the co
 
 === Logic Helpers ===
 
-====  {@select key="xxx"} + @eq, @lt, @lte, @gt, @gte, @default, Available in Dust 1.0 release ====
+====  {@select key="xxx"} + @eq, @lt, @lte, @gt, @gte, @default, Available in Dust V1.0 release ====
 
 Select provides a key value that can be tested within its scope to output desired values. It mimics the switch/case statement. Here are some examples:
 <pre>
