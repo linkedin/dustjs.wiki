@@ -30,7 +30,7 @@ Dust templates output plain old text and process dust tags -- {xxxxxx} being a d
 
 The simplest form is just {name} and is called a key. It references a value from the JSON data named "name". In our example, you saw the key {title} which produced an output value of "Famous People". The other tag form we saw in the example was {#names}....{/names}. This is called a section. It finds the "names" property from the JSON model and iterates over 1 to n times where n is the number of array elements in the property value. If the property does not exist or has an empty array, nothing from the body of the section is emitted. In our example, we looped over the three "name" values in the JSON model using the {name} key in the section body.
 
-As you go through this tutorial, you might get the urge to experiment. You can easily do this at the [original dust github page)](http://akdubya.github.com/dustjs/). Note that a couple of the helpers mentioned later (if, select, etc.) were not part of the initial version so will not work if you try them. Just put your template in the upper left box, the data model in the upper right and click in the bottom right box to trigger running the template against the data. The lower left box shows the compiled JavaScript.
+As you go through this tutorial, you might get the urge to experiment. You can easily do this at the [original dust github page)](http://akdubya.github.com/dustjs/).Just put your template in the upper left box, the data model in the upper right and click in the bottom right box to trigger running the template against the data. The lower left box shows the compiled JavaScript. Note that a couple of the helpers mentioned later (eq, lt, gt, select, if etc.) were not part of the initial version so will not work if you try them. 
 
 === More on Dust Output and Dust Filters ===
 
@@ -287,9 +287,9 @@ This sort of usage might suit a case where you have a multi-page flow and the co
 
 === Logic Helpers ===
 
-====  {@select key="xxx"} + @eq, @lt, @lte, @gt, @gte, @default - select helper ====
+====  {@select key="xxx"} + @eq, @lt, @lte, @gt, @gte, @default ====
 
-Select provides a key value that can be tested within its scope to output desired values. Here are some examples:
+Select provides a key value that can be tested within its scope to output desired values. It mimics the switch/case statement. Here are some examples:
 <pre>
     {@select key=\"{foo}\"}
          {@eq value=\"bar\"}foobar{/eq}
@@ -379,7 +379,7 @@ My friends are:
 
 Here we are using idx to generate a unique id for each option tag in a dropdown. Therefore, we would have "id_0, id_1,... for id values. Within the idx helper {.} references the current iteration count.
 
-====  {@size subject="xxx"} - size helper,  Available in Dust 1.1 release ====
+====  {@size key="xxx"} - size helper,  Available in Dust 1.1 release ====
 The size helper computes the size of the subject parameter. The size computed depends on the type of the subject parameter as follows:
 * Array - number of elements,  [1,2,3,4] has size=4
 * String - length of the string, "abcdef" has size=6
