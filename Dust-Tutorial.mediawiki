@@ -48,7 +48,7 @@ Famous People
 
 Dust templates output plain old text and processes dust tags -- {xxxxxx} being a dust tag format. The tag structure is similar to html in general form but using braces instead of &lt;&gt;, e.g. {name /}, {name}body inside tag{/name} and with parameters {name param="val1" param2="val",... }.
 
-The simplest form is just {name} and is called a key. It references a value from the JSON data named "name". In our example, you saw the key {title} which produced an output value of "Famous People". The other tag form we saw in the example was {#names}....{/names}. This is called a section. 
+The simplest form is just <pre>{name}</pre> and is called a key. It references a value from the JSON data named "name". In our example, you saw the key {title} which produced an output value of "Famous People". The other tag form we saw in the example was <pre>{#names}....{/names} </pre>. This is called a section. 
 
 * If the property is an array, it finds the "names" property from the JSON model and iterates over 1 to n times where n is the number of array elements. In our example, we looped over the three "name" values in the JSON model using the {name} key in the section body.
 * If the property exists and is a non empty scalar, the section outputs the value of the scalar if referenced
@@ -84,9 +84,9 @@ Note: $idx and $len will also work for arrays of primitive types from V1.1  rele
 
 == Sections and Context ==
 
-So if I have two instances of name: value in my JSON, how does Dust decide which one to use to satisfy {name}?
+So if I have two instances of name: value in my JSON, how does Dust decide which one to use to render {name}?
 
-Dust has a concept of context to provide rules around how a value is found in the JSON model. When you use a section reference like {#name}....{/name} Dust sets it's context to the portion of the JSON model identified by name. When you first start execution, the context is set to the outermost level of the JSON object. Thus the {#names} section positions the context to the block of JSON in the names: [...] part, which is an array. Therefore, the {name} key in the section body is matched against the one in the context.
+Dust has a concept of context to provide rules around how a value is found in the JSON model. When you use a section reference like {#name}....{/name} Dust sets it's context to the portion of the JSON model identified by name. When you first start rendering, the context is set to the outermost level of the JSON object. Thus the {#names} section positions the context to the block of JSON in the names: [...] part, which happens to be an array. Therefore, the {name} key in the section body is matched against the one in the context names.
 
 Let's explore how context works with a more complex JSON model.
 
@@ -103,41 +103,57 @@ Let's explore how context works with a more complex JSON model.
 }
 </pre>
 
-As we learned earlier, if you have {#A}{name}{/A} the context is A: and everything under it (e.g. the B: stuff). The key for {name} will output "Albert" because that is the direct value of name in the context of "A".
+As we learned earlier, if you have {#A}{name}{/A} the current context is A: and everything under it (i.e it includes the B: stuff). The key for {name} will output "Albert" because that is the direct value of name in the context of "A".
 
-So how does it work if you have {#A}{anotherName}{/A}? You will get "root2" output. That's because "anotherName" could not be found directly under "A" so Dust tries the parent of "A" (which is the root) and finds "anotherName" so it uses its value. In general, a simple key reference will look first in the current context and, if not found, search all higher levels up to the root looking for the name. It will not search downward into things like "B" that are nested within "A".
+So how does it work if you have {#A}{anotherName}{/A}? You will get "root2" as the output. That's because "anotherName" could not be found directly under "A" so Dust tries to walk up to the parent of "A" (which is the root context in our case) and finds "anotherName" hence using its value. In general, a simple key reference will look first in the current context and, if not found, search all higher levels up to the root looking for the name. It will not search downward into things like "B" that are nested within "A".
 == Paths ==
 
-Suppose our context is the root and we want to work with data inside "B". Like JavaScript itself, you can use a dotted notation called a "path" to do this. For example, {A.B.name} will output "Bob".
+Suppose our context is the root and say we want to work with the data "only" inside the "B". Like in JavaScript itself, you can use a dotted notation called a "path" to do this. For example, {A.B.name} will output "Bob".
 
-Simple key references lis {A.B.name} are sometimes not enough. You might need to use a section to iterate over a sub-part of the data model. Remember when you use {#xxxx} for a section, you also establish a new context at that point. For example, {#A.B}{name}{/A.B}. This will output "Bob" because our context has been set to B within A. Path notation only allows you to reach down to a nested value visible within the current context.
+Simple key references like {A.B.name} are sometimes not enough. You might need to use a section to iterate over a sub-part of the JSON model. Remember when you use {#xxxx} for a section, you also establish a new context at that point. For example, in the case of {#A.B}{name}{/A.B}, This will output "Bob" because our context has been set to B within A. Path notation only allows you to reach down to a nested context visible within the current context.
 
-You CANNOT reference a value using paths when that pathed value starts above your current context. For example, the following will output "name in B=Bob name in A=" showing that A.name is not accessible.
-
-{#A.B} name in B={name} name in A= {A.name} {/A.B}
-
-'''IMPORTANT:''' While you cannot use a dotted path notation to reference higher than your current context, you can use a non-pathed section reference to adjust your context to a higher point. For example,
-
+You CANNOT reference a value using paths when that pathed value above or say outside your current context.
+See this example below.
 <pre>
-{#A.B} name in B={name} {#A} name in A: {name} {/A} {/A.B}
+{#A.B}
+  name in B={name} name in A= {A.name} 
+{/A.B}
 </pre>
 
-After {#A.B} our context is "B" and since we set the context by a path, we cannot reach up to {A.name}. However, {#A}, a non-pathed reference, is allowed to search upward and find "A". Then {#A} sets a new context to "A" allowing us to reference the name value under "A". When the closing tag {/A} is reached, the context reverts to {#A.B}, e.g. it acts like a stack.
+The above will output "name in B=Bob name in A=" showing that A.name is not accessible inside the context V
 
-Another way to use a value outside your context is to pass the value into the section as a parameter (we will talk more about parameters soon). Here is an example of how to access A.name within the {#A.B} context using a parameter on the {#A.B} section
+'''IMPORTANT:''' While you cannot use a dotted path notation to reference ancestor/parents JSON from the current context, you can use a non-pathed section reference to adjust your context to a higher point. For example,
 
 <pre>
-{#A.B param=A.name} name in B={name} name in A: {param} {/A.B}
+{#A.B} name in B={name} 
+ {#A} 
+   name in A: {name} 
+ {/A} 
+{/A.B}
+</pre>
+
+After {#A.B} our context is "B" and since we set the context by a path, we cannot reach up to {A.name}. However, {#A}, a non-pathed reference, is allowed to search upward and find "A". 
+Then {#A} sets a new context to "A" allowing us to reference the name value under "A". When the closing tag {/A} is reached, the context reverts to {#A.B}, In essence, this acts like a stack.
+
+Another way to reference a value outside your current context is to pass the value into the section as a inline parameter (we will talk more about parameters soon). Here is an example of how to access A.name within the {#A.B} context using a parameter on the {#A.B} section
+
+<pre>
+{#A.B param=A.name} 
+  name in B={name} name in A: {param} 
+{/A.B}
 </pre>
 
 == Explicit context setting ==
-Normally the visibility of data from the model is controlled by your context that is set by section tags plus the ability to access values by key reference {name} and to reset context based on a key-style section reference {#outerName}. There is another way to control and limit visibility for a block of code. The notation {#name:name2}.... {/name} will do that.
+Normally the visibility of data from the JSON model is controlled by your current context set by the # tag plus the ability to access values by key reference {name} and to reset the current localized context based on a #section reference to outer block using {#outerBlock}. 
+
+There is another way to control and limit visibility for a block of code. The notation 
+<pre>{#name:name2}.... {/name}</pre> will do that.
 
 Specifically it does the folllowing:
 * Hides all nested context level above "name"
 * Puts "name2" data as the parent context and name as the current context
 
-This prevents {key} references from accessing any data not in the name or name2 contexts. No further reaching up can happen. This scope limitation might be useful for data hiding from components. Another use for it could be to make a context and it's peer available. 
+This prevents {key} references from accessing any data not in the name or name2 contexts. No further reaching up can happen. This scope limitation might be useful for data hiding from components. Another use for it could be to make only the current context and it's peer available. 
 
 Given a data model where A and B are peers and we need to iterate over A and also reference data from B, without explicit context setting we would have trouble doing this. 
 <pre>
