@@ -58,7 +58,7 @@ Things worth knowing:
 == Sections ==
 A section is a Dust tag of the form {#names}...{/names}. It is the way you iterate/loop over data in Dust.  What happens is the current context (more on context shortly) is set to the "names" part of your JSON data. If names is an array, the body wrapped by the section tag is executed for each element of the array. If the element is not an array, the body will just be executed once. If the "names" element does not exist or is empty, the body will be skipped.
 
-During the execution of the section iteration, two variables are defined: $idx - the index of the current iteration starting with zero and $len - the number of elements in the data being iterated. Note: currently $idx and $len are only defined if the array elements are objects. The values are not defined for simple types like string (see @idx helper if you have this case) They will work for arrays of simple types in the first post 1.0 release.
+During the execution of the section iteration, two variables are defined: $idx - the index of the current iteration starting with zero and $len - the number of elements in the data being iterated. Note: currently $idx and $len are only defined if the array elements are objects. The values are not defined for simple types like string (see @idx helper if you have this case) They will work for arrays of primitive types from V1.1  release.
 
 == Sections and Context ==
 
@@ -292,7 +292,7 @@ This sort of usage might suit a case where you have a multi-page flow and the co
 
 === Logic Helpers ===
 
-====  {@select key="xxx"} + @eq, @lt, @lte, @gt, @gte, @default ====
+====  {@select key="xxx"} + @eq, @lt, @lte, @gt, @gte, @default, Available in Dust 1.0 release ====
 
 Select provides a key value that can be tested within its scope to output desired values. It mimics the switch/case statement. Here are some examples:
 <pre>
@@ -307,7 +307,7 @@ Select provides a key value that can be tested within its scope to output desire
 
 Each test condition is executed and if true, the body is output. Note that the test can be different so multiple tests can fire if their condition is met, unlike a standard case statement. @default will always be executed.
 
-The @eq (for example) can be used without a {@select}. The most common pattern of usage would be for an HTML &lt;select&gt;/&lt;option&gt; list to mark the selected element with a "selected" attribute. The code for that looks like this where {#options} is an array of options from the data model. Here the key is directly on the eq rather than on the select helper.
+The @eq (for example) can be used without a {@select}.The most common pattern of usage would be for an HTML &lt;select&gt;/&lt;option&gt; list to mark the selected element with a "selected" attribute. The code for that looks like this where {#options} is an array of options from the data model. Here the key is directly on the eq rather than on the select helper.
 <pre>
           <select name="courses">
             {#options}
@@ -316,9 +316,17 @@ The @eq (for example) can be used without a {@select}. The most common pattern o
           </select>
 </pre>
 
+Similarly, {@lt}, {@gt}, {@lte}, {@gte} can be used standalone and allow nesting. The following is a valid example
 
+<pre>
+          {@eq key="CS201 value=courseName}
+           {@eq key="CS101" value=prereq}
+            print it is CS201 course and has CS 101 as prereq 
+           {/eq}
+          {/eq}
+</pre>
 
-====  {@math} - math helper,  Available in Dust 1.1 release ====
+====  {@math} - math helper,  Available in Dust V1.1 release ====
 The math helper provides simple computational capabilities. Operations supported are: add, subtract, multiply, divide, mod,abs, floor, and ceil. The general syntax is:
 <pre>
 {@math key="operand1" method="mathOpName" operand="operand2" /}
@@ -336,7 +344,7 @@ The helper computes a result using the key, method, and operand values. Some exa
 
 
 
-====  {@if cond="condition"} - if helper ====
+====  {@if cond="condition"} - if helper, Available in Dust V0.5 release ====
 
 There are a few cases where a simple true/false or exists/non-exists or single eq or lt or gt test won't suffice. For those, there is the if helper. if helper internally uses javascript eval, for complex expression evaluation. Caveat: excessive usage of if may lead to sub-optimal performance with rendering, since eval is known to be slow. 
 
@@ -355,7 +363,7 @@ Some examples
 === Other Helpers ===
 
 Dust provides a mechanism to extend the capabilities of the templating solution. Currently there is a small set of helpers that come with the release:
-====  {@sep} - Separator helper ====
+====  {@sep} - Separator helper, Available in Dust V0.5 release ====
 
 When outputting lists of things, you often need to do something different for the last iteration. Consider the case
 <pre>
@@ -373,7 +381,7 @@ My friends are:
 </pre>
 
 The {@sep} helper tag will output it's body content unless this is the final iteration of the containing loop.
-====  {@idx} - Index helper ====
+====  {@idx} - Index helper,  Available in Dust V0.5 release ====
 
 The idx helper tag provides a way to get the index of the current iteration. For example,
 <pre>
@@ -384,7 +392,7 @@ My friends are:
 
 Here we are using idx to generate a unique id for each option tag in a dropdown. Therefore, we would have "id_0, id_1,... for id values. Within the idx helper {.} references the current iteration count.
 
-====  {@size key="xxx"} - size helper,  Available in Dust 1.1 release ====
+====  {@size key="xxx"} - size helper,  Available in Dust V1.1 release ====
 The size helper computes the size of the subject parameter. The size computed depends on the type of the subject parameter as follows:
 * Array - number of elements,  [1,2,3,4] has size=4
 * String - length of the string, "abcdef" has size=6
@@ -393,7 +401,7 @@ The size helper computes the size of the subject parameter. The size computed de
 * Undefined, 0, empty string - zero
 * Any other value - length after conversion to string
 
-====  {@contextDump} - contextDump helper ====
+====  {@contextDump} - contextDump helper,  Available in Dust V1.1 release ====
 The contextDump helper outputs the current context  portion of the JSON data model to the output stream. This can help with debugging if you suspect the context data is not as expected or you aren't sure what the current context is. Remove it when done debugging.
 
 
