@@ -32,7 +32,7 @@ The simplest form is just {name} and is called a key. It references a value from
 
 As you go through this tutorial, you might get the urge to experiment. You can easily do this at the [original dust github page)](http://akdubya.github.com/dustjs/). Note that a couple of the helpers mentioned later (if, select, etc.) were not part of the initial version so will not work if you try them. Just put your template in the upper left box, the data model in the upper right and click in the bottom right box to trigger running the template against the data. The lower left box shows the compiled JavaScript.
 
-== More on Dust output ==
+=== More on Dust Output and Dust Filters ===
 
 Things worth knowing:
 * If there is no value found for a key, nothing is output
@@ -209,14 +209,14 @@ This renders html as expected:
  </ul>
 </pre>
 
-However if we change the friends array to be empty,
+If we change the friends array to be empty, the {:else} block is triggered
 <pre> 
    {
 	friends: [ ]
    }
 </pre>
 
-the {:else} block is triggered ( We fixed this issue in our fork, originally we needed the following workaround)
+(In the original dust, it did not trigger the {:else} block,  We fixed this issue in our fork, we needed the following workaround to trigger the else block in original dust implementation)
 
 <pre>
      {?friends}
@@ -281,6 +281,70 @@ Note that you can also use dynamic partials.
 This sort of usage might suit a case where you have a multi-page flow and the controller could pass "page1", "page2",... in the data model to dynamically choose which partial to use to implement the view.
 == Helpers ==
 
+=== Logic Helpers ===
+
+====  {@select key="xxx"} + @eq, @lt, @lte, @gt, @gte, @default - select helper ====
+
+Select provides a key value that can be tested within its scope to output desired values. Here are some examples:
+<pre>
+    {@select key=\"{foo}\"}
+         {@eq value=\"bar\"}foobar{/eq}
+         {@eq value=\"baz\"}foobaz{/eq}
+     {/select}
+
+     {@select key=foo}
+          {@gte value=5}foobar{/gte}
+      {/select}</pre>
+
+Each test condition is executed and if true, the body is output. Note that the test can be different so multiple tests can fire if their condition is met, unlike a standard case statement. @default will always be executed.
+
+The @eq (for example) can be used without a {@select}. The most common pattern of usage would be for an HTML &lt;select&gt;/&lt;option&gt; list to mark the selected element with a "selected" attribute. The code for that looks like this where {#options} is an array of options from the data model. Here the key is directly on the eq rather than on the select helper.
+<pre>
+          <select name="courses">
+            {#options}
+              <option value="{value}"{@eq key=value value=courseName}  selected="true"{/eq} >{label}</option>
+            {/options}
+          </select>
+</pre>
+
+
+
+====  {@math} - math helper,  Available in Dust 1.1 release ====
+The math helper provides simple computational capabilities. Operations supported are: add, subtract, multiply, divide, mod,abs, floor, and ceil. The general syntax is:
+<pre>
+{@math key="operand1" method="mathOpName" operand="operand2" /}
+</pre>
+The helper computes a result using the key, method, and operand values. Some examples will clarify:
+
+<pre>
+{@math key="16" method="add" operand="4"/}  - Result will be 20
+{@math key="16.5" method="floor"/} - Result will be 16
+{@math key="16.5" method="ceil"/} - Result will be 17
+{@math key="-8" method="abs"/} - Result will be 8
+{@math key="{$idx}" method="mod" operand="2"/} - Return 0 or 1 according to $idx value
+</pre>
+
+
+
+
+====  {@if cond="condition"} - if helper ====
+
+There are a few cases where a simple true/false or exists/non-exists or single eq or lt or gt test won't suffice. For those, there is the if helper. if helper internally uses javascript eval, for complex expression evaluation. Caveat: excessive usage of if may lead to sub-optimal performance with rendering, since eval is known to be slow. 
+
+Some examples
+<pre>
+  {@if cond="{x} < {y} && {b} == {c} && '{e}'.length > 0 || '{f}'.length > 0 "}
+   <div> x is less than y and b == c and either e or f exists in the output </div> {/if}
+  {@if cond="({x} < {y}) && ({x} < 3)"} <div> x<y and x<3 {/if}
+  {@if cond="{x} < {y} && {b} == {c} && '{e}'.length > 0 || '{f}'.length > 0 "}
+     <div>  x is less than y and b == c and either e or f exists in the output </div> 
+  {:else}
+      <div> x is >= y </div>
+   {/if}</pre>
+
+
+=== Other Helpers ===
+
 Dust provides a mechanism to extend the capabilities of the templating solution. Currently there is a small set of helpers that come with the release:
 ====  {@sep} - Separator helper ====
 
@@ -310,60 +374,6 @@ My friends are:
 {/friends}</pre>
 
 Here we are using idx to generate a unique id for each option tag in a dropdown. Therefore, we would have "id_0, id_1,... for id values. Within the idx helper {.} references the current iteration count.
-====  {@if cond="condition"} - if helper ====
-
-There are a few cases where a simple true/false or exists/non-exists test won't suffice. For those, there is the if helper. Some examples will clarify its usage.
-<pre>
-  {@if cond="{x} < {y}"} <div> x is less than y </div> {/if}
-  {@if cond="({x} < {y}) && ({x}<3)"} <div> x<y and x<3 {/if}
-  {@if cond="{x} < {y}"}
-     <div> x is less than y </div> 
-  {:else}
-      <div> x is >= y </div>
-   {/if}</pre>
-
-====  {@select key="xxx"} + @eq, @lt, @lte, @gt, @gte, @default - select helper ====
-
-Select provides a key value that can be tested within its scope to output desired values. Here are some examples:
-<pre>
-    {@select key=\"{foo}\"}
-         {@eq value=\"bar\"}foobar{/eq}
-         {@eq value=\"baz\"}foobaz{/eq}
-     {/select}
-
-     {@select key=foo}
-          {@gte value=5}foobar{/gte}
-      {/select}</pre>
-
-Each test condition is executed and if true, the body is output. Note that the test can be different so multiple tests can fire if their condition is met, unlike a standard case statement. @default will always be executed.
-
-The @eq (for example) can be used without a {@select}. The most common pattern of usage would be for an HTML &lt;select&gt;/&lt;option&gt; list to mark the selected element with a "selected" attribute. The code for that looks like this where {#options} is an array of options from the data model. Here the key is directly on the eq rather than on the select helper.
-<pre>
-          <select name="courses">
-            {#options}
-              <option value="{value}"{@eq key=value value=courseName}  selected="true"{/eq} >{label}</option>
-            {/options}
-          </select>
-</pre>
-
-====  {@contextDump} - contextDump helper ====
-The contextDump helper outputs the current context  portion of the JSON data model to the output stream. This can help with debugging if you suspect the context data is not as expected or you aren't sure what the current context is. Remove it when done debugging.
-
-
-====  {@math} - math helper,  Available in Dust 1.1 release ====
-The math helper provides simple computational capabilities. Operations supported are: add, subtract, multiply, divide, mod,abs, floor, and ceil. The general syntax is:
-<pre>
-{@math key="operand1" method="mathOpName" operand="operand2" /}
-</pre>
-The helper computes a result using the key, method, and operand values. Some examples will clarify:
-
-<pre>
-{@math key="16" method="add" operand="4"/}  - Result will be 20
-{@math key="16.5" method="floor"/} - Result will be 16
-{@math key="16.5" method="ceil"/} - Result will be 17
-{@math key="-8" method="abs"/} - Result will be 8
-{@math key="{$idx}" method="mod" operand="2"/} - Return 0 or 1 according to $idx value
-</pre>
 
 ====  {@size subject="xxx"} - size helper,  Available in Dust 1.1 release ====
 The size helper computes the size of the subject parameter. The size computed depends on the type of the subject parameter as follows:
@@ -373,6 +383,10 @@ The size helper computes the size of the subject parameter. The size computed de
 * Number - Value of the number,  23 has size 23 and 3.14 has size 3.14
 * Undefined, 0, empty string - zero
 * Any other value - length after conversion to string
+
+====  {@contextDump} - contextDump helper ====
+The contextDump helper outputs the current context  portion of the JSON data model to the output stream. This can help with debugging if you suspect the context data is not as expected or you aren't sure what the current context is. Remove it when done debugging.
+
 
 == Blocks and Inline Partials ==
 An important need in developing a multi-page web application is to have common elements of the pages defined just once and shared by all pages (Don't Repeat Yourself). Dust provides this with the concept of blocks. Consider a common case where several pages share a header and footer but have different body content.
