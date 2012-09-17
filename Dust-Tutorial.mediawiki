@@ -144,7 +144,7 @@ Another way to reference a value outside your current context is to pass the val
 </pre>
 
 == Explicit context setting ==
-Normally the visibility of data from the JSON model is controlled by your current context set by the # tag plus the ability to access values by key reference {name} and to reset the current localized context based on a #section reference to outer block using {#outerBlock}. 
+Normally the visibility of data from the JSON model is controlled by your current context set by the # tag, inline parameters, plus the ability to access values by the key reference {name} and to reset the current context based on a #section reference to outer block using {#outerBlock}. 
 
 There is another way to control and limit visibility for a block of code. The notation 
 <pre>{#name:name2}.... {/name}</pre> will do that.
