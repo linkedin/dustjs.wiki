@@ -1,7 +1,7 @@
 == Dust Tutorial ==
 
-Richard Ragan - PayPal ( Author )
-Veena Basavaraj - LinkedIn ( Edits )
+* Richard Ragan - PayPal ( Author )
+* Veena Basavaraj - LinkedIn ( Edits )
 
 == Why JavaScript Templating? ==
 
@@ -272,13 +272,17 @@ then you will not be able to reference {address.street} or {address.city} in the
 {/address}
 </pre>
 
-Note that you can also use dynamic partials.
+=== Dynamic Partials for Logic ===
+
+Note that you can also use dynamic partials, that conditionally select the partial to render based on the value  in the JSON.
 
 <pre>
   {>"flowViews/flowView{flowName}" /}
 </pre>
 
 This sort of usage might suit a case where you have a multi-page flow and the controller could pass "page1", "page2",... in the data model to dynamically choose which partial to use to implement the view.
+
+
 == Helpers ==
 
 === Logic Helpers ===
