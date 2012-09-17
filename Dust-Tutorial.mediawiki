@@ -302,8 +302,9 @@ Select provides a key value that can be tested within its scope to output desire
      {/select}
 
      {@select key=foo}
-          {@gte value=5}foobar{/gte}
-      {/select}</pre>
+         {@gte value=5}foobar{/gte}
+     {/select}
+</pre>
 
 Each test condition is executed and if true, the body is output. Note that the test can be different so multiple tests can fire if their condition is met, unlike a standard case statement. @default will always be executed.
 
@@ -343,7 +344,6 @@ The helper computes a result using the key, method, and operand values. Some exa
 
 ====@math with bodies====
 <pre>
-
  {@math key="{$idx} method="mod" operand="5"}
     {@eq value="0"}
         show if $idx mod 5 == 0
@@ -393,7 +393,7 @@ Caveat #1: In the above example, if there is a possibility of undefined or false
  {@if cond="'{x}'.length && '{y}.length && {x} < {y} && {b} == {c} && '{e}'.length > 0 || '{f}'.length > 0 "}
    <div> x is less than y and b == c and either e or f exists in the output </div> 
   {/if}
-<pre>
+</pre>
 
 Caveat #2:  if helper internally uses javascript eval, for complex expression evaluation. Excessive usage of if may lead to sub-optimal performance with rendering, since eval is known to be slow. 
 
