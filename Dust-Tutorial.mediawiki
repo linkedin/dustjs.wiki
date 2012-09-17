@@ -373,7 +373,7 @@ Another example
 
 Note that using the nested @eq @lt etc syntax allows us to do multiple branching easily. Coming from using @select the branching syntax is intuitive.
 
-====  {@if cond="condition"} - if helper, Available in Dust V0.5 release ====
+====  {@if cond="condition"} - if helper, Available in Dust V1.0 release ====
 
 There are a few cases where a simple true/false or exists/non-exists or single eq or lt or gt test won't suffice. For those, there is the if helper. 
 
@@ -403,7 +403,7 @@ Caveat #2:  if helper internally uses javascript eval, for complex expression ev
 === Other Helpers ===
 
 Dust provides a mechanism to extend the capabilities of the templating solution. Currently there is a small set of helpers that come with the release:
-====  {@sep} - Separator helper, Available in Dust V0.5 release ====
+====  {@sep} - Separator helper, Available in Dust V1.0 release ====
 
 When outputting lists of things, you often need to do something different for the last iteration. Consider the case
 <pre>
@@ -421,7 +421,7 @@ My friends are:
 </pre>
 
 The {@sep} helper tag will output it's body content unless this is the final iteration of the containing loop.
-====  {@idx} - Index helper,  Available in Dust V0.5 release ====
+====  {@idx} - Index helper,  Available in Dust V1.0 release ====
 
 The idx helper tag provides a way to get the index of the current iteration. For example,
 <pre>
