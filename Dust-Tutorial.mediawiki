@@ -21,7 +21,7 @@ Template:
  {title}
  <ul>
  {#names}
-  <li>{name}</li>
+  <li>{name}</li>{~n}
  {/names}
  </ul>
 </pre>
