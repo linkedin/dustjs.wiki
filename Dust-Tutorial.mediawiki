@@ -162,17 +162,17 @@ Given a data model where A and B are peers and we need to iterate over A and als
         {names:
           ["Albert", "Alan"]
         },
-    "B":{
+    "A2":{
          "type":"Student"
       }
 }
 </pre>
 However, the following:
 <pre>
-  {#A:B} {#name}{.} - {type} {/name} {/A}
+  {#A:A2} {#name}{.} - {type} {/name} {/A}
 </pre>
 
-will output "Albert - Student Alan - Student since both A and B are on the context stack even though B would not normally be there.
+will output "Albert - Student Alan - Student since both A and A2 are on the context stack even though A2 would not normally be there.
 
 == Sections with parameters ==
 
@@ -203,7 +203,7 @@ However, if the parameter values are interpolated into strings, they are evaluat
   {/A.B}
 </pre>
 
-While you can specify a non-leaf object as a parameter, e.g.
+While you can specify an object as a parameter, e.g.
 <pre>
   {#A.B foo=A }
       {foo.name}
@@ -223,7 +223,7 @@ There are two other special section notations that provide conditional testing:
 * <pre>{?name/}</pre> not only tests the *existence* of name in the current context, but also evaluates the value of name in the JSON model
 * <pre>{^name/}</pre> not only tests the *non-existence* of name in the current context, but also evaluates the value of name in the JSON model
 
-Note that value of name of is evaluated as follows -> "" or ' ' will evaluate to false, boolean false, null, undefined will evaluate to false of course, numeric 0 evals to true, so does, string "0", string "null", string "undefined" and string "false". Also note that empty  array -> [] is evaluated to false and empty object -> {} and non empty object are evaluated to true.
+Note that the value of name is evaluated as follows -> "" or ' ' will evaluate to false, boolean false, null, or undefined will evaluate to false, numeric 0 evaluates to true, so does, string "0", string "null", string "undefined" and string "false". Also note that empty  array -> [] is evaluated to false and empty object -> {} and non-empty object are evaluated to true.
 
 Here is an example.
 
@@ -266,19 +266,7 @@ If we change the friends array to be empty, the {:else} block is triggered
  }
 </pre>
 
-(In the original dust, it did not trigger the {:else} block,  We fixed this issue in our fork, we needed the following workaround to trigger the else block in original dust implementation)
-
-<pre>
-  {?friends}
-   <ul>
-    {#friends}
-     <li>{name}, {age}{~n}</li>
-    {/friends}
-   </ul>
-  {:else}
-   <p>You have no friends!</p>
- {/friends}
-</pre>
+(In the original dust, it did not trigger the {:else} block,  
 == Partials ==
 
 A Dust template named "xxx" is authored in a file named xxx.dust. You can have multiple .dust files and reference one Dust template as part of another one. This is the basis for "components or reusable templates for tasks like a common header and footer on multiple pages.
