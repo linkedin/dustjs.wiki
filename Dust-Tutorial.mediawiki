@@ -30,8 +30,8 @@ Dust templates output plain old text and process dust tags -- {xxxxxx} being a d
 
 The simplest form is just {name} and is called a key. It references a value from the JSON data named "name". In our example, you saw the key {title} which produced an output value of "Famous People". The other tag form we saw in the example was {#names}....{/names}. This is called a section. 
 
-* If the property is an Array, it finds the "names" property from the JSON model and iterates over 1 to n times where n is the number of array elements. In our example, we looped over the three "name" values in the JSON model using the {name} key in the section body.
-* If the property exists and is a non empty scalar, the section outputs the value of the scalar
+* If the property is an array, it finds the "names" property from the JSON model and iterates over 1 to n times where n is the number of array elements. In our example, we looped over the three "name" values in the JSON model using the {name} key in the section body.
+* If the property exists and is a non empty scalar, the section outputs the value of the scalar if referenced
 * If the property exists and a valid object, the section outputs properties in the object if referenced
 * If the property does not exist or has an empty array, nothing from the body of the section is emitted.
 
