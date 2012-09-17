@@ -14,17 +14,35 @@ There are a number of advantages provided by implementing templates in JavaScrip
 * Write once and can run the same on both the client (browser) and server using JS engine such as V8/rhino
 == Show me some Dust ==
 
-A quick sample is often the best way to get a general sense of something. In that vein, here is a simple Dust template on the left and it's JSON data on the right.
+A quick sample is often the best way to get a general sense of something. In that vein, here is a simple Dust template and it's JSON data below it
 
-{|
-| {title}<br/>   &lt;ul&gt;<br />&#160;&#160;{#names}<br />&#160;&#160;&#160;&#160;&lt;li&gt;<br />&#160;&#160;&#160;&#160;&#160;&#160;{name}<br />&#160;&#160;&#160;&#160;&lt;/li&gt;<br />&#160;&#160;{/names}<br />&lt;/ul&gt; 
-|| { "title": "Famous People",<br/>&#160;&#160;"names": &#91;<br/>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{ "name": "Moe" },<br/>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{ "name": "Larry" },<br/>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{ "name": "Curly" }<br/>&#160;&#160;&#93;<br/>} 
-|}
+Template: 
+<pre>
+ {title}
+ <ul>
+ {#names}
+  <li>{name}</li>
+ {/names}
+ </ul>
+<pre>
+
+JSON:
+
+<pre>
+{
+ "title": "Famous People", 
+ "names" : [{ "name": "Moe" },{ "name": "Larry" },{ "name": "Curly" }]
+}
+</pre>
 
 This will output: 
 <pre>
 Famous People 
-Larry Curly Moe
+<ul>
+  <li>Larry</li>
+  <li>Curly</li>
+  <li>Moe</li>
+ </ul>
 </pre>
 
 
