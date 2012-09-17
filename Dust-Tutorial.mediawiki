@@ -31,7 +31,7 @@ JSON:
 <pre>
 {
  "title": "Famous People", 
- "names" : [{ "name": "Larry" },{ "name": "Curly" },{ "name": "Curly" }]
+ "names" : [{ "name": "Larry" },{ "name": "Curly" },{ "name": "Moe" }]
 }
 </pre>
 
