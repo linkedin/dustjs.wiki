@@ -28,7 +28,13 @@ Famous People&lt;ul&gt;&lt;li&gt;Larry&lt;/li&gt;&lt;li&gt;Curly&lt;/li&gt;&lt;l
 
 Dust templates output plain old text and process dust tags -- {xxxxxx} being a dust tag format. The tag structure is similar to html in general form but using braces instead of &lt;&gt;, e.g. {name /}, {name}body inside tag{/name} and with parameters {name param="val1" param2="val",... }.
 
-The simplest form is just {name} and is called a key. It references a value from the JSON data named "name". In our example, you saw the key {title} which produced an output value of "Famous People". The other tag form we saw in the example was {#names}....{/names}. This is called a section. It finds the "names" property from the JSON model and iterates over 1 to n times where n is the number of array elements in the property value. If the property does not exist or has an empty array, nothing from the body of the section is emitted. In our example, we looped over the three "name" values in the JSON model using the {name} key in the section body.
+The simplest form is just {name} and is called a key. It references a value from the JSON data named "name". In our example, you saw the key {title} which produced an output value of "Famous People". The other tag form we saw in the example was {#names}....{/names}. This is called a section. 
+
+* If the property is an Array, it finds the "names" property from the JSON model and iterates over 1 to n times where n is the number of array elements. In our example, we looped over the three "name" values in the JSON model using the {name} key in the section body.
+* If the property exists and is a non empty scalar, the section outputs the value of the scalar
+* If the property exists and a valid object, the section outputs properties in the object if referenced
+* If the property does not exist or has an empty array, nothing from the body of the section is emitted.
+
 
 As you go through this tutorial, you might get the urge to experiment. You can easily do this at the [original dust github page)](http://akdubya.github.com/dustjs/).Just put your template in the upper left box, the data model in the upper right and click in the bottom right box to trigger running the template against the data. The lower left box shows the compiled JavaScript. Note that a couple of the helpers mentioned later (eq, lt, gt, select, if etc.) were not part of the initial version so will not work if you try them. 
 
