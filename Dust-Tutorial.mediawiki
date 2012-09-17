@@ -341,8 +341,22 @@ The helper computes a result using the key, method, and operand values. Some exa
 {@math key="{$idx}" method="mod" operand="2"/} - Return 0 or 1 according to $idx value
 </pre>
 
+====@math with bodies====
+<pre>
 
+ {@math key="{$idx} method="mod" operand="5"}
+   {@eq value="0"}
+        show if $idx mod 5 == 0
+  {:else}
+         show if $idx mod 5 > 0
+   {/eq}
+ {/math}
+</pre>
 
+The above evaluates the mod  with the given key and operand i.e $idx % 5 and then checks if the output
+is 0, and prints the block inside the @eq helper, if not the else block
+
+Note that using the nested @eq @lt etc syntax allows us to do multiple branching easily. Coming from using @select the branching syntax is intuitive.
 
 ====  {@if cond="condition"} - if helper, Available in Dust V0.5 release ====
 
