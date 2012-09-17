@@ -75,6 +75,12 @@ Things worth knowing:
 * Filters can be chained &ndash; Hello {name|s|h}
 * Special characters can be escaped if you need to output them: {~n} &ndash; newline, {~r} &ndash;CR, {~lb} - left bracket, {~rb} - right bracket, {~s} - space
 
+== Dust Data and Referencing ==
+
+Dust gets its data values from the JavaScript object literal used to render the template. Object literals contain three main types of data: scalars (name: xxx}, arrays: ( ["aa", "bb", "cc"] ) and objects ( name: {firstName: "Jane", lastName: "Doe" } ). The data can also be a function but we are not considering that case here.
+
+Referencing a  scalar value is done with a simple key, e.g. {name}. Individual array elements can be referenced by subscripting, e.g. array[3]. Object properties are referenced using paths, e.g name.firstName.  Of course, a path reference can be to a scalar or an array which could then be subscripted.
+
 == Sections ==
 A section is a Dust tag of the form {#names}...{/names}. It is the way you loop over data in Dust.  What happens is the current context (more on context shortly) is set to the "names" part of your JSON data. If names is an array, the body wrapped by the section tag is executed for each element of the array. If the element is not an array, the body will just be executed once. If the "names" element does not exist or is empty, the body will be skipped.
 
