@@ -24,7 +24,7 @@ Template:
   <li>{name}</li>
  {/names}
  </ul>
-<pre>
+</pre>
 
 JSON:
 
