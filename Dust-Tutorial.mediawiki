@@ -216,9 +216,7 @@ However if we change the friends array to be empty,
    }
 </pre>
 
-the {:else} block does not trigger, we are instead left with an empty "ul" element. 
-
-You can achieve the desired behaviour by doing this,
+the {:else} block is triggered ( We fixed this issue in our fork, originally we needed the following workaround)
 
 <pre>
      {?friends}
@@ -232,15 +230,9 @@ You can achieve the desired behaviour by doing this,
      {/friends}
 </pre>
 
-But this is really odd. The {#} does not behave the same as the {?}. 
+The {#} behaves the same as the {?}. 
 
-{?} treats [] as falsy and executes the else block. Why?
-
-{#} treats the [] as exists, but does not execute either the section body nor the else block ( A BUG )
-
-
-
-* We SHOULD be fixing this shortly in 1.1 release and make {#} consistent with {?} *
+{?} and {#} treat [ ] as falsy and execute the else block.
 
 
 == Partials ==
