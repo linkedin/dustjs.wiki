@@ -9,7 +9,7 @@ There are a number of advantages provided by implementing templates in JavaScrip
 * Dust templates are compiled to JavaScript for speed of execution
 * Since JavaScript is cacheable, Dust templates can be sent to a browser once and reused which is not the case with server-side generated JSP pages
 * In addition to being cacheable, the Dust templates compiled to JavaScript can be served from a CDN for faster loading
-* No need for UI developers to start a Tomcat server -- much faster cycle time, less issues
+* No need for UI developers to start a Tomcat server to render a page served with JSON-- much faster cycle time, less issues
 * Continuing acceleration of JavaScript performance in browsers continues to make client-side work faster
 * Write once and can run the same on both the client (browser) and server using JS engine such as V8/rhino
 == Show me some Dust ==
@@ -26,7 +26,7 @@ This will output
 Famous People&lt;ul&gt;&lt;li&gt;Larry&lt;/li&gt;&lt;li&gt;Curly&lt;/li&gt;&lt;li&gt;&lt;Moe&lt;/li&gt;&lt;/ul&gt;
 
 
-Dust templates output plain old text and process dust tags -- {xxxxxx} being a dust tag format. The tag structure is similar to html in general form but using braces instead of &lt;&gt;, e.g. {name /}, {name}body inside tag{/name} and with parameters {name param="val1" param2="val",... }.
+Dust templates output plain old text and processes dust tags -- {xxxxxx} being a dust tag format. The tag structure is similar to html in general form but using braces instead of &lt;&gt;, e.g. {name /}, {name}body inside tag{/name} and with parameters {name param="val1" param2="val",... }.
 
 The simplest form is just {name} and is called a key. It references a value from the JSON data named "name". In our example, you saw the key {title} which produced an output value of "Famous People". The other tag form we saw in the example was {#names}....{/names}. This is called a section. 
 
@@ -356,23 +356,46 @@ The helper computes a result using the key, method, and operand values. Some exa
 The above evaluates the mod  with the given key and operand i.e $idx % 5 and then checks if the output
 is 0, and prints the block inside the @eq helper, if not the else block
 
+Another example
+
+<pre>
+{@math key="13" method="add" operand="12"}
+ {@gt value=123}
+  13 + 12 > 123
+ {/gt}
+ {@default}
+  Math is fun
+ {/default}
+{/math}
+</pre>
+
 Note that using the nested @eq @lt etc syntax allows us to do multiple branching easily. Coming from using @select the branching syntax is intuitive.
 
 ====  {@if cond="condition"} - if helper, Available in Dust V0.5 release ====
 
-There are a few cases where a simple true/false or exists/non-exists or single eq or lt or gt test won't suffice. For those, there is the if helper. if helper internally uses javascript eval, for complex expression evaluation. Caveat: excessive usage of if may lead to sub-optimal performance with rendering, since eval is known to be slow. 
+There are a few cases where a simple true/false or exists/non-exists or single eq or lt or gt test won't suffice. For those, there is the if helper. 
 
 Some examples
 <pre>
-  {@if cond="{x} < {y} && {b} == {c} && '{e}'.length > 0 || '{f}'.length > 0 "}
-   <div> x is less than y and b == c and either e or f exists in the output </div> {/if}
+  {@if cond="{x} < {y} && {b} == {c} && '{e}'.length || '{f}'.length"}
+   <div> x is less than y and b == c and either e or f exists in the output </div> 
+  {/if}
   {@if cond="({x} < {y}) && ({x} < 3)"} <div> x<y and x<3 {/if}
-  {@if cond="{x} < {y} && {b} == {c} && '{e}'.length > 0 || '{f}'.length > 0 "}
+  {@if cond="{x} < {y} && {b} == {c} && '{e}'.length || '{f}'.length "}
      <div>  x is less than y and b == c and either e or f exists in the output </div> 
   {:else}
       <div> x is >= y </div>
    {/if}
 </pre>
+Caveat #1: In the above example, if there is a possibility of undefined or false value for the {x} or {y} in the JSON, the correct syntax would be to check it exists and then check for {x} > {y}. This is a known limitation since, {x} returns nothing when the value of x is undefined or false and thus results in invalid js condition in the if helper
+
+<pre>
+ {@if cond="'{x}'.length && '{y}.length && {x} < {y} && {b} == {c} && '{e}'.length > 0 || '{f}'.length > 0 "}
+   <div> x is less than y and b == c and either e or f exists in the output </div> 
+  {/if}
+<pre>
+
+Caveat #2:  if helper internally uses javascript eval, for complex expression evaluation. Excessive usage of if may lead to sub-optimal performance with rendering, since eval is known to be slow. 
 
 
 === Other Helpers ===
