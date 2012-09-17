@@ -58,7 +58,9 @@ Things worth knowing:
 == Sections ==
 A section is a Dust tag of the form {#names}...{/names}. It is the way you iterate/loop over data in Dust.  What happens is the current context (more on context shortly) is set to the "names" part of your JSON data. If names is an array, the body wrapped by the section tag is executed for each element of the array. If the element is not an array, the body will just be executed once. If the "names" element does not exist or is empty, the body will be skipped.
 
-During the execution of the section iteration, two variables are defined: $idx - the index of the current iteration starting with zero and $len - the number of elements in the data being iterated. Note: currently $idx and $len are only defined if the array elements are objects. The values are not defined for simple types like string (see @idx helper if you have this case) They will work for arrays of primitive types from V1.1  release.
+During the execution of the section iteration, two variables are defined: $idx - the index of the current iteration starting with zero and $len - the number of elements in the data being iterated. Note: currently $idx and $len are only defined if the array elements are objects. The values are not defined for simple types like string (see @idx helper if you have this case) 
+
+Note: $idx and $len will also work for arrays of primitive types from V1.1  release.
 
 == Sections and Context ==
 
