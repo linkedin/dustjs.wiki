@@ -218,6 +218,24 @@ While you can specify an object as a parameter, e.g.
 
 you cannot do anything useful with it since the {foo.name} reference is going to look for foo in the current context but that context is the element of the current iteration of the section #A.B (in this case just the name: "Bob", value). Therefore, "foo" won't be found. The foo parameter is on the context stack but one level higher than the current element iteration so unreachable by a path reference.
 
+When deciding on parameter names, try to be unique. Inline parameters will not override the current context if a property of the same name exists. Let's look at an example:
+
+<pre>
+{#A name="Not Albert"} 
+  name is {name}.
+{/A}
+</pre>
+
+will output "name is Albert" since preference goes to data in the current context followed by inline parameters then up the context tree.
+
+If we want to be sure we get the value in the parameter we can make it more unique.
+<pre>
+{#A paramName="Not Albert"} 
+  name is {paramName} and {B.name} is still Bob.
+{/A}
+</pre>
+will output "name is Not Albert and Bob is still Bob" 
+
 == Logic in Templates ==
 
 Templates with logic versus "logic-less" templates is a hotly debated point among template language designer and users. Dust straddles the divide by adopting a "less logic" stance. We all know that real business logic does not belong in the presentation layer, but what about simple presentation-oriented things like coloring alternate rows in table or marking the selected option in a &lt;select&gt; dropdown? It seems equally wrong to ask the controller/business logic code to compute these down to simple booleans in order to reduce the logic in the presentation template. This route just lead to polluting the business layer code with presentation-oriented logic.
@@ -290,6 +308,8 @@ As long as the JavaScript for the header.dust and footer.dust templates is loade
 The partial reference syntax {&gt;name /} also supports paths so you can have a template at a path like "shared/header.dust} and reference it as {&gt;"shared/header" /}. This allows partials to be organized into library-like structures using folders.
 
 Like sections, partials accept parameters so you can build reusable components that are parameterizable easily. This gives you the same foundation for building libraries as other languages. By passing all the data into the partial using parameters, you isolate the partial from any dependence on the context when it is invoked. So you might have things like {&gt;header mode="classic" /} to control the header behavior.
+
+Just like in sections, inline parameters will not override the current context if a property of the same name exists.
 
 One caution though, if you use parameters to pass an object like:
 
