@@ -228,7 +228,7 @@ When deciding on parameter names, try to be unique. Inline parameters will not o
 
 will output "name is Albert" since preference goes to data in the current context followed by inline parameters then up the context tree.
 
-If we want to be sure we get the value in the parameter we can make it more unique.
+If we want to be sure we get the value in the parameter we can make it unique.
 <pre>
 {#A paramName="Not Albert"} 
   name is {paramName} and {B.name} is still Bob.
@@ -309,9 +309,12 @@ The partial reference syntax {&gt;name /} also supports paths so you can have a 
 
 Like sections, partials accept parameters so you can build reusable components that are parameterizable easily. This gives you the same foundation for building libraries as other languages. By passing all the data into the partial using parameters, you isolate the partial from any dependence on the context when it is invoked. So you might have things like {&gt;header mode="classic" /} to control the header behavior.
 
-Just like in sections, inline parameters will not override the current context if a property of the same name exists.
+Just like in sections, inline parameters will not override the current context if a property of the same name exists. For example, if the current context already has {name: "Albert"} adding name as a parameter will not override the value when used inside the partial foo. 
+<pre>
+{>foo name="will not override Albert"/} 
+</pre>
 
-One caution though, if you use parameters to pass an object like:
+Another caution: if you use parameters to pass an object like:
 
 <pre>
   homeAddress: {
