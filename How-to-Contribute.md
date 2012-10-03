@@ -13,7 +13,7 @@ For this, you will need a github account,? If you do not have one already, creat
 
 You will find the url easily at the top of the github page. You can use the http url if you haven't configured your ssh keys but we recommend to configure your ssh keys in github and use the ssh url)
 
-## Step 1
+## Step 2
 
 ### Start working!
 
