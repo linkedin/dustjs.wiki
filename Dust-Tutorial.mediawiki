@@ -570,7 +570,7 @@ dust.loadSource(compiled);
 to reach the same state.
 
 === Running a Dust Template ===
-Assuming you have the  "intro" template we previously compiled and loaded, you can run it using the code below. The first argument to dust.render is the registered template name, the second argument is the JSON model, the third argument is a callback function where out contains the rendered output from running the template (and err has any error information).
+Assuming you have the  "intro" template we previously compiled and loaded, you can run it using the code below. The first argument to dust.render is the registered template name, the second argument is the JSON model, the third argument is a callback function where "out" contains the rendered output from running the template (and err has any error information).
 
 <pre>
 dust.render("intro", {name: "Fred"}, function(err, out) {
