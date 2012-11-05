@@ -551,3 +551,46 @@ Now that we have defined a base template with named blocks pageHeader, bodyConte
 </pre>
 
 Note that inline partials like {&lt;name}xxx{/name}, define "name" globally within the template. While this might be useful, remember the pains caused by global variables in JavaScript and use these with the knowledge that others can stomp on your chosen name inadvertently.
+
+== Dust under the covers ==
+Here we take a look at what goes on to actually run a dust template behind the scenes. Typically, your framework or environment is taking care of this for you. If not, then you need to know how to do it.
+
+=== Compiling a Dust template ===
+Assuming you have the dust compiler in your JS environment, you can compile a Dust template source file to a JavaScript form. The following will compile our very simple template "Hello {name}!" to a JavaScript string that will also register it as a template named "intro".
+
+<pre>
+var compiled = dust.compile("Hello {name}!", "intro");
+</pre>
+
+If you include the "compiled" string as part of a script block of JS, you load then the "intro" template will be defined and registered. If you want to do it immediately then do:
+
+<pre>
+dust.loadSource(compiled);
+</pre>
+to reach the same state.
+
+=== Running a Dust Template ===
+Assuming you have the  "intro" template we previously compiled and loaded, you can run it by doing the following. The first argument to dust.render is the registered template name, the second argument is the JSON model, the third argument is a callback function where out contains the rendered output from running the template (and err has any error information).
+
+<pre>
+dust.render("intro", {name: "Fred"}, function(err, out) {
+  console.log(out);
+});
+</pre>
+
+=== Setting your own context before render ===
+Dust normally has a context stack reflecting your template's use of sections to access the JSON model. However, at the top level of the context stack, you can setup other chunks of data you want Dust to find. For non-path key references, e.g. {name}, the search up the context stack will also inspect any other top level data you have provided.
+
+You can, for example, inject pre-defined dust helper functions for general use. First use dust.makeBase to create a base context of data, or in this example, a helper function. Then for the second argument to dust.render use base.push(yourRegularJsonModel).
+
+<pre>
+// Set up a base context with a global helper function
+var base = dust.makeBase({
+  sayHello: function() { return "Hello!" }
+});
+
+// Push to the base context at render time
+dust.render("index", base.push({foo: "bar"}), function(err, out) {
+  console.log(out);
+});
+</pre>
