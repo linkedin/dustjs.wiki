@@ -562,7 +562,7 @@ Assuming you have the dust compiler in your JS environment, you can compile a Du
 var compiled = dust.compile("Hello {name}!", "intro");
 </pre>
 
-If you include the "compiled" string as part of a script block of JS, you load then the "intro" template will be defined and registered. If you want to do it immediately then do:
+If you include the "compiled" string as part of a script block of JS that you load, then the "intro" template will be defined and registered. If you want to do it immediately then do:
 
 <pre>
 dust.loadSource(compiled);
