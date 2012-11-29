@@ -249,7 +249,7 @@ There are two other special section notations that provide conditional testing:
 
 Note that the value of name is evaluated as follows -> "" or ' ' will evaluate to false, boolean false, null, or undefined will evaluate to false, numeric 0 evaluates to true, so does, string "0", string "null", string "undefined" and string "false". Also note that empty  array -> [] is evaluated to false and empty object -> {} and non-empty object are evaluated to true.
 
-Here is an example of doing something special when the arrray is non-existent.
+Here is an example of doing something special when the arrray is empty.
 
 Template:
 <pre>
