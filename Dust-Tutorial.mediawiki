@@ -244,12 +244,12 @@ Dust provides some simple logic mechanisms and trusts you to be sensible in mini
 
 There are two other special section notations that provide conditional testing:
 
-* <pre>{?name/}</pre> not only tests the *existence* of name in the current context, but also evaluates the value of name in the JSON model
-* <pre>{^name/}</pre> not only tests the *non-existence* of name in the current context, but also evaluates the value of name in the JSON model
+* <pre>{?name} body {/name}</pre> not only tests the *existence* of name in the current context, but also evaluates the value of name in the JSON model. If name is "true" (see below for what true means), the body is processed.
+* <pre>{^name} body {/name}</pre> not only tests the *non-existence* of name in the current context, but also evaluates the value of name in the JSON model. If name is not true (see below for what true means), the body is processed.
 
 Note that the value of name is evaluated as follows -> "" or ' ' will evaluate to false, boolean false, null, or undefined will evaluate to false, numeric 0 evaluates to true, so does, string "0", string "null", string "undefined" and string "false". Also note that empty  array -> [] is evaluated to false and empty object -> {} and non-empty object are evaluated to true.
 
-Here is an example.
+Here is an example of doing something special when the arrray is non-existent.
 
 Template:
 <pre>
