@@ -594,3 +594,6 @@ dust.render("index", base.push({foo: "bar"}), function(err, out) {
   console.log(out);
 });
 </pre>
+
+=== Controlling whitespace suppression ===
+dust.optimizers.format = function(ctx, node) { return node };
