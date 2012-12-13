@@ -596,4 +596,5 @@ dust.render("index", base.push({foo: "bar"}), function(err, out) {
 </pre>
 
 === Controlling whitespace suppression ===
+Execute this before doing the dust.compile operation to retain whitespace.
 dust.optimizers.format = function(ctx, node) { return node };
