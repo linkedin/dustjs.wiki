@@ -598,3 +598,56 @@ dust.render("index", base.push({foo: "bar"}), function(err, out) {
 === Controlling whitespace suppression ===
 Execute this before doing the dust.compile operation to retain whitespace.
 dust.optimizers.format = function(ctx, node) { return node };
+
+=== Writing a dust helper ===
+
+Dust helpers are javascript functions registered with the dust.helpers object as a property. Thus the general form of a helper is:
+
+    dust.helpers.myHelper = function(chunk, context, bodies, params) {
+      code of the helper
+    }
+
+As far as the parameters go:
+ * chunk is the currently accumulating output of the template render process. You will most likely contribute additional output as part of your helper. 
+ * context is the current context stack (e.g that which changes when you do things like {#list}
+ * bodies holds any body sections nested within the helper. For example, the {:else) body.
+ * params is an object that holds all the parameters used when calling the custom helper
+
+Here is a sample custom helper that implements a substring capability. 
+
+{@substr str="xxx" begin="x" end="y" len="z" /}
+begin is optional, zero if omitted
+end and len are choices with len taking priority if the user supplies both.
+If len is present, str.substr(begin,len) is used for the result.
+if end is present, str.slice(begin,end) is used for the result
+if end and len are both missing then you get the whole string back (e.g. str.substr(0).
+
+The annotated code to implement it is:
+
+    helpers.substr = function (chunk, ctx, bodies, params) {
+    // Get the values of all the parameters. The tap function takes care of resolving any variable references
+    // used in parameters (e.g. param="{name}"
+    var str = dust.helpers.tap(params.str, chk, ctx),
+        begin = dust.helpers.tap(params.begin, chk, ctx),
+        end = dust.helpers.tap(params.end, chk, ctx),
+        len = dust.helpers.tap(params.len, chk, ctx);
+    begin = begin || 0; // Default begin to zero if omitted
+    // Use JavaScript substr if len is supplied.
+    // Helpers need to return some value using chunk. Here we write the substring into chunk.
+    // If you have nothing to output, just return chunk.write("");
+    if (len) {
+        return chunk.write(str.substr(begin,len));
+    }
+    if (end) {
+        return chunk.write(str.slice(begin,end));
+    }
+    return chunk.write(str);
+    }
+
+If you need to work with the body of the helper, then the following will get it for you.
+    var body = bodies.block;
+
+To evaluate the body you call it with body(chunk, context). There are other parameters if you intend to emulate a looping structure like a section letting you define $idx and $len.
+
+context is the dust context stack. Normally you will just use the dust get or getPath methods when retrieving values from the context stack. If you need a deeper knowledge, take a look at the code for Context.prototype.get
+
