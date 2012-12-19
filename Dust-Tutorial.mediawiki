@@ -616,6 +616,7 @@ As far as the parameters go:
 Here is a sample custom helper that implements a substring capability. 
 
 {@substr str="xxx" begin="x" end="y" len="z" /}
+
 begin is optional, zero if omitted
 end and len are choices with len taking priority if the user supplies both.
 If len is present, str.substr(begin,len) is used for the result.
