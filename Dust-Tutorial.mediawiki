@@ -617,11 +617,11 @@ Here is a sample custom helper that implements a substring capability.
 
 {@substr str="xxx" begin="x" end="y" len="z" /}
 
-begin is optional, zero if omitted
-end and len are choices with len taking priority if the user supplies both.
-If len is present, str.substr(begin,len) is used for the result.
-if end is present, str.slice(begin,end) is used for the result
-if end and len are both missing then you get the whole string back (e.g. str.substr(0).
+* begin is optional, zero if omitted
+* end and len are choices with len taking priority if the user supplies both.
+* If len is present, str.substr(begin,len) is used for the result.
+* If end is present, str.slice(begin,end) is used for the result
+* If end and len are both missing then you get the whole string back (e.g. str.substr(0).
 
 The annotated code to implement it is:
 
