@@ -648,7 +648,7 @@ The annotated code to implement it is:
 If you need to work with the body of the helper, then the following will get it for you.
     var body = bodies.block;
 
-To evaluate the body you call it with body(chunk, context). There are other parameters if you intend to emulate a looping structure like a section letting you define $idx and $len.
+To evaluate the body, you call it with body(chunk, context). There are other parameters if you intend to emulate a looping structure like a section letting you define $idx and $len.
 
 context is the dust context stack. Normally you will just use the dust get or getPath methods when retrieving values from the context stack. If you need a deeper knowledge, take a look at the code for Context.prototype.get
 
