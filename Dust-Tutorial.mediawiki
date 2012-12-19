@@ -625,7 +625,7 @@ Here is a sample custom helper that implements a substring capability.
 
 The annotated code to implement it is:
 
-    helpers.substr = function (chunk, ctx, bodies, params) {
+    dust.helpers.substr = function (chunk, ctx, bodies, params) {
     // Get the values of all the parameters. The tap function takes care of resolving any variable references
     // used in parameters (e.g. param="{name}"
     var str = dust.helpers.tap(params.str, chk, ctx),
