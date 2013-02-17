@@ -598,8 +598,10 @@ dust.render("index", base.push({foo: "bar"}), function(err, out) {
 </pre>
 
 === Controlling whitespace suppression ===
-Execute this before doing the dust.compile operation to retain whitespace.
+Dust pre 1.2.0: Execute this before doing the dust.compile operation to retain whitespace.
 dust.optimizers.format = function(ctx, node) { return node };
+Dust 1.2.0 was changed to preserve whitespace in the original template by default. If you want the behavior prior to 1.2.0, call the compiler with the third parameter strip as "true":
+    dust.compile = function(source, name, strip)
 
 === Writing a dust helper ===
 
@@ -653,4 +655,3 @@ If you need to work with the body of the helper, then the following will get it 
 To evaluate the body, you call it with body(chunk, context). There are other parameters if you intend to emulate a looping structure like a section letting you define $idx and $len.
 
 context is the dust context stack. Normally you will just use the dust get or getPath methods when retrieving values from the context stack. If you need a deeper knowledge, take a look at the code for Context.prototype.get
-
