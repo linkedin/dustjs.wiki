@@ -62,7 +62,7 @@ As you go through this tutorial, you might get the urge to experiment. You can e
 
 Things worth knowing:
 * If there is no value found for a key, nothing is output
-* Extra whitespace is compressed by default.
+* Template whitespace is preserved by default. See section on whitespace control if you want a different behavior.
 * {! Comment syntax !} is how you write comments
 * All output values are escaped to avoid Cross Site Scripting (XSS) unless you use filters: 
 ** Hello {name|s} suppresses auto-escaping
@@ -600,6 +600,7 @@ dust.render("index", base.push({foo: "bar"}), function(err, out) {
 === Controlling whitespace suppression ===
 Dust pre 1.2.0: Execute this before doing the dust.compile operation to retain whitespace.
 dust.optimizers.format = function(ctx, node) { return node };
+
 Dust 1.2.0 was changed to preserve whitespace in the original template by default. If you want the behavior prior to 1.2.0, call the compiler with the third parameter strip as "true":
     dust.compile = function(source, name, strip)
 
