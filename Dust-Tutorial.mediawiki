@@ -56,7 +56,9 @@ The simplest form is just <pre>{name}</pre> and is called a key. It references a
 * If the property does not exist or has an empty array, nothing from the body of the section is emitted.
 
 
-As you go through this tutorial, you might get the urge to experiment. You can easily do this at http://linkedin.github.com/dustjs/test/test.html. Just put your template in the upper left box, the data model in the upper right and click in the bottom right box to trigger running the template against the data. The lower left box shows the compiled JavaScript. 
+As you go through this tutorial, you might get the urge to experiment. You can easily do this at http://linkedin.github.com/dustjs/test/test.html
+
+Just put your template in the upper left box, the data model in the upper right and click in the bottom right box to trigger running the template against the data. The lower left box shows the compiled JavaScript. 
 
 === More on Dust Output and Dust Filters ===
 
