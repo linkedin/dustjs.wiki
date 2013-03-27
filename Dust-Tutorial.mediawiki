@@ -603,7 +603,12 @@ dust.render("index", base.push({foo: "bar"}), function(err, out) {
 Dust pre 1.2.0: Execute this before doing the dust.compile operation to retain whitespace.
 dust.optimizers.format = function(ctx, node) { return node };
 
-Dust 1.2.0 was changed to preserve whitespace in the original template by default. If you want the behavior prior to 1.2.0, call the compiler with the third parameter strip as "true":
+Dust 1.2.0, we can control the WS been stripped or not via configuration
+
+If you want the behavior to not strip WS, call the compiler with the third parameter strip as "false":
+    dust.compile = function(source, name, strip)
+
+If you want the behavior prior to 1.2.0, call the compiler with the third parameter strip as "true":
     dust.compile = function(source, name, strip)
 
 === Writing a dust helper ===
