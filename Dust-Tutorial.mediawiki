@@ -648,10 +648,10 @@ The annotated code to implement it is:
     // Use JavaScript substr if len is supplied.
     // Helpers need to return some value using chunk. Here we write the substring into chunk.
     // If you have nothing to output, just return chunk.write("");
-    if (len) {
+    if (!(typeof(len) === 'undefined')) {
         return chunk.write(str.substr(begin,len));
     }
-    if (end) {
+    if (!(typeof(end) === 'undefined')) {
         return chunk.write(str.slice(begin,end));
     }
     return chunk.write(str);
