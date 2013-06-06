@@ -603,8 +603,10 @@ dust.render("index", base.push({foo: "bar"}), function(err, out) {
 </pre>
 
 === Controlling whitespace suppression ===
-Dust pre 1.2.0: Execute this before doing the dust.compile operation to retain whitespace.
+Dust pre 1.2.0 and at version 1.2.6: Execute this before doing the dust.compile operation to retain whitespace.
    dust.optimizers.format = function(ctx, node) { return node };
+
+Note that if you are at some version between 1.2.0 and 1.2.6, there were variations in how whitespace could be controlled. All that was reverted at 1.2.6 back to the original behavior. This area will be rethought.
 
 Dust 1.2.0, we can control the WS been stripped or not via configuration
 If you want the behavior to keep WS, call the compiler with the third parameter strip as "false":
