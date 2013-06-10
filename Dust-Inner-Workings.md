@@ -182,7 +182,7 @@ A long long time ago, @akdubya said in Dust, `{#section}{/section}` and `{@helpe
 
 The syntax `{#section}` and other Dust-isms are described using a grammar. There are many grammar languages that compile to JS including [Jison](http://zaach.github.io/jison/), [Esprima](http://esprima.org/), and [PEGjs](http://pegjs.majda.cz/). Dust uses PEG to describe itself. The grammar is located at [/src/dust.pegjs](https://github.com/linkedin/dustjs/blob/master/src/dust.pegjs).
 
-### Dust.pegjs is a bunch of Regexes
+### Dust.pegjs is a bunch of Regexes that output an array
 If you love regular expressions, you'll love grammars. If you hate regular expressions look at rail road diagrams.
 
 ```
