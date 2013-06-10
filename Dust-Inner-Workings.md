@@ -266,7 +266,27 @@ sec_tag_start
 Now you know how it got there. Why it's there is also important.
 
 * `['#', 'foo', ["context"], ["params"]]` is a section with no bodies
-* whereas `['#', 'foo', ["context"], ["params"], ["bodies]` is a section with an empty bodies
+* whereas `['#', 'foo', ["context"], ["params"], ["bodies"]` is a section with an empty bodies
+
+### Thing only work if it is defined in the grammar
+Can I have helpers within params? references within references?
+
+
+
+
+```
+/*params and references are limited to what they accept*/
+/* no */
+{@foo key="{@bar/}"/} // parse error
+{baz|{biz}} // parse error
+
+/* yes */
+{@foo key=bar/}
+{@foo key="{bar}"/}
+
+{baz|j}
+{"string intepolate {baz}"|u}
+```
 
 Compiler
 ---
@@ -282,7 +302,7 @@ The syntax tree (AST) gives you useful information from a file of text. You now 
 ["reference",["key","ref"],["filters"]]
 ```
 
-### AST's suck. They don't do anything!!
+### AST's -- They don't do anything!!
 An AST by itself is not very useful. The compiler takes what you are trying to say "*put the value of `ref` here*" and translates it into usable, runnable code. The compiler gives `reference`s the power to lookup the values from the JSON context and replace itself with that value and also HTML escaping the result. 
 
 ```javascript
@@ -504,5 +524,4 @@ https://github.com/linkedin/dustjs-helpers/blob/master/lib/dust-helpers.js
 
 dust.helpers.tap is a utility helping to resolve dust references in the given chunk. It returns empty string if things are falsy. It internally uses chunk.render and chunk.tap/untap
 ```
-
 
