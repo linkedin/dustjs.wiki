@@ -13,7 +13,7 @@ From Dust templates to executable JavaScript functions takes just a few easy ste
 Code Example
 ---
 ### Parser: template (bunch of text) to AST (meaningful information)
-```    
+```html    
 /* the Template __noms.tl__*/
 
 {! this is where i list my noms !}
@@ -62,7 +62,7 @@ body:
     
 ```
 ### Compiler: AST to Filtered AST to JS Function (super powers)
-```
+```javascript
 /* dust compiler has optimizers which gives you a smaller AST e.g.
  *   comments and the newline whitespace (format) are gone
  *   the {~n} special character got converted to \n here! 
@@ -106,7 +106,7 @@ body:
 ]
 ```
 
-```
+```javascript
 /*the compiled template looks like this*/
 
 /* Look how much more useful it is then the AST */
@@ -136,7 +136,7 @@ function body_2(chk,ctx){return chk.write(" class=first");}return body_0;})();
  */ 	
 ```
 ### Render: JS function + JSON to output string
-```
+```javascript
 /* Execution */
 
  dust.render = function('nom.tl', context, callback) {
@@ -155,7 +155,7 @@ function body_2(chk,ctx){return chk.write(" class=first");}return body_0;})();
  }
 ```
 
-```
+```html
 /* output string */
 dust.render...
 
@@ -230,7 +230,7 @@ The next one, `{#foo/}`, is a bit trickier. It's a self-closing section because 
 
 But end of the day we get the AST (which stands for Fancy Syntax Thingie):
 
-```
+```javascript
    /* {#foo/} becomes...*/
    
    ["body",["#",["key","foo"],["context"],["params"],["bodies"]]]
@@ -254,7 +254,7 @@ sec_tag_start
 
 `t` is the array returned by `sec_tag_start` which is `return [t, n, c, p]`. In other words, a self-closing section tag returns an AST of:
 
-```
+```javascript
 [t, n, c, p].push(["bodies"])
 
 [ symbolAfterThe{ , identifier, context, param, ["bodies"]
@@ -285,7 +285,7 @@ The syntax tree (AST) gives you useful information from a file of text. You now 
 ### AST's suck. They don't do anything!!
 An AST by itself is not very useful. The compiler takes what you are trying to say "*put the value of `ref` here*" and translates it into usable, runnable code. The compiler gives `reference`s the power to lookup the values from the JSON context and replace itself with that value and also HTML escaping the result. 
 
-```
+```javascript
     /* Enter: dumb Array of stuff */
     ["reference",["key","ref"],["filters"]]
     /* Exit: super awesome*/
@@ -300,7 +300,7 @@ The compiler is just a Javascript file that given the AST array outputs the java
 
 Let's look in detail:
 
-```
+```javascript
     var ast = ['body",["reference",["key","ref"],["filters"]]];
     dust.compile(ast, 'ref_tl);
   
@@ -320,7 +320,7 @@ From the above, look for how these get translated.
 ### The compiler outputs a string of javascript
 In Dust, the compiler outputs a string. You can save the output to a file and include it in your page through a script tag...etc. 
 
-```
+```javascript
 /* excerpts from lib/compiler.js
 ...
     function compile(ast, name) {
@@ -393,7 +393,7 @@ When you render a few things happen:
   * until we run out of stuff in which case it returns a final `chk`
 * call `chk.end()` which flushes the output and calls the `callback`
 
-```
+```javascript
 dust.render = function(name, context, callback) {
   var chunk = new Stub(callback).head;
   dust.load(name, chunk, Context.wrap(context, name)).end();
@@ -456,7 +456,7 @@ The **Stack** includes the JSON in the head plus a shadow Stack in the tail. (st
 
 The head is the JSON at this point in the template. When we move into a context using the `{#section}` syntax we put the current JSON context into head and the *entire previous Stack* into the tail. This shadow Stack is used when we walk up the JSON to find reference values and for parameter values.
 
-```
+```javascript
 {
   foo: {
     bar: {
@@ -488,7 +488,7 @@ chunk.untap() pops the stack
 
 to capitalize the data before you `chunk.render`
 
-```
+```javascript
 filter: function(chunk, context, bodies) {
     return chunk.tap(function(data) {
       return data.toUpperCase();
