@@ -271,6 +271,8 @@ Now you know how it got there. Why it's there is also important.
 ### Thing only work if it is defined in the grammar
 Can I have helpers within params? references within references?
 
+![Dust Params diagram](https://dl.dropboxusercontent.com/u/13098718/dust/dust_rr_params.png)
+![Dust Reference diagram](https://dl.dropboxusercontent.com/u/13098718/dust/dust_rr_reference.png)
 
 
 
@@ -524,4 +526,3 @@ https://github.com/linkedin/dustjs-helpers/blob/master/lib/dust-helpers.js
 
 dust.helpers.tap is a utility helping to resolve dust references in the given chunk. It returns empty string if things are falsy. It internally uses chunk.render and chunk.tap/untap
 ```
-
