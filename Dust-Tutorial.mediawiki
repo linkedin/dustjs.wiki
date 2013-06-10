@@ -661,9 +661,13 @@ The annotated code to implement it is:
     return chunk.write(str);
     }
 
+Parameters can come in many forms,e.g. param=2, param={a}, param="{a}". Some can be accessed and used directly from the params parameter to the helper. Others require evaluating a function to obtain the final value. You can avoid all the bother around this by using dust.helpers.tap(params.name, chunk, ctx) which returns you the final value of the parameter.
+
 If you need to work with the body of the helper, then the following will get it for you.
     var body = bodies.block;
 
 To evaluate the body, you call it with body(chunk, context). There are other parameters if you intend to emulate a looping structure like a section letting you define $idx and $len.
 
 context is the dust context stack. Normally you will just use the dust get or getPath methods when retrieving values from the context stack. If you need a deeper knowledge, take a look at the code for Context.prototype.get
+
+Generally, you should always return the output of your helper as a chunk using the write method on it to add your helper's generated output to the accumulation in the chunk. Dust chains the result of your helper to further actions which expect to be able to add to the chunk. 
