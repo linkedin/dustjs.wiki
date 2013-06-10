@@ -508,6 +508,23 @@ The head is the JSON at this point in the template. When we move into a context 
 ```
 **Joy Joy Joy** 
 
+### Params push and why context is lost
+```
+{
+  outer: {
+    value: 1
+  },
+  foo: {
+    bar: 2
+  }
+}
+/* no */
+{#foo alias=outer}{alias.value}{/foo}
+
+/* yes */
+{#foo alias=outer}{#alias}{value}{/alias}{/foo}
+```
+
 ### What are Taps?
 Per @akdubya's documentation `chunk.tap(callback)` and `chunk.untap()` are *Convenience methods for applying filters to a stream.*. Which is sort of incorrect. It affects everything that uses `chunk.write`
 
