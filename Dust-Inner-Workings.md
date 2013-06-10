@@ -126,6 +126,7 @@ function body_1(chk,ctx){return chk.write("<li").helper("eq",ctx,{"block":body_2
 
 /* Notice how everything chains off of chunk, which is nice but
  * it does _all_ the heavy lifting so it can be confusing
+ * This is also why you always return a chunk.
  */
 function body_2(chk,ctx){return chk.write(" class=first");}return body_0;})();
 
@@ -401,6 +402,13 @@ The functionality of Dust is defined in [lib/dust.js](https://github.com/linkedi
 * `dust` - the namespace where all the buisness happens. The namespace includes popular functions such as `dust.compile` and `dust.render`. Currently, a lot of other stuff are also thrown into this namespace
 * `Context`  a container all the data available to the template. It contains a `Stack`--a filtered view of the JSON context, the `global`s and any available data via `blocks`
 * `Chunk` a representation of the piece of template we are working on. It's chainable and it does everything. Some popular methods include `chunk.write`so you can write directly to the output, `chunk.map` so you can asynchronously render the templates.
+
+### Always return a Chunk
+For every section, helper, body notice that everything chains off of `chunk`. Returning a chunk is required by everything. If you don't you break the chain and the next function breaks.
+
+### Context rebase Dust makebase
+There are a few methods that let you change the context. `dust.makebase`, `context.rebase`
+... (TBD)
 
 ### What happens when I render?
 You saw earlier calling `dust.compile` returns a string/function that includes a call to `dust.register`. Templates registered can be fetched via `dust.cache`. 
