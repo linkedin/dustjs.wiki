@@ -258,7 +258,7 @@ sec_tag_start
 ```javascript
 [t, n, c, p].push(["bodies"])
 
-[ symbolAfterThe{ , identifier, context, param, ["bodies"]
+[ symbolAfterThe{ , identifier, context, param, ["bodies"] ]
 
 /*...which in our case is */
 ['#', 'foo', ["context"], ["params"], ["bodies"]]
