@@ -211,7 +211,7 @@ sec_tag_start
 
 As you see above the grammar, a line of text is broken into significant parts by a bunch of rules. The excerpt shows the rules that determine what is considered a `section` in Dust. 
 
-In the first chunk of Regex (or first set of rail road diagrams), you see an `=` sign and a `/` (or a split at the left side of the rail road tracks). This indicates that a `sections` can be one of two types based on these two rules. They both start with a `sec_tag_start`, but while the first one contains a body the second one does not; the first is a section with a body and the second is a self-closing section. 
+In the first chunk of Regex (or first set of rail road diagrams), you see an `=` sign and a `/` (or a split at the left side of the rail road tracks). This indicates that a `section` can be one of two types based on these two rules. They both start with a `sec_tag_start`, but while the first one contains a body the second one does not; the first is a section with a body and the second is a self-closing section. 
 
 ### Be the Parser, my friend
 Look at the text below and here is what you (the parser) should see:
@@ -229,7 +229,7 @@ That's a comment because you saw `{!` some text, followed by `!}`. Simple right.
 
 The next one, `{#foo/}`, is a bit trickier. It's a self-closing section because you saw a *ld* -- the left delimiter(`{`), followed by `#`, follwed by an identfier *foo*, folowed by `/`, followed by *rd*-- the right delimiter (`}`). If you are following along with the regex or the rail road diagrams you'll notice that we are missing, *ws* whitespace, *identifier* , *context* and *params*. Well, whitespace was optional. Context and params are actually there, it's just that empty strings are valid contexts and params. 
 
-But end of the day we get the AST (which stands for Fancy Syntax Thingie):
+But, at the end of the day we get the AST (which stands for Fancy Syntax Thingie):
 
 ```javascript
    /* {#foo/} becomes...*/
@@ -238,9 +238,9 @@ But end of the day we get the AST (which stands for Fancy Syntax Thingie):
 ```
 
 #### *bodies* in a self-closing section?
-Whoa... there what's that `["bodies"]`? That wasn't in the definition!?
+Whoa there ... what's that `["bodies"]`? That wasn't in the definition!?
 
-If you look at the regexp you'll see `t.push(["bodies"]); return t`:
+If you look at the grammar you'll see `t.push(["bodies"]); return t`:
 
 ```
 section "section"
@@ -267,7 +267,7 @@ sec_tag_start
 Now you know how it got there. Why it's there is also important.
 
 * `['#', 'foo', ["context"], ["params"]]` is a section with no bodies
-* whereas `['#', 'foo', ["context"], ["params"], ["bodies"]` is a section with an empty bodies
+* whereas `['#', 'foo', ["context"], ["params"], ["bodies"]]` is a section with an empty bodies
 
 ### Thing only work if it is defined in the grammar
 Can I have helpers within params? references within references?
@@ -295,7 +295,7 @@ Compiler
 ---
 You learned how to read (parse) now learn how to compile.
 
-The syntax tree (AST) gives you useful information from a file of text. You now have meaningful information and with knowledge comes power. What kind of powers? Turing powers... ehh... you can compute stuff.
+The syntax tree (AST) gives you useful information from a file of text. You now have meaningful information and with knowledge comes power. What kind of powers? [Turing powers](http://en.wikipedia.org/wiki/Turing_machine)... ehh... you can compute stuff.
 
 ```
 /* Let's parse the thingie below */
@@ -324,7 +324,7 @@ The compiler is just a Javascript file that given the AST array outputs the java
 Let's look in detail:
 
 ```javascript
-    var ast = ['body",["reference",["key","ref"],["filters"]]];
+    var ast = ["body",["reference",["key","ref"],["filters"]]];
     dust.compile(ast, 'ref_tl);
   
     ...
@@ -336,9 +336,9 @@ Let's look in detail:
 From the above, look for how these get translated.
 
 * ["body"] -> function body_0(..)
-* ["reference"]  -> chk.reference(..)
-* ["key", "ref"]  -> ...(ctx.get("ref"),..)
-* ["filters"]  -> (.., ctx, "h")
+* ["reference",["key","ref"],["filters"]] -> chk.reference(ctx.get("ref"),ctx,"h")
+* ["key", "ref"]  -> ...(ctx.get("ref"),...)
+* ["filters"]  -> (..., "h")
 
 ### The compiler outputs a string of javascript
 In Dust, the compiler outputs a string. You can save the output to a file and include it in your page through a script tag...etc. 
@@ -387,21 +387,21 @@ In Dust, the compiler outputs a string. You can save the output to a file and in
 
 ```
 
-There's plent more defined in the AST and the compiler like `partials`, `params`, `blocks` but you'll have to look for yourself.
+There's plenty more defined in the AST and the compiler like `partials`, `params`, `blocks` but you'll have to look for yourself.
 
 
 Dust Render
 ---
 I have a function that does a bunch of `chk`, `ctx`, `body_0` stuff, but none of that's defined. What now?
 
-The last step is actually rendering. The compiler outputted these a fancy function with a bunch of usages of **Chunk** `chk` and **Context** `ctx, but where is that defined?
+The last step is actually rendering. The compiler outputted these a fancy function with a bunch of usages of **Chunk** `chk` and **Context** `ctx`, but where is that defined?
 
 ### Are we using Dust yet?
 The functionality of Dust is defined in [lib/dust.js](https://github.com/linkedin/dustjs/blob/master/lib/dust.js). That file defines several objects
 
-* `dust` - the namespace where all the buisness happens. The namespace includes popular functions such as `dust.compile` and `dust.render`. Currently, a lot of other stuff are also thrown into this namespace
-* `Context`  a container all the data available to the template. It contains a `Stack`--a filtered view of the JSON context, the `global`s and any available data via `blocks`
-* `Chunk` a representation of the piece of template we are working on. It's chainable and it does everything. Some popular methods include `chunk.write`so you can write directly to the output, `chunk.map` so you can asynchronously render the templates.
+* `dust` - the namespace where all the buisness happens. The namespace includes popular functions such as `dust.compile` and `dust.render`. Currently, a lot of other stuff is also thrown into this namespace
+* `Context`  a container of all the data available to the template. It contains a `Stack`--a filtered view of the JSON context, the `global`s and any available data via `blocks`
+* `Chunk` a representation of the piece of template we are working on. It's chainable and it does everything. Some popular methods include `chunk.write`so you can write directly to the output, and `chunk.map` so you can asynchronously render the templates.
 
 ### Always return a Chunk
 For every section, helper, body notice that everything chains off of `chunk`. Returning a chunk is required by everything. If you don't you break the chain and the next function breaks.
