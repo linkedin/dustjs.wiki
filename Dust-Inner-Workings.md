@@ -160,8 +160,8 @@ function body_2(chk,ctx){return chk.write(" class=first");}return body_0;})();
 /* output string */
 dust.render...
 
-  <ul id="list-of-noms"><li class="first">Yo Dawg, I heard you like thing1.</li>
-  <li>Yo Dawg, I heard you like thing2.</li>
+  <ul id="list-of-noms"><li class="first">Yo Dawg, I heard you like thing 1.</li>
+  <li>Yo Dawg, I heard you like thing 2.</li>
   </ul>
 
 
