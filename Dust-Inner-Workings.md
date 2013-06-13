@@ -325,7 +325,7 @@ Let's look in detail:
 
 ```javascript
     var ast = ["body",["reference",["key","ref"],["filters"]]];
-    dust.compile(ast, 'ref_tl);
+    dust.compile(ast, 'ref_tl');
   
     ...
     (function(){
