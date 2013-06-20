@@ -177,7 +177,7 @@ Given a data model where A and B are peers and we need to iterate over A and als
 </pre>
 However, the following:
 <pre>
-  {#A:A2} {#names}{.} - {type} {/name} {/A}
+  {#A:A2} {#names}{.} - {type} {/names} {/A}
 </pre>
 
 will output "Albert - Student Alan - Student since both A and A2 are on the context stack even though A2 would not normally be there.
