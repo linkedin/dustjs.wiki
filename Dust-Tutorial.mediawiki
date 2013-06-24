@@ -353,6 +353,8 @@ This sort of usage might suit a case where you have a multi-page flow and the co
 
 == Helpers ==
 
+Helpers can be found in a separate repo at: https://github.com/linkedin/dustjs-helpers
+
 === Logic Helpers ===
 
 ====  {@select key="xxx"} + @eq, @lt, @lte, @gt, @gte, @default, Available in Dust 1.0 ====
