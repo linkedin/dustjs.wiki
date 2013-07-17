@@ -118,9 +118,9 @@ So how does it work if you have {#A}{anotherName}{/A}? You will get "root2" as t
 
 Suppose our context is the root and say we want to work with the data "only" under "B". Like in JavaScript itself, you can use a dotted notation called a "path" to do this. For example, {A.B.name} will output "Bob".
 
-Simple key references like {A.B.name} are sometimes not enough. You might need to use a section to iterate over a sub-part of the JSON model. Remember when you use {#xxxx} for a section, you also establish a new context at that point. For example, in the case of {#A.B}{name}{/A.B}, This will output "Bob" because our context has been set to B within A. Path notation only allows you to reach down to a nested context visible within the current context.
+Simple key references like {A.B.name} are sometimes not enough. You might need to use a section to iterate over a sub-part of the JSON model. Remember when you use {#xxxx} for a section, you also establish a new context at that point. For example, in the case of {#A.B}{name}{/A.B}, This will output "Bob" because our context has been set to B within A. Path notation only allows you to reference a path visible within the current context.
 
-You CANNOT reference a value using paths when that pathed value is outside your current context, somewhere "above" you.
+You CANNOT reference a value using paths when that pathed value is outside your current context.
 Lets look at an example to make this point clear.
 <pre>
 {#A.B}
@@ -128,7 +128,9 @@ Lets look at an example to make this point clear.
 {/A.B}
 </pre>
 
-The above will output "name in B=Bob name in A=" showing that A.name is not accessible inside the context A.B.
+The above will output "name in B=Bob name in A=" showing that A.name is not accessible inside the context A.B. What goes on is that dust looks for the initial part of the path in the current context, e.g. A, and gives up when it cannot find it. 
+
+There is a way out of this behavior. Follow along with the below dust fragment. {#A}, is a non-pathed reference so it is allowed to search upward and find "A".  Then {#A} sets a new context to "A" allowing us to reference the "name" value under "A". When the closing tag {/A} is reached, the context reverts to {#A.B}, Yes, the context acts like a stack.
 
 '''IMPORTANT:''' While you cannot use a dotted path notation to reference ancestor/parents JSON from the current context, you can use a non-pathed section reference to adjust your context to a higher point. For example,
 
@@ -140,9 +142,6 @@ The above will output "name in B=Bob name in A=" showing that A.name is not acce
 {/A.B}
 </pre>
 
-After {#A.B} our context is "B" and since we set the context by a path, we cannot reach up to {A.name}. However, {#A}, a non-pathed reference, is allowed to search upward and find "A". 
-Then {#A} sets a new context to "A" allowing us to reference the name value under "A". When the closing tag {/A} is reached, the context reverts to {#A.B}, In essence, the context acts like a stack.
-
 Another way to reference a value outside your current context is to pass the value into the section as an inline parameter (we will talk more about parameters soon). Here is an example of how to access A.name within the {#A.B} context using a parameter on the {#A.B} section
 
 <pre>
@@ -150,6 +149,32 @@ Another way to reference a value outside your current context is to pass the val
   name in B={name} name in A: {param} 
 {/A.B}
 </pre>
+
+=== New path behavior available as of dust 2.0.0 release ===
+A change to the limitation of dust paths not searching outside the current context was made in the 2.0.0 release. Note that there is a very slight possible incompatibility which we will discuss in a bit. 
+
+So what does the change do? If you look at the example above again using the same data:
+<pre>
+{#A.B}
+  name in B={name} name in A={A.name} 
+{/A.B}
+</pre>
+
+with this path change it will output "name in B=Bob name in A=Albert". The new rules for resolving path references are as follows:
+
+* If the path is {x.y.z} and x is not in the current context, begin looking in outer contexts for x. If found, look from there for y.z. If found, return the value. If not found, give up and return no value. Do not look further.
+* If the path is {x.y.z} and x is not found in any context, then look for the path in globals similar to the way simple key references look in globals as a final search location. The difference is that paths can now be found in globals.
+
+Some things remain unchanged from the original dust:
+* If the path starts with a period, e.g. {.x.y.z}, the search remains restricted to the current context.
+* If the path is {x.y.z} and the entire path can be found in the current context, the value of the path will be used.
+* If an explicit context (covered in next section) is established by {name:context}, then only the context determined by name and that provided by :context are visible. You cannot escape out of these two contexts and reference anything further up the stack. This is like the original dust.
+
+This change eliminates the need for using a {#x} sort of hack to reach a path that is in an outer context.
+
+For those wondering about compatibility implications, they should be slight. The two main cases are:
+* A path reference that used to return no value, might start returning a value if the path can be found in an outer context of the data. The fix is to prefix the path with a period to constrain the search to the current context.
+* The code might test for the existence of data using a path to determine whether to output some conditional text. Presence or absence of the path in the data used to control this behavior. Now if the path is omitted but it can be found in outer context, the output that used to be omitted will start appearing. Like the previous case, the different output relies on the path actually appearing somewhere in an outer context. As in the first case, adding a leading period will constrain the search to just the current context restoring the old behavior.
 
 == Explicit context setting ==
 Normally the visibility of data from the JSON model is controlled by your current context set by the # tag, or by inline parameters, plus the ability to access values by the key reference {name} and to reset the current context based on a #section reference to outer block using {#outerBlock}. 
