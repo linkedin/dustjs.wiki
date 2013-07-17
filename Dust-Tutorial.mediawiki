@@ -619,9 +619,9 @@ dust.render("intro", {name: "Fred"}, function(err, out) {
 </pre>
 
 === Setting your own context before render ===
-Dust normally has a context stack reflecting your template's use of sections to access the JSON model. However, at the top level of the context stack, you can setup other data you want Dust to find. For non-path key references, e.g. {name}, the search up the context stack will also inspect any top level data you have provided.
+Dust normally has a context stack reflecting your template's use of sections to access the JSON model. However, at the top level of the context stack, you can setup other data you want Dust to find. These are referred to as globals. As of dust 2.0.0, both key and path  references will search in globals if not match was found earlier. Prior to dust 2.0.0, only key searches looked in globals.
 
-You can, for example, inject pre-defined dust helper functions for general use. First use dust.makeBase to create a base context of data, or in this example, a helper function. Then for the second argument to dust.render use base.push(yourRegularJsonModel).
+Using globals, you can provide Javascript functions for general use by the template. First use dust.makeBase to create a base context of data, or in this example, a function to return an output value; then for the second argument to dust.render, use base.push(yourRegularJsonModel).
 
 <pre>
 // Set up a base context with a global helper function
