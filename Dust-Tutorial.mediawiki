@@ -346,7 +346,7 @@ Just like in sections, inline parameters will not override the current context i
 {>foo name="will not override Albert"/} 
 </pre>
 
-Another caution: if you use parameters to pass an object like:
+For dust users of versions prior to 2.0.0, if you use parameters to pass an object like:
 
 <pre>
   homeAddress: {
@@ -363,6 +363,12 @@ then you will not be able to reference {address.street} or {address.city} in the
 {#address}
   {street} {city}
 {/address}
+</pre>
+
+From dust 2.0.0 on, you can write the more natural
+
+<pre>
+{address.street} {address.city}
 </pre>
 
 === Dynamic Partials for Logic ===
