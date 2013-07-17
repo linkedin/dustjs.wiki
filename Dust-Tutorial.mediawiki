@@ -153,7 +153,7 @@ Another way to reference a value outside your current context is to pass the val
 === New path behavior available as of dust 2.0.0 release ===
 A change to the limitation of dust paths not searching outside the current context was made in the 2.0.0 release. Note that there is a very slight possible incompatibility which we will discuss in a bit. 
 
-So what does the change do? If you look at the example above again using the same data:
+So what does the change do? If you look at the example above (using the same data):
 <pre>
 {#A.B}
   name in B={name} name in A={A.name} 
