@@ -705,5 +705,5 @@ context is the dust context stack. Normally you will just use the dust get or ge
 
 Generally, you should always return the output of your helper as a chunk using the write method on it to add your helper's generated output to the accumulation in the chunk. Dust chains the result of your helper to further actions which expect to be able to add to the chunk. 
 
-=== External Support for dust usage ===
+== External Support for dust usage ==
 * emacs major-mode for editing html templates is compatible with dust: http://web-mode.org/
