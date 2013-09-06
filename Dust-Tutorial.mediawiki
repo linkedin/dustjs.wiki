@@ -383,7 +383,10 @@ This sort of usage might suit a case where you have a multi-page flow and the co
 
 === Template name variable (Available with Dust  2.0.0 ===
 When executing a template or a partial (which is really also a template), the current template
-name can be obtained from {\_\_template_name\_\_}. 
+name can be obtained from 
+<pre>
+{__template_name__}
+</pre>
 
 == Helpers ==
 
