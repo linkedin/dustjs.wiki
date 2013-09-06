@@ -385,7 +385,7 @@ This sort of usage might suit a case where you have a multi-page flow and the co
 When executing a template or a partial (which is really also a template), the current template
 name can be obtained from 
 
-\{__template_name__\}
+{<u>&nbsp;</u><u>&nbsp;</u>template_name<u>&nbsp;</u><u>&nbsp;</u>}
 
 == Helpers ==
 
