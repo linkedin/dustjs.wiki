@@ -381,6 +381,9 @@ Note that you can also use dynamic partials, that conditionally select the parti
 
 This sort of usage might suit a case where you have a multi-page flow and the controller could pass "page1", "page2",... in the data model to dynamically choose which partial to use to implement the view.
 
+=== Template name variable (Available with Dust  2.0.0 ===
+When executing a template or a partial (which is really also a template), the current template
+name can be obtained from {__template_name__}. 
 
 == Helpers ==
 
