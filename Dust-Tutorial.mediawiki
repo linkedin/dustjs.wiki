@@ -389,7 +389,9 @@ name can be obtained from
 
 == Helpers ==
 
-Helpers can be found in a separate repo at: https://github.com/linkedin/dustjs-helpers
+Helpers can be found in a separate repo at: https://github.com/linkedin/dustjs-helpers. In order to use the dust
+helpers described here, you need to load dust library first and then load the dustjs-helpers library. If you are using 
+node.js, then a require('dustjs-linkedin) followed by a require('dustjs-helpers') will ensure you have the needed dust code available.
 
 === Logic Helpers ===
 
