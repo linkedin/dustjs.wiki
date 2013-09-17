@@ -390,7 +390,7 @@ name can be obtained from
 == Helpers ==
 
 Helpers can be found in a separate repo at: https://github.com/linkedin/dustjs-helpers. In order to use the dust
-helpers described below, you need to load the dustjs-linkedin library first and then load the dustjs-helpers library. If you are using node.js, then the following require's will ensure you have the needed dust code available.
+helpers described below, you need to load the dustjs-linkedin library first and then load the dustjs-helpers library. If you are using node.js, then the following require statements will ensure you have the needed dust code available.
 
 <pre>
 require('dustjs-linkedin');
