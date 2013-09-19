@@ -64,7 +64,8 @@ Just put your template in the upper left box, the data model in the upper right 
 
 Things worth knowing:
 * If there is no value found for a key, nothing is output
-* Template whitespace is preserved by default. See section on whitespace control if you want a different behavior.
+* Template whitespace is largely discarded. See section on whitespace control for details if you want a different behavior. Take special care if you have a JavaScript code block and have comments of the form // message. When all
+the newlines are removed, this will comment out the following statement. Use the /* message */ form instead.
 * {! Comment syntax !} is how you write comments
 * All output values are escaped to avoid Cross Site Scripting (XSS) unless you use filters: 
 ** Hello {name|s} suppresses auto-escaping
@@ -647,12 +648,12 @@ dust.render("index", base.push({foo: "bar"}), function(err, out) {
 </pre>
 
 === Controlling whitespace suppression ===
-Dust pre 1.2.0 and at version 1.2.6: Execute this before doing the dust.compile operation to retain whitespace.
+Dust pre 1.2.0 and at version 1.2.6: Execute the below before doing the dust.compile operation to retain whitespace.
    dust.optimizers.format = function(ctx, node) { return node };
 
 Note that if you are at some version between 1.2.0 and 1.2.6, there were variations in how whitespace could be controlled. All that was reverted at 1.2.6 back to the original behavior. This area will be rethought.
 
-Dust 1.2.0, we can control the WS been stripped or not via configuration
+Dust 1.2.0, we can control the WS being stripped or not via configuration
 If you want the behavior to keep WS, call the compiler with the third parameter strip as "false":
     dust.compile = function(source, name, false)
 Currently this keeps the whitespace in the first line, but the whitespace at the beginning of the second line is not kept. New lines are always gone.
