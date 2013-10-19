@@ -428,7 +428,7 @@ The @eq (for example) can be used without a {@select}.The most common pattern of
 Similarly, {@ne}, {@lt}, {@gt}, {@lte}, {@gte} can be used standalone and allow nesting. The following is a valid example
 
 <pre>
-          {@eq key="CS201 value=courseName}
+          {@eq key="CS201" value=courseName}
            {@eq key="CS101" value=prereq}
             print it is CS201 course and has CS 101 as prereq 
            {/eq}
