@@ -629,6 +629,13 @@ dust.render("intro", {name: "Fred"}, function(err, out) {
 });
 </pre>
 
+=== Debugging a Dust Template ===
+In addition to the contextDump helper, dust, as of 2.1.0 has a debug option that provides a lot of error checking on your templates that are being run. Error or suspicious things are logged to the console.
+
+To activate debugging, set dust.isDebug = true; A separate variable controls the level of debug logging:
+dust.debugLevel = 'DEBUG' | 'INFO' | 'WARN' | 'ERROR'
+The default setting is 'INFO';
+
 === Setting your own context before render ===
 Dust normally has a context stack reflecting your template's use of sections to access the JSON model. However, at the top level of the context stack, you can setup other data you want Dust to find. These are referred to as globals. As of dust 2.0.0, both key and path  references will search in globals if not match was found earlier. Prior to dust 2.0.0, only key searches looked in globals.
 
