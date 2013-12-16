@@ -719,7 +719,7 @@ If you need to work with the body of the helper, then the following will get it 
 
 To evaluate the body, you call it with body(chunk, context). There are other parameters if you intend to emulate a looping structure like a section letting you define $idx and $len.
 
-context is the dust context stack. Normally you will just use the dust get or getPath methods when retrieving values from the context stack. If you need a deeper knowledge, take a look at the code for Context.prototype.get
+context is the dust context stack. Normally you will just use the dust get method when retrieving values from the context stack. If you need a deeper knowledge, take a look at the code for Context.prototype.get. Prior to dust 2.1.0, getPath was used for references to paths. With dust 2.1.0, that capability has been incorporated into get.
 
 Generally, you should always return the output of your helper as a chunk using the write method on it to add your helper's generated output to the accumulation in the chunk. Dust chains the result of your helper to further actions which expect to be able to add to the chunk. 
 
