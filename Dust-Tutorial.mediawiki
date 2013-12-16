@@ -630,7 +630,7 @@ dust.render("intro", {name: "Fred"}, function(err, out) {
 </pre>
 
 === Debugging a Dust Template ===
-In addition to the contextDump helper, dust, as of 2.1.0 has a debug option that provides a lot of error checking on your templates that are being run. Error or suspicious things are logged to the console.
+In addition to the contextDump helper, dust, as of 2.1.0 has a debug option that provides a lot of error checking on your templates that are being run. Reporting logs to the console.
 
 To activate debugging, set dust.isDebug = true; A separate variable controls the level of debug logging:
 dust.debugLevel = 'DEBUG' | 'INFO' | 'WARN' | 'ERROR'
