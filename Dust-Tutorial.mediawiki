@@ -429,6 +429,16 @@ Similarly, {@ne}, {@lt}, {@gt}, {@lte}, {@gte} can be used standalone and allow 
           {/eq}
 </pre>
 
+Note that all of {@eq},  {@ne}, {@lt}, {@gt}, {@lte}, {@gte} support an else block so you can output an alternative result if the test is false.
+
+<pre>
+          {@eq key="CS201" value=courseName}
+            You are enrolled in CS201
+          {:else} 
+            You are not enrolled in CS201
+          {/eq}
+</pre>
+
 ====  {@math} - math helper,  Available in Dust 1.1 release ====
 The math helper provides simple computational capabilities. Operations supported are: add, subtract, multiply, divide, mod,abs, floor, and ceil. The general syntax is:
 <pre>
