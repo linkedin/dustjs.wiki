@@ -66,6 +66,7 @@ Things worth knowing:
 * If there is no value found for a key, nothing is output
 * Template whitespace is largely discarded. See section on whitespace control for details if you want a different behavior. Take special care if you have a JavaScript code block and have comments of the form // message. When all the newlines are removed, this will comment out the following statement. Use the /* message */ form instead.
 * {! Comment syntax !} is how you write comments
+* {`   Preserve all whitespace (new lines, whitespace and braces}  `} - Available with 2.3.3 release
 * All output values are escaped to avoid Cross Site Scripting (XSS) unless you use filters: 
 ** Hello {name|s} suppresses auto-escaping
 ** Hello {name|h} force HTML escaping
