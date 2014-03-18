@@ -495,7 +495,7 @@ Some examples
   <div> x is less than y and b == c and either e or f exists in the output </div> 
  {/if}
   
- {@if cond="({x} < {y}) || ({x} < 3)"} <div> x<y and x<3 {/if}
+ {@if cond="({x} < {y}) || ({x} < 3)"} <div> x<y or x<3 {/if}
   
  {@if cond="{x} < {y} && {b} == {c} && '{e}'.length || '{f}'.length "}
    <div>  x is less than y and b == c and either e or f exists in the output </div> 
