@@ -730,3 +730,15 @@ Generally, you should always return the output of your helper as a chunk using t
 
 == External Support for dust usage ==
 * emacs major-mode for editing html templates is compatible with dust: http://web-mode.org/
+
+== Loading dust in the browser ==
+If you want to use the dust libraries in the browser, your best performance is to load them from a CDN. There are a couple of CDNs that host dust libraries. Here are some links:
+
+jdelivr supports multiple versions so this URL will let you choose one for dust and the helpers:
+
+http://www.jsdelivr.com/#!dustjs
+http://www.jsdelivr.com/#!dustjs.helpers
+
+cdnjs.com also hosts dust but, as of now, does not seem to host the dust helpers.
+http://cdnjs.com/libraries/dustjs-linkedin
+http://cdnjs.com/
