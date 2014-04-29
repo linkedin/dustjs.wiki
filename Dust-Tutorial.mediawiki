@@ -384,7 +384,7 @@ This sort of usage might suit a case where you have a multi-page flow and the co
 
 == Helpers ==
 
-Helpers can be found in a separate repo at: https://github.com/linkedin/dustjs-helpers. In order to use the dust
+Helpers can be found in a separate repo at: https://github.com/linkedin/dustjs-helpers In order to use the dust
 helpers described below, you need to load the dustjs-linkedin library first and then load the dustjs-helpers library. If you are using node.js, then the following require statements will ensure you have the needed dust code available.
 
 <pre>
