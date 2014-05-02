@@ -458,13 +458,17 @@ The helper computes a result using the key, method, and operand values. Some exa
 ==== @math with bodies ====
 Sometimes you need to choose something to output based on the result of a math helper computation. For example, if the table row number is odd, you want to give it a gray background. 
 <pre>
- {@math key="{$idx}" method="mod" operand="2"}
+{#rows}
+<tr class="
+ {@math key=$idx method="mod" operand=2}
     {@eq value=0}
-        show if $idx mod 2 == 0
+        even
     {:else}
-         show if $idx mod 2 != 0
+         odd
     {/eq}
  {/math}
+">
+{/rows}
 </pre>
 
 The above evaluates the mod  with the given key and operand i.e $idx % 2 and then checks if the output
