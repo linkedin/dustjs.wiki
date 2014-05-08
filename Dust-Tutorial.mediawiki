@@ -563,7 +563,7 @@ The size helper computes the size of the keyparameter. The size computed depends
 * Undefined, 0, empty string - zero
 * Any other value - length after conversion to string
 
-====  {@contextDump key="current|full" to="output|console"} - contextDump helper,  Available in Dust V1.1 release ====
+====  {@contextDump key="current|full" to="output|console"/} - contextDump helper,  Available in Dust V1.1 release ====
 The contextDump helper outputs the current context  portion of the JSON data model to the output stream. This can help with debugging if you suspect the context data is not as expected or you aren't sure what the current context is. If you want to change the defaults of key="current" and to="output", use the parameters. Remove this tag when done debugging.
 
 
