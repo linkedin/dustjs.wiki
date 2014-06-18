@@ -264,6 +264,17 @@ If we want to be sure we get the value in the parameter we can make it unique.
 </pre>
 will output "name is Not Albert and Bob is still Bob" 
 
+== Parameter rules ==
+Since parameters are on your mind, let's discuss the three forms parameters can take.
+
+* param=name
+* param="xxx"
+* param="{yyy}"
+
+In the first form, name is obtained from the context. It can be a path. In the second form, the value looks like a string and is, in fact, a string value. In the third form the value for the name yyy is obtained from the context and interpolated into the string resulting in a string value.
+
+One more subtle nuance is when the value of the parameter is determined. With the first form param=name, value of name is obtained from the context before the section (or partial or helper) is processed/invoked. Ditto for the second form which is a string constant. The third form is the tricky one. Dust only evaluates the interpolated string within the section/partial/helper. Mostly this does not matter but if a new value for yyy is added to the context stack via another param of the same section/partial/helper that value will be found and used rather than the one known at the point of call. Be careful naming parameters the same as data you are referencing from the context.
+
 == Logic in Templates ==
 
 Templates with logic versus "logic-less" templates is a hotly debated point among template language designer and users. Dust straddles the divide by adopting a "less logic" stance. We all know that real business logic does not belong in the presentation layer, but what about simple presentation-oriented things like coloring alternate rows in table or marking the selected option in a &lt;select&gt; dropdown? It seems equally wrong to ask the controller/business logic code to compute these down to simple booleans in order to reduce the logic in the presentation template. This route just lead to polluting the business layer code with presentation-oriented logic.
