@@ -229,7 +229,7 @@ As we saw earlier, values from the data model can also be passed. Consider
 
 This will output "Albert Bob root2". It's important to understand the context at the point the parameter values are established. With foo=A.name above, A.name is evaluated before the context is moved to A.B, thus A.name is accessible.
 
-However, if the parameter values are interpolated into strings, they are evaluated in the context of the section using them. Therefore, the following will just output "B root2" because {A.name} is not accessible from the {#A.B} context.
+However, if the parameter values are interpolated into strings, they are evaluated in the context of the section using them. Therefore, the following will just output "Bob root2" because {A.name} is not accessible from the {#A.B} context.
 
 <pre>
   {#A.B foo="{A.name}" bar="{anotherName}" }
@@ -273,7 +273,7 @@ Since parameters are on your mind, let's discuss the three forms parameters can 
 
 In the first form, name is obtained from the context. It can be a path. In the second form, the value looks like a string and is, in fact, a string value. In the third form the value for the name yyy is obtained from the context and interpolated into the string resulting in a string value.
 
-One more subtle nuance is when the value of the parameter is determined. With the first form param=name, value of name is obtained from the context before the section (or partial or helper) is processed/invoked. Ditto for the second form which is a string constant. The third form is the tricky one. Dust only evaluates the interpolated string within the section/partial/helper. Mostly this does not matter but if a new value for yyy is added to the context stack via another param of the same section/partial/helper that value will be found and used rather than the one known at the point of call. Be careful naming parameters the same as data you are referencing from the context.
+One more subtle nuance is when the value of the parameter is determined. With the first form param=name, value of name is obtained from the context before the section (or partial or helper) is processed/invoked. Ditto for the second form which is a string constant. The third form is the tricky one. Dust only evaluates the interpolated string within the section/partial/helper. Mostly this does not matter but if a new value for yyy is added to the context stack via another param of the same section/partial/helper (i.e. {#A.B param="{yyy}" yyy="baz"}),  that value will be found and used rather than the one known at the point of call. Be careful naming parameters the same as data you are referencing from the context.
 
 == Logic in Templates ==
 
