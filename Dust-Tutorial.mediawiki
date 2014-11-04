@@ -674,17 +674,15 @@ dust.render("index", base.push({foo: "bar"}), function(err, out) {
 </pre>
 
 === Controlling whitespace suppression ===
-Dust pre 1.2.0 and at version 1.2.6: Execute the below before doing the dust.compile operation to retain whitespace.
+'''Dust 2.5.0''': Simply set the config flag.
+
+   dust.config.whitespace = true;
+
+'''Dust pre-2.5.0''': You can manually clobber the whitespace optimizer.
+
    dust.optimizers.format = function(ctx, node) { return node };
 
-Note that if you are at some version between 1.2.0 and 1.2.6, there were variations in how whitespace could be controlled. All that was reverted at 1.2.6 back to the original behavior. This area will be rethought.
-
-Dust 1.2.0, we can control the WS being stripped or not via configuration
-If you want the behavior to keep WS, call the compiler with the third parameter strip as "false":
-    dust.compile = function(source, name, false)
-Currently this keeps the whitespace in the first line, but the whitespace at the beginning of the second line is not kept. New lines are always gone.
-If you want the behavior prior to 1.2.0 that removes all whitespace, call the compiler with the third parameter strip as "true":
-    dust.compile = function(source, name, true)
+'''Warning''': pre-2.5.0, this will break Dust when you compile very large (over 150KB or so) templates.
 
 === Writing a dust helper ===
 
