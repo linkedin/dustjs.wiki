@@ -13,3 +13,26 @@ After you've done this, you can use the module names `dust` or `dust-core` to lo
             dust.render(...);
         });
     </script>
+
+### Custom require path
+
+Because Dust registers itself as a named module, you cannot pass a path to `require`:
+
+    // Does not work
+    require('lib/dust/dust-full', function(dust) {
+
+Instead, you can set a custom path for Dust using `require.config`:
+
+    <script src="r.js"></script>
+    <script type="text/javascript">
+        require.config({
+            paths: {
+                dust: "lib/dust/dust-core"
+                dustFull: "lib/dust/dust-full"
+            }
+        });
+        define.amd.dust = true;
+        require(["dustFull"], function(dust) {
+            dust.render(...);
+        });
+    </script>
