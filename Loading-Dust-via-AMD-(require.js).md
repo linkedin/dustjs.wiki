@@ -42,6 +42,6 @@ Instead, you can set a custom path for Dust using `require.config`:
 If you are using `dustjs-helpers` 1.5.1 or newer, the helpers also register themselves as an anonymous AMD module.
 
     define.amd.dust = true;
-    require(["dust", "dust-helpers"], function(dust) {
+    require(["dust", "path/to/dust-helpers"], function(dust) {
         // dust helpers are available when you call dust.render()
     });
