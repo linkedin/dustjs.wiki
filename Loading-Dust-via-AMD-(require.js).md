@@ -1,6 +1,6 @@
 Dust supports being loaded as an AMD module as of Dust 2.5.2.
 
-To maintain backwards compatibility, you must enable a config flag to tell Dust to register itself as a named AMD module ([in the same way jQuery works](http://requirejs.org/docs/jquery.html))
+To maintain backwards compatibility, you must enable a config flag to tell Dust to register itself as a named AMD module ([in the same way jQuery works](http://requirejs.org/docs/jquery.html)).
 
     define.amd.dust = true;
 
@@ -27,12 +27,21 @@ Instead, you can set a custom path for Dust using `require.config`:
     <script type="text/javascript">
         require.config({
             paths: {
-                dust: "lib/dust/dust-core"
-                dustFull: "lib/dust/dust-full"
+                dust: "lib/dust/2.5.1/dust-core.min"
+                "dust-full": "lib/dust/2.5.1/dust-full"
             }
         });
         define.amd.dust = true;
-        require(["dustFull"], function(dust) {
+        require(["dust-full"], function(dust) {
             dust.render(...);
         });
     </script>
+
+### Helpers
+
+If you are using `dustjs-helpers` 1.5.1 or newer, the helpers also register themselves as an anonymous AMD module.
+
+    define.amd.dust = true;
+    require(["dust", "dust-helpers"], function(dust) {
+        // dust helpers are available when you call dust.render()
+    });
