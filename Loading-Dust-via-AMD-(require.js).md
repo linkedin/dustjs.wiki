@@ -26,3 +26,20 @@ require(["lib/dust-full"], function(dust) {
   });
 });
 ```
+
+### Templates
+
+You can also compile your templates as AMD modules. Before compiling a template, set
+
+    dust.config.amd = true
+
+Templates should be compiled with names that an AMD loader would expect. For example, a template located at `tmpl/home/main.dust` must be named `tmpl/home/main` for Dust to load it correctly. If you use the `dustc` compiler this is handled for you.
+
+You can preload your templates using Require by including a template file as a dependency. Templates included in this way can be named any way you wish since Dust is already aware of them.
+
+```js
+define.amd.dust = true;
+require(["lib/dust-full", "tmpl/compiled"], function(dust) {
+    dust.render("hello", ...);
+});
+```
