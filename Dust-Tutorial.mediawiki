@@ -761,7 +761,7 @@ http://cdnjs.com/
 
 As of dust 2.6.0, AMD loading in the browser is supported. See https://github.com/linkedin/dustjs/wiki/Loading-Dust-via-AMD-%28require.js%29 for details.
 
-=== Standalone dustc compiler ===
+== Standalone dustc compiler ==
 A standalone dust compiler for use with builds is available with the 2.6.0 release.
 
 Command:
