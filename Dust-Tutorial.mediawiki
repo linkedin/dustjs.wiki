@@ -291,7 +291,7 @@ Note that the value of name is evaluated as follows:
 * Numeric 0 evaluates to true, so does, string "0", string "null", string "undefined" and string "false". 
 * Empty  array -> [] is evaluated to false and empty object -> {} and non-empty object are evaluated to true.
 
-Here is an example of doing something special when the arrray is empty.
+Here is an example of doing something special when the array is empty.
 
 Template:
 <pre>
@@ -451,6 +451,44 @@ Note that all of {@eq},  {@ne}, {@lt}, {@gt}, {@lte}, {@gte} support an else blo
           {/eq}
 </pre>
 
+====  {@select key="xxx"} used to provide "or" functionality -- new in release 1.6.0
+The addition of {@any} and {@none} helpers broadened the scope of what {@select} can be used for.
+{@any} must be contained in an {@select block}. It will render its body if any truth test within
+the {@select} block is true. Multiple {@any} tags can appear and all will be rendered if any truth
+test in the select is true. Muliple {@none} tags can appear anywhere in the {@select} block and
+all of them will be rendered if none of the truth values are true.
+
+Examples:
+
+<pre>
+{! foo is 1 or 2 or 3 !}
+{@select key=foo}
+  {@eq value="1"/}
+  {@eq value="2"/}
+  {@eq value="3"/}
+  {@any}Foo is 1, 2, or 3{/any}
+  {@none}Foo is not 1, 2, or 3{/none}
+{/select}
+
+{! Output something specific as well !}
+{@select key=foo}
+  {@any}Congratulations! You got: {/any}
+  {@eq value="1"}First Place{/eq}
+  {@eq value="2"}Second Place{/eq}
+  {@eq value="3"}Third Place{/eq}
+  {@none}Better luck next time!{/none}
+{/select}
+
+{! If any truth test passes, all {@any} blocks will be evaluated !}
+{@select key=foo}
+  {@any}<span class="place">{/any}
+  {@eq value=1}First Place{/eq}
+  {@eq value=2}Second Place{/eq}
+  {@eq value=3}Third Place{/eq}
+  {@any}</span>{/any}
+{/select}
+</pre>
+
 ====  {@math} - math helper,  Available in Dust 1.1 release ====
 The math helper provides simple computational capabilities. Operations supported are: add, subtract, multiply, divide, mod,abs, floor, and ceil. The general syntax is:
 <pre>
@@ -500,7 +538,7 @@ Another example
 
 Using the nested @eq @lt etc. syntax allows you to output values like a select/case similar to the select helper.
 
-====  {@if cond="condition"} - if helper, Available in Dust 1.0 release ====
+====  {@if cond="condition"} - if helper, Removed in 1.6.0 release ====
 
 There are a few cases where a simple true/false or exists/non-exists or single eq or lt or gt test won't suffice. For those, there is the if helper. 
 
@@ -526,7 +564,9 @@ Caveat #1: In the above example, if there is a possibility of undefined or false
  {/if}
 </pre>
 
-Caveat #2:  The if helper internally uses javascript eval, for complex expression evaluation. Excessive usage of if may lead to sub-optimal performance with rendering, since eval is known to be slow. 
+Caveat #2:  The if helper internally uses javascript eval, for complex expression evaluation. Excessive usage of if may lead to sub-optimal performance with rendering, since eval is known to be slow. It can also be unsafe.
+
+Release 1.6.0 added safer alternatives to do most of what his helper provided.
 
 
 === Other Helpers ===
@@ -551,9 +591,11 @@ My friends are:
 </pre>
 
 The {@sep} helper tag will output it's body content unless this is the final iteration of the containing loop.
-====  {@idx} - Index helper,  Available in Dust V1.0 release ====
+====  {@idx} - Index helper,  Removed in 1.6.0 release ====
 
 The idx helper tag provides a way to get the index of the current iteration. The need for this has been eliminated by the introduction of {$idx}.
+
+The {@first} and {@last} helpers were added in the 1.6.0 release. If it is the first iteration of a section loop, {@first} will render its body. If it is the final iteration, {@list} will render its body.
 
 For example,
 <pre>
