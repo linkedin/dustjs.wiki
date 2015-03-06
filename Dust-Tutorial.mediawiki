@@ -760,3 +760,20 @@ http://cdnjs.com/libraries/dustjs-linkedin
 http://cdnjs.com/
 
 As of dust 2.6.0, AMD loading in the browser is supported. See https://github.com/linkedin/dustjs/wiki/Loading-Dust-via-AMD-%28require.js%29 for details.
+
+=== Standalone dustc compiler ===
+A standalone dust compiler for use with builds is available with the 2.6.0 release.
+
+Command:
+dustc  [options] [path1 [path2 path3...]]
+
+Example:
+dustc --output=compiled.js tmpl/**/*.dust'
+
+Command options are:
+    name: ['n', 'name to use when rendering the template (multiple inputs automatically use their paths)', 'string']
+    output: ['o', 'concatenate all output to this file', 'path']
+    split: ['s', 'create one output file per input file instead of concatenating them to --output' ]
+    pwd: [false, 'generate template names starting from this directory', 'string']
+    whitespace: ['w', 'preserve whitespace in templates', ]
+    amd: ['a', 'register templates as AMD modules' ]
