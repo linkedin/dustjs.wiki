@@ -758,3 +758,5 @@ http://www.jsdelivr.com/#!dustjs.helpers
 cdnjs.com also hosts dust but, as of now, does not seem to host the dust helpers.
 http://cdnjs.com/libraries/dustjs-linkedin
 http://cdnjs.com/
+
+As of dust 2.6.0, AMD loading in the browser is supported. See https://github.com/linkedin/dustjs/wiki/Loading-Dust-via-AMD-%28require.js%29 for details.
