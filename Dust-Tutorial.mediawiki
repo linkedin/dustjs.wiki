@@ -684,6 +684,9 @@ dust.render("index", base.push({foo: "bar"}), function(err, out) {
 
 '''Warning''': pre-2.5.0, this will break Dust when you compile very large (over 150KB or so) templates.
 
+=== Determining dust version ===
+As of 2.6.0 release, dust.version has the release number
+
 === Writing a dust helper ===
 
 Dust helpers are javascript functions registered with the dust.helpers object as a property. Thus the general form of a helper is:
