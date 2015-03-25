@@ -740,7 +740,7 @@ Dust helpers are javascript functions registered with the dust.helpers object as
 As far as the parameters go:
 * chunk is the currently accumulating output of the template render process. You will most likely contribute additional output as part of your helper. 
 * context is the current context stack (e.g that which changes when you do things like {#list}
-* bodies holds any body sections nested within the helper. For example, the {:else) body.
+* bodies holds any body sections nested within the helper. For example, the {:else} body.
 * params is an object that holds all the parameters used when calling the custom helper
 
 Here is a sample custom helper that implements a substring capability. 
