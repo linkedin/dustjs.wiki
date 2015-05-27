@@ -1,3 +1,5 @@
+= The Wiki is deprecated in favor of [dustjs.com](http://www.dustjs.com/). Try the [new tutorial](http://www.dustjs.com/guides/getting-started/)! =
+
 == Dust Tutorial ==
 
 * Richard Ragan - PayPal ( Author )
